@@ -188,6 +188,16 @@
           {
             "type": "no-burnt",
             "message": "Yanan parça var."
+          },
+          {
+            "type": "pkg",
+            "target": {
+              "kind": "resistor"
+            },
+            "oneOf": [
+              "0805"
+            ],
+            "message": "Direncin kılıfı 0805 olmalı (Slayt 9: 57,6 mW, 0805 sınırının yarısından az)."
           }
         ]
       }
@@ -631,6 +641,16 @@
           {
             "type": "no-burnt",
             "message": "Yanan parça var."
+          },
+          {
+            "type": "param",
+            "target": {
+              "id": "R2"
+            },
+            "param": "R",
+            "min": 9999,
+            "max": 10001,
+            "message": "R2 = 10 kΩ kalmalı."
           }
         ]
       }

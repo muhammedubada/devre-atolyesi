@@ -54,13 +54,15 @@
       "id": "led-vr",
       "label": "LED devresi: direnç gerilimi",
       "unit": "V",
-      "expected": 22
+      "expected": 22,
+      "tolerance": 0.05
     },
     {
       "id": "led-i",
       "label": "LED devresi: akım (I = V / R)",
       "unit": "mA",
-      "expected": 4.7
+      "expected": 4.7,
+      "tolerance": 0.05
     },
     {
       "id": "div-vout",
@@ -76,7 +78,8 @@
       "id": "div-loaded",
       "label": "Bölücü çıkışı (10 kΩ yükle)",
       "unit": "V",
-      "expected": 1.64
+      "expected": 1.64,
+      "tolerance": 0.05
     }
   ],
   "causes": [

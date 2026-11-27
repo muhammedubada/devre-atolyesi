@@ -17,7 +17,7 @@ npm run dev        # http://localhost:5173
 | `npm run build` ve `npm run preview` | Çevrimdışı çalışan PWA derlemesi |
 | `npm run e2e` | Uçtan uca testler. İlk seferde: `npx playwright install chromium` |
 
-Git geçmişi klasördeki `devre-atolyesi.bundle` dosyasındadır. Klasörde henüz git deposu yoksa: `git clone devre-atolyesi.bundle gecici`, ardından `gecici\.git` klasörünü proje klasörüne taşı (ya da `git init` + `git pull devre-atolyesi.bundle main`).
+Git geçmişi klasördeki `devre-atolyesi.bundle` dosyasındadır. Klasörde henüz git deposu yoksa, proje klasöründe: `git init -b main`, `git fetch devre-atolyesi.bundle main`, `git reset FETCH_HEAD`. Dosyalara dokunmaz, yalnızca geçmişi bağlar.
 
 ## 2. Neler hazır
 

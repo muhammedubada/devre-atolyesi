@@ -3,13 +3,12 @@ import { useMemo, useState } from 'react';
 import { CircuitView } from '@/lab';
 import { Callout, RichText, Slider } from '@/ui';
 import { fmtSI, unitScale } from '@/i18n';
-import { applyOverrides, baseUnit, readValue, useReducedMotion, useThrottledSolve, type ParamOverrides } from '../sim';
+import { applyOverrides, baseUnit, readValue, useThrottledSolve, type ParamOverrides } from '../sim';
 import { SimStatus } from './SimStatus';
 import s from '../lesson.module.css';
 import type { SectionProps } from '../types';
 
 export function PlaygroundSection({ section }: SectionProps<'playground'>) {
-  const reduced = useReducedMotion();
   const paramOf = (component: string, param: string) => section.circuit.components.find((c) => c.id === component)?.params[param];
 
   // Sürgü değerleri gösterim biriminde tutulur.
@@ -37,7 +36,7 @@ export function PlaygroundSection({ section }: SectionProps<'playground'>) {
       <div className={s.prose}><RichText text={section.intro} /></div>
       <div className={s.simGrid}>
         <div className={s.stage}>
-          <CircuitView circuit={circuit} result={solved.result} showCurrent={!reduced} showVoltages ariaLabel={section.ariaLabel} height={260} />
+          <CircuitView circuit={circuit} result={solved.result} showCurrent showVoltages ariaLabel={section.ariaLabel} height={260} />
         </div>
         <div className={s.side}>
           <div className={s.controls} role="group" aria-label="Devre değerleri">

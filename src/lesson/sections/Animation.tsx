@@ -49,7 +49,7 @@ export function AnimationSection({ section }: SectionProps<'animation'>) {
       <div className={s.simGrid}>
         <div className={s.stage}>
           <CircuitView circuit={circuit} result={shownResult} transient={tOk} time={tOk ? pb.time : undefined}
-            showCurrent={!reduced} showVoltages height={260}
+            showCurrent showVoltages height={260}
             ariaLabel={tOk ? `${section.ariaLabel} Zaman: ${fmtSI(pb.time, 's')}.` : section.ariaLabel}
             onComponentClick={interactive.length ? toggle : undefined} />
           {interactive.length > 0 && (

@@ -30,11 +30,11 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   return <div className={s.eyebrow}>{children}</div>;
 }
 
-export function ProgressBar({ value, max = 1, label, showValue = true }: { value: number; max?: number; label?: string; showValue?: boolean }) {
+export function ProgressBar({ value, max = 1, label, showValue = true, hideLabel }: { value: number; max?: number; label?: string; showValue?: boolean; hideLabel?: boolean }) {
   const pct = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
   return (
     <div>
-      {(label || showValue) && (
+      {!hideLabel && (label || showValue) && (
         <div className={s.progressLabel}>
           <span>{label}</span>
           {showValue && <span className="num">{max === 1 ? `%${Math.round(pct)}` : `${value} / ${max}`}</span>}
@@ -48,13 +48,13 @@ export function ProgressBar({ value, max = 1, label, showValue = true }: { value
 }
 
 /** Sayısal giriş: Türkçe ondalık virgülü kabul eder, birimi sağda gösterir. */
-export function NumberInput({ value, onChange, unit, label, state, id, onEnter, disabled }: { value: string; onChange: (v: string, parsed: number | null) => void; unit?: string; label: string; state?: 'ok' | 'bad'; id?: string; onEnter?: () => void; disabled?: boolean }) {
+export function NumberInput({ value, onChange, unit, label, state, id, onEnter, disabled, describedBy }: { value: string; onChange: (v: string, parsed: number | null) => void; unit?: string; label: string; state?: 'ok' | 'bad'; id?: string; onEnter?: () => void; disabled?: boolean; describedBy?: string }) {
   const autoId = useId();
   const iid = id ?? autoId;
   return (
     <span className={cx(s.field, state === 'ok' && s.fieldOk, state === 'bad' && s.fieldBad)}>
       <label htmlFor={iid} className="visually-hidden">{label}</label>
-      <input id={iid} inputMode="decimal" autoComplete="off" value={value} disabled={disabled}
+      <input id={iid} inputMode="decimal" autoComplete="off" value={value} disabled={disabled} aria-describedby={describedBy} aria-invalid={state === 'bad' || undefined}
         onChange={(e) => onChange(e.target.value, parseNum(e.target.value))}
         onKeyDown={(e) => { if (e.key === 'Enter') onEnter?.(); }} />
       {unit && <span className={s.unit} aria-hidden>{unit}</span>}
@@ -77,23 +77,32 @@ export function Callout({ tone = 'accent', title, children }: { tone?: 'accent' 
   );
 }
 
-/** Sürgü. Değer gösterim biriminde tutulur. log=true ise logaritmik ölçek. snap verilirse en yakın değere oturur. */
+/** Sürgü. Değer gösterim biriminde tutulur. log=true ise logaritmik ölçek. snap verilirse yalnızca o değerler seçilir (ok tuşlarıyla bir sonraki değere geçer). */
 export function Slider({ label, value, min, max, step, unit, log, snap, onChange }: { label: string; value: number; min: number; max: number; step?: number; unit: string; log?: boolean; snap?: number[]; onChange: (v: number) => void }) {
   const id = useId();
+  const valueText = `${fmtNum(value, 3)} ${unit}`;
+  if (snap?.length) {
+    const sorted = [...snap].sort((a, b) => a - b);
+    const idx = sorted.reduce((best, v, i) => (Math.abs(v - value) < Math.abs(sorted[best] - value) ? i : best), 0);
+    return (
+      <div className={s.slider}>
+        <label htmlFor={id}>{label}</label>
+        <output htmlFor={id}>{valueText}</output>
+        <input id={id} type="range" min={0} max={sorted.length - 1} step={1} value={idx} aria-valuetext={valueText} onChange={(e) => onChange(sorted[Number(e.target.value)])} />
+      </div>
+    );
+  }
   const toPos = (v: number) => (log ? (Math.log(v) - Math.log(min)) / (Math.log(max) - Math.log(min)) : (v - min) / (max - min));
   const fromPos = (p: number) => {
     let v = log ? Math.exp(Math.log(min) + p * (Math.log(max) - Math.log(min))) : min + p * (max - min);
-    if (snap?.length) v = snap.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
-    else if (step) v = Math.round(v / step) * step;
+    if (step) v = Math.round(v / step) * step;
     return v;
   };
   return (
     <div className={s.slider}>
       <label htmlFor={id}>{label}</label>
-      <output htmlFor={id}>{fmtNum(value, 3)} {unit}</output>
-      <input id={id} type="range" min={0} max={1000} step={1} value={Math.round(toPos(value) * 1000)}
-        aria-valuetext={`${fmtNum(value, 3)} ${unit}`}
-        onChange={(e) => onChange(fromPos(Number(e.target.value) / 1000))} />
+      <output htmlFor={id}>{valueText}</output>
+      <input id={id} type="range" min={0} max={1000} step={1} value={Math.round(toPos(value) * 1000)} aria-valuetext={valueText} onChange={(e) => onChange(fromPos(Number(e.target.value) / 1000))} />
     </div>
   );
 }

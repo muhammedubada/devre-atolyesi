@@ -50,6 +50,8 @@ export type NumericAnswer = z.infer<typeof NumericAnswer>;
 export const Hint = z.object({
   /** Kullanıcının bu değere yakın (±%3) bir şey girmesi durumunda gösterilir (unit aynı) */
   whenValue: z.number().optional(),
+  /** Seçmeli soruda (ya da followUp'ta) bu seçenek işaretlenince gösterilir (0 tabanlı) */
+  whenOption: z.number().int().optional(),
   text: z.string(),
 });
 
@@ -65,7 +67,7 @@ export const NumericQuestion = z.object({
   hints: z.array(Hint).min(1),
   /** Ek kavramsal parça varsa (ör. "0,25 W yeter mi?") */
   followUp: z
-    .object({ prompt: z.string(), options: z.array(z.string()).min(2), correct: z.number().int() })
+    .object({ prompt: z.string(), options: z.array(z.string()).min(2), correct: z.number().int(), hints: z.array(Hint).optional() })
     .optional(),
   source: z.string(), // "Slayt 18"
 });

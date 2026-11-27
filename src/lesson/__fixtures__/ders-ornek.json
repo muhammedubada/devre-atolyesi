@@ -1,0 +1,171 @@
+{
+  "id": "ornek-ders",
+  "stageId": "asama-1",
+  "order": 99,
+  "title": "Örnek ders (geliştirme)",
+  "subtitle": "Oynatıcının her bölüm türü",
+  "goal": "Bu dersin sonunda oynatıcının bütün bölüm türlerini görmüş olacaksın.",
+  "duration": "yaklaşık 20 dakika",
+  "needs": "Kâğıt, kalem, hesap makinesi",
+  "goalIds": ["a1-k1"],
+  "sections": [
+    {
+      "type": "concept",
+      "title": "Üç büyüklük: iten, akan ve zorlaştıran",
+      "body": "Elektronikte çoğu zaman küçük birimlerle çalışılır: **mA** (binde bir amper), **kΩ** (bin ohm), **mW** (binde bir watt).\n\n- Gerilim her zaman iki nokta arasında ölçülür.\n- Devre kapalı bir yol oluşturmazsa akım akmaz.",
+      "cards": [
+        { "title": "Gerilim (V, volt)", "body": "Elektronları iten kuvvettir. Su benzetmesinde basınç. “24 V” demek, GND’ye göre 24 V demektir." },
+        { "title": "Akım (I, amper)", "body": "Bir noktadan saniyede geçen yük miktarıdır. Su benzetmesinde debi." },
+        { "title": "Direnç (R, ohm)", "body": "Akıma karşı zorluktur. Aynı gerilimde direnç büyüdükçe akım azalır." }
+      ],
+      "note": "Su benzetmesi yalnızca sezgi içindir; kondansatör ve bobinde sınırına ulaşır.",
+      "source": "Slayt 5"
+    },
+    {
+      "type": "animation",
+      "title": "Akım kapalı bir çevrede dolaşır",
+      "circuit": {
+        "version": 1,
+        "components": [
+          { "id": "V1", "kind": "vsource", "x": 2, "y": 2, "rot": 90, "params": { "V": 24 }, "label": "24 V" },
+          { "id": "S1", "kind": "switch", "x": 4, "y": 0, "rot": 0, "params": { "closed": 1 }, "label": "S1" },
+          { "id": "R1", "kind": "resistor", "x": 10, "y": 0, "rot": 0, "params": { "R": 10000 }, "label": "R1" },
+          { "id": "G1", "kind": "ground", "x": 2, "y": 6, "rot": 0, "params": {} }
+        ],
+        "wires": [
+          { "id": "w1", "points": [{ "x": 2, "y": 2 }, { "x": 2, "y": 0 }, { "x": 4, "y": 0 }] },
+          { "id": "w2", "points": [{ "x": 8, "y": 0 }, { "x": 10, "y": 0 }] },
+          { "id": "w3", "points": [{ "x": 14, "y": 0 }, { "x": 16, "y": 0 }, { "x": 16, "y": 6 }, { "x": 2, "y": 6 }] }
+        ],
+        "annotations": [{ "id": "a1", "x": 8, "y": 7, "text": "Dönüş yolu (GND)" }]
+      },
+      "caption": "Kaynak akımı artı ucundan iter, akım dirençten geçer ve eksi uca geri döner. Anahtarı açınca akım her yerde durur.",
+      "bullets": [
+        "Çevrenin herhangi bir yeri koparsa akım her yerde durur.",
+        "Seri bağlı elemanların hepsinden aynı akım geçer."
+      ],
+      "interactive": ["S1"],
+      "ariaLabel": "24 V kaynak, S1 anahtarı ve 10 kΩ dirençten oluşan kapalı devre; dönüş yolu GND.",
+      "source": "Slayt 6"
+    },
+    {
+      "type": "animation",
+      "title": "Kondansatör önce hızlı, sonra giderek yavaş dolar",
+      "circuit": {
+        "version": 1,
+        "components": [
+          { "id": "V1", "kind": "vsource", "x": 2, "y": 2, "rot": 90, "params": { "V": 5 }, "label": "5 V" },
+          { "id": "R1", "kind": "resistor", "x": 4, "y": 0, "rot": 0, "params": { "R": 100000 }, "label": "100 kΩ" },
+          { "id": "C1", "kind": "capacitor", "x": 10, "y": 2, "rot": 90, "params": { "C": 0.0001, "V0": 0 }, "label": "100 µF" },
+          { "id": "G1", "kind": "ground", "x": 2, "y": 6, "rot": 0, "params": {} }
+        ],
+        "wires": [
+          { "id": "w1", "points": [{ "x": 2, "y": 2 }, { "x": 2, "y": 0 }, { "x": 4, "y": 0 }] },
+          { "id": "w2", "points": [{ "x": 8, "y": 0 }, { "x": 10, "y": 0 }, { "x": 10, "y": 2 }] },
+          { "id": "w3", "points": [{ "x": 10, "y": 6 }, { "x": 2, "y": 6 }] }
+        ]
+      },
+      "caption": "Akımı belirleyen şey, kaynak ile kondansatör arasındaki gerilim farkıdır.",
+      "bullets": ["Başta fark büyük, akım büyük.", "Doldukça fark küçülür, yükselme yavaşlar."],
+      "transient": { "tEnd": 50, "dt": 0.05, "playbackSeconds": 6 },
+      "ariaLabel": "5 V kaynak 100 kΩ direnç üzerinden 100 µF kondansatörü dolduruyor.",
+      "source": "Slayt 24 (değerler örnek)"
+    },
+    {
+      "type": "formula",
+      "title": "Ohm kanunu: ikisini bilirsen üçüncüyü bulursun",
+      "formulas": [
+        { "expr": "V = I × R", "label": "Gerilimi bul", "desc": "Dirençten geçen akım biliniyorsa, uçlarındaki gerilim." },
+        { "expr": "I = V / R", "label": "Akımı bul", "desc": "En çok kullanılan biçim." },
+        { "expr": "R = V / I", "label": "Direnci bul", "desc": "İstediğim akım için hangi direnç gerekir?" }
+      ],
+      "shortcut": "Direnci kΩ, akımı mA alırsan sonuç doğrudan volt çıkar. 10 kΩ × 2,4 mA = 24 V.",
+      "table": { "caption": "SMD direnç kılıfı güç sınırları", "headers": ["SMD direnç kılıfı", "Güç sınırı"], "rows": [["0603", "100 mW"], ["0805", "125 mW"], ["1206", "250 mW"]] },
+      "note": "Üç formül aynı eşitliğin farklı yazılışıdır; ezberlemek yerine V = I × R’den türet.",
+      "source": "Slayt 7–8"
+    },
+    {
+      "type": "worked-example",
+      "title": "24 V hatta 10 kΩ direnç: akım ve güç",
+      "steps": [
+        { "text": "Verilenler: V = 24 V, R = 10 kΩ. İstenen: akım ve güç." },
+        { "text": "Akım: I = V / R = 24 / 10 = **2,4 mA** (kΩ ile böldüğümüz için sonuç mA).", "predict": { "label": "Akım", "value": 2.4, "unit": "mA" } },
+        { "text": "Güç: P = V × I = 24 V × 2,4 mA = **57,6 mW**.", "predict": { "label": "Güç", "value": 57.6, "unit": "mW" } },
+        { "text": "Sağlama: P = V² / R = 576 / 10 000 = 0,0576 W. Aynı sonuç." },
+        { "text": "Kılıf: 57,6 mW, 0805’in sınırının (125 mW) yarısından az. 0805 uygundur." }
+      ],
+      "takeaway": { "title": "Alışkanlık", "body": "Her hesabı beş adımda yaz: verilenler, formül, sonuç, sağlama, karar." },
+      "note": "Adımı açmadan önce sonucu kendin söyle.",
+      "source": "Slayt 9"
+    },
+    {
+      "type": "playground",
+      "title": "Gerilim bölücü ve yüklenme",
+      "intro": "R1 ve R2’yi değiştir, çıkışı izle. Sonra 10 kΩ yükü bağla: çıkış düşer.",
+      "circuit": {
+        "version": 1,
+        "components": [
+          { "id": "V1", "kind": "vsource", "x": 2, "y": 2, "rot": 90, "params": { "V": 24 }, "label": "V1" },
+          { "id": "R1", "kind": "resistor", "x": 4, "y": 0, "rot": 0, "params": { "R": 68000 }, "label": "R1" },
+          { "id": "R2", "kind": "resistor", "x": 10, "y": 0, "rot": 90, "params": { "R": 10000 }, "label": "R2" },
+          { "id": "RL", "kind": "load", "x": 14, "y": 0, "rot": 90, "params": { "R": 1000000000000 }, "label": "Yük" },
+          { "id": "G1", "kind": "ground", "x": 2, "y": 6, "rot": 0, "params": {} }
+        ],
+        "wires": [
+          { "id": "w1", "points": [{ "x": 2, "y": 2 }, { "x": 2, "y": 0 }, { "x": 4, "y": 0 }] },
+          { "id": "w2", "points": [{ "x": 8, "y": 0 }, { "x": 14, "y": 0 }] },
+          { "id": "w3", "points": [{ "x": 10, "y": 4 }, { "x": 10, "y": 6 }, { "x": 2, "y": 6 }] },
+          { "id": "w4", "points": [{ "x": 14, "y": 4 }, { "x": 14, "y": 6 }, { "x": 10, "y": 6 }] }
+        ],
+        "annotations": [{ "id": "vout", "x": 11, "y": -1, "text": "Vout", "probe": { "component": "R2", "pin": 0 } }]
+      },
+      "sliders": [
+        { "component": "V1", "param": "V", "label": "Kaynak gerilimi", "min": 0, "max": 30, "step": 0.5, "unit": "V" },
+        { "component": "R1", "param": "R", "label": "R1", "min": 1, "max": 220, "log": true, "unit": "kΩ", "snap": [1, 2.2, 4.7, 10, 22, 47, 68, 100, 220] },
+        { "component": "R2", "param": "R", "label": "R2", "min": 1, "max": 220, "log": true, "unit": "kΩ", "snap": [1, 2.2, 4.7, 10, 22, 47, 68, 100, 220] }
+      ],
+      "toggles": [{ "label": "10 kΩ yük bağlı", "component": "RL", "param": "R", "on": 10000, "off": 1000000000000 }],
+      "readouts": [
+        { "label": "Vout", "source": { "type": "node", "component": "R2", "pin": 0 }, "unit": "V", "warnAbove": 3.3, "warnText": "Çıkış 3,3 V’u aşıyor: ESP32 ADC girişi zarar görebilir." },
+        { "label": "Bölücü akımı", "source": { "type": "element", "component": "R1", "field": "i" }, "unit": "mA" },
+        { "label": "R1 gücü", "source": { "type": "element", "component": "R1", "field": "p" }, "unit": "mW" }
+      ],
+      "ariaLabel": "24 V kaynak, R1 ve R2 seri bölücü; çıkışa isteğe bağlı 10 kΩ yük."
+    },
+    {
+      "type": "questions",
+      "title": "Kendin çöz",
+      "questions": [
+        {
+          "id": "q-led",
+          "type": "numeric",
+          "prompt": "12 V ile 3 V, 10 mA’lik mavi bir LED yakılacak. Direnç ve gücü nedir?",
+          "answers": [
+            { "label": "Direnç", "value": 900, "unit": "Ω", "accept": [910] },
+            { "label": "Güç", "value": 90, "unit": "mW", "accept": [89] }
+          ],
+          "solution": "R = 9 V / 10 mA = 900 Ω, standart 910 Ω. Güç yaklaşık 89 mW; 1206 seç.",
+          "hints": [
+            { "whenValue": 1200, "text": "12 V’un tamamını kullandın. LED’in üzerinde 3 V düşer; direncin gerilimi 12 − 3 = 9 V." },
+            { "text": "Önce direncin üzerindeki gerilimi bul: kaynak eksi LED gerilimi." },
+            { "text": "Güç için P = V × I: direncin gerilimi ile akımı çarp." }
+          ],
+          "followUp": { "prompt": "Hangi kılıf yeterli?", "options": ["0603 (100 mW)", "0805 (125 mW)", "1206 (250 mW)"], "correct": 2 },
+          "source": "Slayt 20"
+        },
+        {
+          "id": "q-paralel",
+          "type": "choice",
+          "prompt": "Paralel bağlı 1 kΩ ve 2,2 kΩ’dan hangisi daha çok ısınır?",
+          "options": ["1 kΩ", "2,2 kΩ", "İkisi eşit"],
+          "correct": 0,
+          "solution": "Paralelde gerilim aynıdır; küçük direnç daha çok akım çeker: P1 = 576 mW, P2 = 262 mW.",
+          "hints": [{ "text": "Paralelde iki direncin üzerindeki gerilim aynıdır. P = V² / R ile karşılaştır." }],
+          "source": "Slayt 10"
+        }
+      ]
+    },
+    { "type": "circuit-task", "title": "Devre görevi", "taskIds": ["a1-d1-led"] },
+    { "type": "realworld", "title": "Masadaki deney", "experimentIds": ["a1-d1-deney"] }
+  ]
+}

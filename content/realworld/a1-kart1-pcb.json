@@ -1,0 +1,61 @@
+{
+  "id": "a1-kart1-pcb",
+  "lessonId": "a1-kart1",
+  "stageId": "asama-1",
+  "title": "Kart 1 PCB’si ve sipariş",
+  "summary": "Kart 1’in PCB’sini blok sırasını koruyarak çiz, DRC’yi temizle ve sipariş ver.",
+  "goalIds": [
+    "a1-h15"
+  ],
+  "materials": [
+    "KiCad",
+    "ERC’si temiz Kart 1 şematiği",
+    "Üreticinin tasarım kuralları"
+  ],
+  "safety": [
+    "Bu iş masada enerji gerektirmez."
+  ],
+  "steps": [
+    {
+      "text": "Giriş klemensini bir kenara, çıkış klemensini karşı kenara koy; anten kartın dışına baksın."
+    },
+    {
+      "text": "Buck’ın bobin ve kondansatörlerini datasheet’teki yerleşime göre diz; dekuplajı pinlerin yanına koy."
+    },
+    {
+      "text": "Alt katman kesintisiz GND; güç yollarını akıma göre genişlet (Slayt 92)."
+    },
+    {
+      "text": "DRC sıfır hata ve bağlanmamış net yok.",
+      "measurementId": "drc"
+    },
+    {
+      "text": "Gerber’i katman katman incele, serigrafiyi kontrol et ve sipariş ver (2 katman, 1,6 mm, 1 oz, 5 adet)."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "drc",
+      "label": "DRC hata sayısı",
+      "unit": "adet",
+      "expected": 0,
+      "range": [
+        0,
+        0
+      ]
+    }
+  ],
+  "causes": [
+    "DRC hatası ya da bağlanmamış net kaldıysa siparişi beklet; KiCad bölümündeki DRC kontrolüne dön."
+  ],
+  "checklist": [
+    "Giriş ve çıkış klemensleri karşı kenarlarda",
+    "Anten kartın dışına bakıyor, altında bakır yok",
+    "Buck çevresi datasheet yerleşimine göre",
+    "Dekuplaj kondansatörleri pinlerin hemen yanında",
+    "DRC sıfır hata, bağlanmamış net yok",
+    "Serigrafide artı/eksi, pin 1, revizyon ve tarih var",
+    "Sipariş verildi"
+  ],
+  "source": "Slayt 95, Slayt 92, Slayt 93"
+}

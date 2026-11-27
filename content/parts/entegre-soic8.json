@@ -1,0 +1,22 @@
+{
+  "id": "entegre-soic8",
+  "name": "Entegre (SOIC-8)",
+  "category": "yariiletken",
+  "symbolNote": "Dikdörtgen kutu, pin numaralarıyla. Referans harfi U.",
+  "realLook": "Sekiz bacaklı, iki yanda dörder bacak.",
+  "orientation": "Nokta ya da çentik 1 numaralı bacağı gösterir.",
+  "uses": [
+    {
+      "task": "Buck regülatör ve diğer entegreler",
+      "detail": "Bacaklı kılıf elle lehim için uygundur",
+      "example": "36 V girişli buck entegresi"
+    }
+  ],
+  "typicalValues": [],
+  "notes": [
+    "Her güç pinine 100 nF dekuplaj.",
+    "Lehim: pin 1 yönünü kontrol et, köşedeki bir bacağı sabitle, flux sür, kalanları sırayla geç.",
+    "İlk kartta QFN’den kaçın."
+  ],
+  "source": "Slayt 73, Slayt 88, Slayt 91, Slayt 96"
+}

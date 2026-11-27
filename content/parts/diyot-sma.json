@@ -1,0 +1,25 @@
+{
+  "id": "diyot-sma",
+  "name": "Diyot (SMA kılıf)",
+  "kind": "diode",
+  "category": "yariiletken",
+  "symbolNote": "Ok ve çizgi: ok akımın geçebildiği yönü gösterir, çizgili uç katottur. Referans harfi D.",
+  "realLook": "Siyah gövde. Açık renkli çizgi katodu gösterir.",
+  "orientation": "Parça üzerindeki çizgi katottur; şemadaki katot çizgisi ve PCB serigrafisiyle aynı yöne bakmalı.",
+  "uses": [
+    {
+      "task": "Tek yönlü iletim",
+      "detail": "Doğru yönde yaklaşık 0,7 V düşümle iletir, ters yönde akım geçirmez"
+    }
+  ],
+  "typicalValues": [
+    "VF ≈ 0,7 V (silikon)",
+    "VRRM: 24 V sistemde en az 40–60 V sınıfı",
+    "IF: çalışma akımının en az iki katı"
+  ],
+  "notes": [
+    "Kayıp P = VF × I.",
+    "Deney: multimetrenin diyot kademesinde bir yönde 0,5–0,7 V, diğer yönde ‘OL’."
+  ],
+  "source": "Slayt 35, Slayt 36, Slayt 73"
+}

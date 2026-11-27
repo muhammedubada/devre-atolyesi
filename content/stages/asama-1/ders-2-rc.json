@@ -1,0 +1,1564 @@
+{
+  "id": "a1-d2",
+  "stageId": "asama-1",
+  "order": 2,
+  "kind": "lesson",
+  "title": "Kondansatör ve RC",
+  "subtitle": "Zamanı devreye sokmak",
+  "goal": "Bu dersin sonunda bir RC devresinin ne kadar sürede dolacağını ve hangi frekansları süzeceğini hesaplayabileceksin.",
+  "duration": "yaklaşık 45 dakika",
+  "needs": "Deney için 100 kΩ direnç, 100 µF kondansatör ve kronometre.",
+  "goalIds": [
+    "a1-h2"
+  ],
+  "sections": [
+    {
+      "type": "concept",
+      "title": "Kondansatör küçük bir yük deposudur",
+      "body": "Karttaki üç görevi: besleme dalgalanmasını süzmek (büyük değerler), entegrenin ani akım ihtiyacını karşılamak (her güç pinine **100 nF dekuplaj**) ve zamanlama ya da filtre oluşturmak (RC).",
+      "cards": [
+        {
+          "title": "Ne yapar?",
+          "body": "Üzerine gerilim uygulanınca yük depolar, gerilim düşünce geri verir. Su benzetmesinde depo: dolması ve boşalması zaman alır."
+        },
+        {
+          "title": "Birimi Farad (F)",
+          "body": "Pratikte pF, nF ve µF kullanılır. 100 nF = 0,1 µF. Değer büyüdükçe depo büyür."
+        },
+        {
+          "title": "Gerilim sınıfı",
+          "body": "Dayanabileceği en yüksek gerilim. 24 V hatta en az 50 V sınıfı seç. Elektrolitik tipin artı ve eksi bacağı vardır; ters bağlanmaz."
+        }
+      ],
+      "note": "Seramik kondansatörlerde (MLCC) kutup yoktur. Üzerindeki gerilim arttıkça gerçek kapasitesi düşer; bu ayrıntı Aşama 3’te önem kazanacak.",
+      "source": "Slayt 23"
+    },
+    {
+      "type": "animation",
+      "title": "Kondansatör önce hızlı, sonra giderek yavaş dolar",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 5
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 100000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "C1",
+            "kind": "capacitor",
+            "x": 10,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "C": 0.0001
+            },
+            "label": "C1"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 11.5,
+            "y": 1,
+            "text": "Kondansatör gerilimi",
+            "probe": {
+              "component": "C1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "transient": {
+        "tEnd": 50,
+        "dt": 0.05,
+        "playbackSeconds": 8
+      },
+      "caption": "Direnç üzerinden dolan bir kondansatörde akımı belirleyen şey, kaynak ile kondansatör arasındaki gerilim farkıdır. Devre: 5 V, 100 kΩ, 100 µF (Slayt 33’teki deney); 50 s = 5τ.",
+      "bullets": [
+        "Başta: kondansatör boş, fark büyük, akım büyük. Gerilim hızla yükselir.",
+        "Doldukça: fark küçülür, akım azalır, yükselme yavaşlar.",
+        "Sonda: fark sıfıra yaklaşır, akım durur."
+      ],
+      "ariaLabel": "5 voltluk kaynak, 100 kiloohmluk direnç ve 100 mikrofaradlık kondansatörden oluşan seri RC devresi. Kondansatör gerilimi sıfırdan başlayıp önce hızlı, sonra yavaşlayarak 5 V’a yaklaşır.",
+      "note": "Boşalma da aynı eğrinin tersidir: önce hızlı, sonra yavaş.",
+      "source": "Slayt 24"
+    },
+    {
+      "type": "formula",
+      "title": "Zaman sabiti: dolma hızını tek sayıyla söyler",
+      "formulas": [
+        {
+          "expr": "τ = R × C",
+          "label": "Zaman sabiti",
+          "desc": "τ (tau), kondansatörün kaynak geriliminin %63’üne ulaşması için geçen süredir. Direnç ya da kapasite büyürse dolma yavaşlar."
+        }
+      ],
+      "shortcut": "Birim kısayolu: kΩ × µF = ms. 10 kΩ × 1 µF = 10 ms.",
+      "table": {
+        "caption": "Pratik kural: 5τ sonunda kondansatör dolmuş kabul edilir.",
+        "headers": [
+          "Geçen süre",
+          "Doluluk"
+        ],
+        "rows": [
+          [
+            "1τ",
+            "%63"
+          ],
+          [
+            "2τ",
+            "%86"
+          ],
+          [
+            "3τ",
+            "%95"
+          ],
+          [
+            "5τ",
+            "%99"
+          ]
+        ]
+      },
+      "note": "Doluluk oranı 1 − e^(−t/τ) formülünden gelir; tabloyu ezberlemek pratikte yeterlidir.",
+      "source": "Slayt 25"
+    },
+    {
+      "type": "animation",
+      "title": "ESP32 EN pini: açılış gecikmesi",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "3,3 V"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "C1",
+            "kind": "capacitor",
+            "x": 10,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "C": 0.000001
+            },
+            "label": "C1"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 11.5,
+            "y": 1,
+            "text": "EN",
+            "probe": {
+              "component": "C1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "transient": {
+        "tEnd": 0.05,
+        "dt": 0.00005,
+        "playbackSeconds": 6
+      },
+      "caption": "Besleme geldiğinde EN pini hemen yükselmez: τ = 10 kΩ × 1 µF = 10 ms sonra 3,3 V’un %63’üne ulaşır.",
+      "ariaLabel": "3,3 voltluk besleme, 10 kiloohmluk direnç ve EN pininden GND’ye 1 mikrofaradlık kondansatör. EN gerilimi 50 ms boyunca sıfırdan 3,3 V’a doğru yükselir.",
+      "note": "Kart 1’de bu RC’yi ESP32’nin EN pinine koyacaksın.",
+      "source": "Slayt 26"
+    },
+    {
+      "type": "worked-example",
+      "title": "ESP32’nin EN pinindeki RC neden var, ne kadar geciktirir?",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "3,3 V"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "C1",
+            "kind": "capacitor",
+            "x": 10,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "C": 0.000001
+            },
+            "label": "C1"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 11.5,
+            "y": 1,
+            "text": "EN",
+            "probe": {
+              "component": "C1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Devre: EN pini 10 kΩ ile 3,3 V’a, 1 µF ile GND’ye bağlı."
+        },
+        {
+          "text": "Zaman sabiti: τ = 10 kΩ × 1 µF = 10 ms.",
+          "predict": {
+            "label": "τ",
+            "value": 10,
+            "unit": "ms"
+          }
+        },
+        {
+          "text": "Anlamı: besleme geldiğinde EN pini hemen yükselmez; 10 ms sonra 3,3 V’un %63’üne (2,1 V) ulaşır.",
+          "predict": {
+            "label": "10 ms’deki EN gerilimi",
+            "value": 2.1,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Sonuç: işlemci, besleme gerilimi oturduktan sonra başlar. RC burada bir açılış gecikmesi sağlar."
+        }
+      ],
+      "takeaway": {
+        "title": "Aynı formül, başka işler",
+        "body": "Buton titreşimini bastırma (10 kΩ, 100 nF: 1 ms), ADC girişinde gürültü süzme, röleyi gecikmeli çekme. Hepsinde hesap τ = R × C."
+      },
+      "note": "Kart 1’de bu RC’yi ESP32’nin EN pinine koyacaksın.",
+      "source": "Slayt 26"
+    },
+    {
+      "type": "animation",
+      "title": "Buton bırakılınca pin 5τ içinde yükselir",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 4,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "3,3 V"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "B1",
+            "kind": "button",
+            "x": 10,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "pressed": 1,
+              "toggleAt": 0.001
+            },
+            "label": "Buton"
+          },
+          {
+            "id": "C1",
+            "kind": "capacitor",
+            "x": 14,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "C": 1e-7
+            },
+            "label": "C1"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 4,
+            "y": 12,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 14,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 0,
+                "y": 12
+              },
+              {
+                "x": 14,
+                "y": 12
+              },
+              {
+                "x": 14,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 12
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 15.5,
+            "y": 5,
+            "text": "Pin",
+            "probe": {
+              "component": "C1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": 4,
+            "y": 13.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "transient": {
+        "tEnd": 0.008,
+        "dt": 0.00001,
+        "playbackSeconds": 6
+      },
+      "caption": "Buton basılıyken pin GND’de. 1 ms’de buton bırakılıyor; pin 10 kΩ × 100 nF = 1 ms zaman sabitiyle, 5τ = 5 ms içinde yeniden 3,3 V’a çıkar. Daha kısa titreşimler pine yansımaz.",
+      "ariaLabel": "3,3 voltluk besleme, pini yukarı çeken 10 kiloohmluk direnç, pini GND’ye çeken buton ve pinden GND’ye 100 nanofaradlık kondansatör. Buton bırakıldıktan sonra pin gerilimi yaklaşık 5 ms içinde 3,3 V’a yükselir.",
+      "note": "Basış anında kondansatör doğrudan buton üzerinden boşalır; butonla seri 100 Ω eklemek kontakları korur.",
+      "source": "Slayt 27"
+    },
+    {
+      "type": "worked-example",
+      "title": "Buton titreşimini RC ile bastırmak",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 4,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "3,3 V"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "B1",
+            "kind": "button",
+            "x": 10,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "pressed": 0
+            },
+            "label": "Buton"
+          },
+          {
+            "id": "C1",
+            "kind": "capacitor",
+            "x": 14,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "C": 1e-7
+            },
+            "label": "C1"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 4,
+            "y": 12,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 14,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 0,
+                "y": 12
+              },
+              {
+                "x": 14,
+                "y": 12
+              },
+              {
+                "x": 14,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 12
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 15.5,
+            "y": 5,
+            "text": "Pin",
+            "probe": {
+              "component": "C1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": 4,
+            "y": 13.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Sorun: mekanik buton basılırken birkaç milisaniye boyunca açılıp kapanır; işlemci bunu birden çok basış sanar."
+        },
+        {
+          "text": "Devre: pin 10 kΩ ile 3,3 V’a bağlı, buton pini GND’ye çekiyor, pinden GND’ye 100 nF."
+        },
+        {
+          "text": "Zaman sabiti: τ = 10 kΩ × 100 nF = 1 ms.",
+          "predict": {
+            "label": "τ",
+            "value": 1,
+            "unit": "ms"
+          }
+        },
+        {
+          "text": "Etki: buton bırakıldığında pin gerilimi 5τ = 5 ms içinde yeniden yükselir; daha kısa titreşimler pine yansımaz.",
+          "predict": {
+            "label": "5τ",
+            "value": 5,
+            "unit": "ms"
+          }
+        },
+        {
+          "text": "Karar: titreşim 5 ms’den uzun sürüyorsa kondansatörü 1 µF yap (τ = 10 ms) ya da yazılımda da bekleme ekle."
+        }
+      ],
+      "takeaway": {
+        "title": "Bedeli",
+        "body": "Filtre büyüdükçe tepki yavaşlar. τ = 10 ms insan için fark edilmez; ama hızlı bir sensör girişinde sinyali kaçırırsın."
+      },
+      "note": "Basış anında kondansatör doğrudan buton üzerinden boşalır; butonla seri 100 Ω eklemek kontakları korur.",
+      "source": "Slayt 27"
+    },
+    {
+      "type": "worked-example",
+      "title": "Besleme kondansatörü kartı ne kadar süre ayakta tutar?",
+      "steps": [
+        {
+          "text": "Formül: sabit akımla boşalan kondansatörde ΔV = I × t / C."
+        },
+        {
+          "text": "Verilenler: 470 µF kondansatör, kart 100 mA çekiyor, gerilimin 2 V düşmesine izin var."
+        },
+        {
+          "text": "Süre: t = C × ΔV / I = 0,00047 × 2 / 0,1 = 9,4 ms.",
+          "predict": {
+            "label": "Süre",
+            "value": 9.4,
+            "unit": "ms"
+          }
+        },
+        {
+          "text": "Anlamı: besleme 9 ms’den kısa kesilirse kart bunu hissetmez."
+        },
+        {
+          "text": "Karar: 20 ms’lik kesintiye dayanmak isteniyorsa en az 1000 µF gerekir.",
+          "predict": {
+            "label": "20 ms için en az C",
+            "value": 1000,
+            "unit": "µF"
+          }
+        }
+      ],
+      "takeaway": {
+        "title": "Nerede işe yarar?",
+        "body": "Panoda kontaktör çekerken besleme anlık çöker. Giriş kondansatörünün değeri bu hesapla seçilir; “büyük olsun” demek yerine süreyi hesapla."
+      },
+      "note": "Buck regülatörün önündeki kondansatörde izin verilen düşüm daha büyüktür (24 V’tan 10 V’a kadar), bu yüzden süre daha da uzar.",
+      "source": "Slayt 28"
+    },
+    {
+      "type": "formula",
+      "title": "Aynı RC devresi hızlı değişimleri süzer",
+      "formulas": [
+        {
+          "expr": "fc = 1 / (2π × R × C)",
+          "label": "Kesim frekansı",
+          "desc": "Bunun üstündeki frekanslar giderek daha çok zayıflar."
+        }
+      ],
+      "body": "Giriş: sinyal + gürültü; çıkış: süzülmüş sinyal. Kondansatör hızlı dolup boşalamaz. Bu yüzden yavaş değişimler çıkışa geçer, hızlı değişimler (gürültü) zayıflar. Buna **alçak geçiren filtre** denir.\n\nÖrnek: 10 kΩ ve 100 nF için fc = 1 / (6,28 × 10 000 × 0,0000001) ≈ 159 Hz. Yavaş değişen bir sensör sinyali için uygundur.",
+      "note": "Kesim frekansını sinyalin en hızlı değişiminin 5–10 katı seç; daha düşüğü sinyalin kendisini de yavaşlatır.",
+      "source": "Slayt 29"
+    },
+    {
+      "type": "worked-example",
+      "title": "ADC girişi için filtre tasarlamak",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "Sensör"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "C1",
+            "kind": "capacitor",
+            "x": 10,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "C": 1.5e-7
+            },
+            "label": "C1"
+          },
+          {
+            "id": "VM1",
+            "kind": "voltmeter",
+            "x": 14,
+            "y": 2,
+            "rot": 90,
+            "params": {},
+            "label": "ADC pini"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 10,
+                "y": 2
+              },
+              {
+                "x": 10,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 14,
+                "y": 8
+              },
+              {
+                "x": 14,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 10,
+                "y": 6
+              },
+              {
+                "x": 10,
+                "y": 8
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 15.5,
+            "y": 1,
+            "text": "ADC",
+            "probe": {
+              "component": "VM1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "İstek: yavaş değişen bir sensör sinyali ölçülecek; 100 Hz’in üstündeki gürültü süzülsün."
+        },
+        {
+          "text": "Direnci seç: R = 10 kΩ (yaygın ve sinyal kaynağını yormaz)."
+        },
+        {
+          "text": "Kapasiteyi hesapla: C = 1 / (2π × R × fc) = 1 / (6,28 × 10 000 × 100) = 159 nF.",
+          "predict": {
+            "label": "C",
+            "value": 159,
+            "unit": "nF",
+            "accept": [
+              150
+            ]
+          }
+        },
+        {
+          "text": "Standart değer: 150 nF. Gerçek kesim frekansı: 1 / (6,28 × 10 000 × 0,00000015) = 106 Hz.",
+          "predict": {
+            "label": "Gerçek fc",
+            "value": 106,
+            "unit": "Hz"
+          }
+        },
+        {
+          "text": "Yerleşim: kondansatör ADC pininin hemen yanına, direnç ondan önce."
+        }
+      ],
+      "takeaway": {
+        "title": "Tasarım sırası",
+        "body": "Önce istenen frekansı belirle, bir elemanı (genellikle direnci) seç, diğerini hesapla, standart değere yuvarla ve sonucu yeniden hesapla."
+      },
+      "note": "Gerilim bölücünün çıkışına kondansatör eklersen bölücünün dirençleri filtrenin direnci olur: R1 ve R2’nin paraleli.",
+      "source": "Slayt 30"
+    },
+    {
+      "type": "playground",
+      "title": "Deneme: pull-up direnci ve buton",
+      "intro": "Butona bas ve bırak; pin geriliminin 3,3 V ile 0 V arasında değiştiğini gör. Pull-up direncini değiştir: basılıyken butondan geçen akım I = 3,3 V / R. Bu deneme kararlı durumu (DC) gösterir; kondansatör DC’de akım geçirmez, bu yüzden pin gerilimini değiştirmez. Dolma süresini (5τ) yukarıdaki hareketli devrede izle: τ = R × C, 10 kΩ ve 100 nF ile 1 ms.",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 4,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "3,3 V"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "B1",
+            "kind": "button",
+            "x": 10,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "pressed": 0
+            },
+            "label": "Buton"
+          },
+          {
+            "id": "C1",
+            "kind": "capacitor",
+            "x": 14,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "C": 1e-7
+            },
+            "label": "C1"
+          },
+          {
+            "id": "VM1",
+            "kind": "voltmeter",
+            "x": 18,
+            "y": 6,
+            "rot": 90,
+            "params": {},
+            "label": "GPIO pini"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 4,
+            "y": 12,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 18,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 0,
+                "y": 12
+              },
+              {
+                "x": 18,
+                "y": 12
+              },
+              {
+                "x": 18,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 10,
+                "y": 12
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 14,
+                "y": 10
+              },
+              {
+                "x": 14,
+                "y": 12
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 19.5,
+            "y": 5,
+            "text": "Pin",
+            "probe": {
+              "component": "VM1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": 4,
+            "y": 13.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "sliders": [
+        {
+          "component": "R1",
+          "param": "R",
+          "label": "R1 (pull-up)",
+          "min": 1,
+          "max": 100,
+          "log": true,
+          "unit": "kΩ",
+          "snap": [
+            1,
+            1.2,
+            1.5,
+            1.8,
+            2.2,
+            2.7,
+            3.3,
+            3.9,
+            4.7,
+            5.6,
+            6.8,
+            8.2,
+            10,
+            12,
+            15,
+            18,
+            22,
+            27,
+            33,
+            39,
+            47,
+            56,
+            68,
+            82,
+            100
+          ]
+        }
+      ],
+      "toggles": [
+        {
+          "label": "Butona bas",
+          "component": "B1",
+          "param": "pressed",
+          "on": 1,
+          "off": 0
+        }
+      ],
+      "readouts": [
+        {
+          "label": "Pin gerilimi",
+          "source": {
+            "type": "element",
+            "component": "VM1",
+            "field": "v"
+          },
+          "unit": "V"
+        },
+        {
+          "label": "Pull-up akımı",
+          "source": {
+            "type": "element",
+            "component": "R1",
+            "field": "i"
+          },
+          "unit": "mA"
+        },
+        {
+          "label": "Kondansatör gerilimi",
+          "source": {
+            "type": "element",
+            "component": "C1",
+            "field": "v"
+          },
+          "unit": "V"
+        }
+      ],
+      "ariaLabel": "3,3 voltluk besleme, ayarlanabilir pull-up direnci, pini GND’ye çeken buton, pinden GND’ye 100 nanofaradlık kondansatör ve pin gerilimini gösteren voltmetre."
+    },
+    {
+      "type": "questions",
+      "title": "Kendin çöz",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "a1-d2-s31-1",
+          "prompt": "47 kΩ ve 10 µF’lık RC’nin zaman sabiti nedir?",
+          "answers": [
+            {
+              "label": "τ",
+              "value": 470,
+              "unit": "ms"
+            }
+          ],
+          "solution": "τ = 47 × 10 = 470 ms.",
+          "hints": [
+            {
+              "text": "τ = R × C. Birim kısayolu: kΩ × µF = ms."
+            },
+            {
+              "whenValue": 0.47,
+              "text": "Bu değer saniye cinsinden. Cevabı ms olarak gir."
+            },
+            {
+              "whenValue": 4.7,
+              "text": "Çarpımda bir basamak kaymış. 47 × 10’u yeniden hesapla."
+            },
+            {
+              "text": "Yanlış çıktıysa Slayt 26’daki çözümlü örneğe dön ve adımları karşılaştır."
+            }
+          ],
+          "source": "Slayt 31"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d2-s31-2",
+          "prompt": "100 kΩ ve 100 µF ile kondansatör ne kadar sürede dolmuş sayılır?",
+          "answers": [
+            {
+              "label": "τ",
+              "value": 10,
+              "unit": "s"
+            },
+            {
+              "label": "Dolma süresi",
+              "value": 50,
+              "unit": "s"
+            }
+          ],
+          "solution": "τ = 10 s, dolma süresi 5τ = 50 s.",
+          "hints": [
+            {
+              "text": "Önce τ = R × C. kΩ × µF sonucu ms verir; saniyeye çevir."
+            },
+            {
+              "text": "Dolmuş kabul etmek için pratik kural: 5τ (Slayt 25)."
+            },
+            {
+              "whenValue": 10000,
+              "text": "kΩ × µF sonucu ms’dir. Cevabı saniye olarak gir."
+            },
+            {
+              "whenValue": 6.3,
+              "text": "%63 doluluk oranıdır, süre değil. τ’yi R × C ile bul."
+            }
+          ],
+          "source": "Slayt 31"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d2-s31-3",
+          "prompt": "1 kΩ ve 1 µF’lık filtrenin kesim frekansı nedir?",
+          "answers": [
+            {
+              "label": "fc",
+              "value": 159,
+              "unit": "Hz"
+            }
+          ],
+          "solution": "fc = 1 / (6,28 × 0,001) ≈ 159 Hz.",
+          "hints": [
+            {
+              "text": "Önce τ = R × C’yi saniye olarak bul, sonra fc = 1 / (2π × τ)."
+            },
+            {
+              "whenValue": 1000,
+              "text": "2π’yi unutmuşsun. fc = 1 / (2π × R × C)."
+            },
+            {
+              "whenValue": 0.159,
+              "text": "Birimleri kontrol et: R’yi Ω, C’yi F olarak al; sonuç Hz çıkar."
+            }
+          ],
+          "source": "Slayt 31"
+        }
+      ]
+    },
+    {
+      "type": "questions",
+      "title": "Ek sorular",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "a1-d2-s32-1",
+          "prompt": "22 kΩ ve 470 nF’lık RC’nin zaman sabiti nedir?",
+          "answers": [
+            {
+              "label": "τ",
+              "value": 10.3,
+              "unit": "ms"
+            }
+          ],
+          "solution": "τ = 22 × 0,47 = 10,3 ms.",
+          "hints": [
+            {
+              "text": "Kısayolu kullanmak için kapasiteyi µF’a çevir: 470 nF = 0,47 µF. Sonra kΩ × µF = ms."
+            },
+            {
+              "whenValue": 10340,
+              "text": "nF’ı µF’a çevirmemişsin. 470 nF = 0,47 µF."
+            },
+            {
+              "whenValue": 0.0103,
+              "text": "Bu değer saniye cinsinden. Cevabı ms olarak gir."
+            }
+          ],
+          "source": "Slayt 32"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d2-s32-2",
+          "prompt": "100 nF kondansatörle 1 kHz kesim frekansı için direnç kaç olmalı?",
+          "answers": [
+            {
+              "label": "R (standart değer)",
+              "value": 1.6,
+              "unit": "kΩ",
+              "accept": [
+                1.59
+              ]
+            }
+          ],
+          "solution": "R = 1 / (6,28 × 1000 × 0,0000001) ≈ 1,59 kΩ; standart 1,6 kΩ.",
+          "hints": [
+            {
+              "text": "fc formülünü R için düzenle: R = 1 / (2π × fc × C). C’yi farad olarak yaz."
+            },
+            {
+              "whenValue": 10,
+              "text": "2π’yi unutmuşsun. R = 1 / (2π × fc × C)."
+            },
+            {
+              "whenValue": 1590,
+              "text": "Değer Ω cinsinden. Cevabı kΩ olarak gir."
+            },
+            {
+              "text": "Birim kontrolü: µF’ı ve nF’ı farada çevirmeyi unutma (100 nF = 0,0000001 F)."
+            }
+          ],
+          "source": "Slayt 32"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d2-s32-3",
+          "prompt": "1000 µF kondansatör, 500 mA yük. Gerilim 1 V düşene kadar ne kadar süre geçer?",
+          "answers": [
+            {
+              "label": "Süre",
+              "value": 2,
+              "unit": "ms"
+            }
+          ],
+          "solution": "t = 0,001 × 1 / 0,5 = 2 ms.",
+          "hints": [
+            {
+              "text": "ΔV = I × t / C formülünü t için düzenle: t = C × ΔV / I (Slayt 28)."
+            },
+            {
+              "text": "Birim kontrolü: µF’ı farada çevirmeyi unutma (1000 µF = 0,001 F), akımı A olarak al."
+            },
+            {
+              "whenValue": 2000,
+              "text": "µF’ı farada çevirmemişsin. 1000 µF = 0,001 F."
+            },
+            {
+              "whenValue": 0.002,
+              "text": "Bu değer saniye cinsinden. Cevabı ms olarak gir."
+            },
+            {
+              "whenValue": 0.5,
+              "text": "Akımı paya koymuşsun. t = C × ΔV / I."
+            }
+          ],
+          "source": "Slayt 32"
+        }
+      ]
+    },
+    {
+      "type": "circuit-task",
+      "title": "Devre görevleri",
+      "taskIds": [
+        "a1-d2-kur-en-rc",
+        "a1-d2-kur-buton-rc",
+        "a1-d2-tasarla-adc-filtre",
+        "a1-d2-tasarla-buton-tau",
+        "a1-d2-hata-en-rc"
+      ]
+    },
+    {
+      "type": "realworld",
+      "title": "Masada dene: zaman sabitini kronometreyle ölç",
+      "experimentIds": [
+        "a1-d2-deney"
+      ]
+    }
+  ]
+}

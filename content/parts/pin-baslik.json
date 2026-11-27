@@ -1,0 +1,19 @@
+{
+  "id": "pin-baslik",
+  "name": "Pin başlık",
+  "category": "baglanti",
+  "symbolNote": "Konnektör sembolü. Referans harfi J.",
+  "realLook": "2,54 mm aralıklı pinler.",
+  "uses": [
+    {
+      "task": "Programlama ve ölçüm",
+      "detail": "Programlayıcı ve ölçüm için",
+      "example": "Kart 1: altı pinli başlık (3V3, GND, TX, RX, EN, IO0)"
+    }
+  ],
+  "typicalValues": [
+    "2,54 mm aralık"
+  ],
+  "notes": [],
+  "source": "Slayt 74, Slayt 95"
+}

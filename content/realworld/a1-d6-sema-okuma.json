@@ -1,0 +1,56 @@
+{
+  "id": "a1-d6-sema-okuma",
+  "lessonId": "a1-d6",
+  "stageId": "asama-1",
+  "title": "Bir geliştirme kartının şemasını oku",
+  "summary": "Bir ESP32 geliştirme kartının şemasını indir; dört soruyla oku ve on parçanın görevini bir kelimeyle yaz. Görevini açıklayamadığın parçaları işaretle.",
+  "goalIds": [],
+  "materials": [
+    "Bir ESP32 geliştirme kartının şeması (üreticinin sitesinden, ücretsiz)",
+    "Kâğıt ve kalem"
+  ],
+  "safety": [
+    "Bu alıştırma enerji gerektirmez."
+  ],
+  "steps": [
+    {
+      "text": "Besleme nereden giriyor? Giriş konnektörünü ve besleme sembollerini bul; kaç farklı gerilim var, yaz.",
+      "measurementId": "gerilim-sayisi"
+    },
+    {
+      "text": "GND’ler nerede? Her bloğun GND’ye nasıl döndüğünü izle. Birden fazla GND sembolü varsa nedenini sor."
+    },
+    {
+      "text": "Sinyal hangi yoldan gidiyor? Bir girişten başla, hat adlarını takip ederek çıkışa kadar git."
+    },
+    {
+      "text": "On parça seç ve her birinin görevini bir kelimeyle yaz: akım sınırlama, pull-up, filtre, dekuplaj …"
+    },
+    {
+      "text": "Görevini açıklayamadığın parçaları say ve günlüğe yaz.",
+      "measurementId": "aciklanamayan"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "gerilim-sayisi",
+      "label": "Şemadaki farklı besleme gerilimi sayısı",
+      "unit": "adet"
+    },
+    {
+      "id": "aciklanamayan",
+      "label": "Görevini açıklayamadığın parça sayısı",
+      "unit": "adet"
+    }
+  ],
+  "causes": [
+    "Görevini açıklayamadığın parça varsa Slayt 75–78 tablolarına dön: değer çoğunlukla görevi ele verir (10 kΩ pull-up, 100 nF dekuplaj, miliohm akım ölçümü)."
+  ],
+  "checklist": [
+    "Besleme girişini ve bütün besleme gerilimlerini buldum",
+    "Her bloğun GND dönüşünü izledim",
+    "Bir sinyali girişten çıkışa hat adlarıyla takip ettim",
+    "On parçanın görevini bir kelimeyle yazdım"
+  ],
+  "source": "Slayt 83, Slayt 79"
+}

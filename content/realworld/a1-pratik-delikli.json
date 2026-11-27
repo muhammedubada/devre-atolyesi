@@ -1,0 +1,64 @@
+{
+  "id": "a1-pratik-delikli",
+  "lessonId": "a1-pratik",
+  "stageId": "asama-1",
+  "title": "Delikli plakete basit bir devre lehimle",
+  "summary": "Ders 1’deki LED devresini (24 V, 4,7 kΩ, LED) ya da Ders 6’daki LED göstergesini delikli plakete lehimle. Her lehimi gözle ve multimetreyle kontrol et, sonra çalıştır.",
+  "goalIds": [
+    "a1-h8"
+  ],
+  "materials": [
+    "Sıcaklık ayarlı havya, lehim teli, flux",
+    "Lehim pompası ya da fitili",
+    "Delikli plaket",
+    "4,7 kΩ direnç (1/4 W bacaklı) ve LED",
+    "Multimetre, büyüteç",
+    "Akım sınırlı ayarlı güç kaynağı"
+  ],
+  "safety": [
+    "Havya 330–350 °C: ucuna ve yeni lehimlenmiş bacaklara dokunma.",
+    "Çalışırken havalandırmayı açık tut; flux dumanını soluma.",
+    "İlk enerjide güç kaynağının akım sınırını 50 mA’e ayarla."
+  ],
+  "steps": [
+    {
+      "text": "Parçaları plakete yerleştir; LED’in uzun bacağı (anot) dirence, kısa bacağı (katot) GND’ye."
+    },
+    {
+      "text": "Havyayı 330–350 °C’ye ayarla. Ucu pad ile bacağa aynı anda değdir, 1–2 saniye sonra teli ver, önce teli sonra havyayı çek."
+    },
+    {
+      "text": "Fazla bacakları kes. Her lehimi büyüteçle kontrol et: parlak ve koni biçimli mi?"
+    },
+    {
+      "text": "Enerjisizken komşu pad’ler arasında kısa devre olup olmadığını multimetreyle ölç."
+    },
+    {
+      "text": "Kaynağı 24 V’a, akım sınırını 50 mA’e ayarla ve enerji ver: LED yanmalı. Direnç gerilimini ölç.",
+      "measurementId": "v-direnc"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "v-direnc",
+      "label": "Direnç gerilimi (çalışırken)",
+      "unit": "V",
+      "expected": 22,
+      "tolerance": 0.05
+    }
+  ],
+  "causes": [
+    "LED yanmıyorsa: LED ters takılmış olabilir (kısa bacak katot) ya da bir lehim soğuk kalmış olabilir.",
+    "Kaynak akım sınırına giriyorsa: komşu pad’ler arasında lehim köprüsü var; enerjiyi kes ve multimetreyle bul.",
+    "Mat, topak lehim: soğuk lehim. Flux sürüp yeniden ısıt.",
+    "Direnç toleransı ve LED ileri gerilimi küçük sapmalara yol açar."
+  ],
+  "checklist": [
+    "Havya 330–350 °C’ye ayarlıydı",
+    "Her lehim parlak ve koni biçimli",
+    "Komşu pad’ler arasında kısa devre yok (multimetreyle ölçüldü)",
+    "LED doğru yönde (uzun bacak anot)",
+    "Devre akım sınırıyla çalıştırıldı"
+  ],
+  "source": "Slayt 88"
+}

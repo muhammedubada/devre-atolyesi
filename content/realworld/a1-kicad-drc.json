@@ -1,0 +1,68 @@
+{
+  "id": "a1-kicad-drc",
+  "lessonId": "a1-kicad",
+  "stageId": "asama-1",
+  "title": "Hatasız DRC",
+  "summary": "Üreticinin kurallarını KiCad’e gir ve DRC’yi sıfır hataya, bağlanmamış net sayısını sıfıra indir.",
+  "goalIds": [
+    "a1-h12"
+  ],
+  "materials": [
+    "KiCad",
+    "Çizilmiş PCB",
+    "Üreticinin tasarım kuralları sayfası"
+  ],
+  "safety": [
+    "Bu iş masada enerji gerektirmez. Projeyi sık kaydet ve şematik ile PCB’yi her değişiklikten sonra eşitle."
+  ],
+  "steps": [
+    {
+      "text": "Üreticinin sayfasından en dar yol, boşluk ve en küçük delik değerlerini oku (tipik: 0,15 mm yol ve boşluk, 0,3 mm delik) ve KiCad’de tasarım kurallarına gir."
+    },
+    {
+      "text": "Kart kenarını (Edge.Cuts) kapalı bir şekil olarak çiz."
+    },
+    {
+      "text": "DRC’yi çalıştır. Hata sayısını gir.",
+      "measurementId": "drc"
+    },
+    {
+      "text": "Bağlanmamış net sayısını gir.",
+      "measurementId": "net"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "drc",
+      "label": "DRC hata sayısı",
+      "unit": "adet",
+      "expected": 0,
+      "range": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "net",
+      "label": "Bağlanmamış net sayısı",
+      "unit": "adet",
+      "expected": 0,
+      "range": [
+        0,
+        0
+      ]
+    }
+  ],
+  "causes": [
+    "Bağlanmamış net kaldıysa: bir yol eksik ya da GND dökme alanı bir pine ulaşmıyor; dökme alanını yeniden doldur.",
+    "Boşluk hatası: yollar üreticinin sınırından daha yakın; yolu taşı ya da kuralı üreticinin değerine göre kontrol et.",
+    "Edge.Cuts hatası: kart kenarı kapalı değil; köşelerin birleştiğini kontrol et."
+  ],
+  "checklist": [
+    "Üretici kuralları KiCad’e girildi",
+    "Edge.Cuts kapalı bir şekil",
+    "DRC sıfır hata",
+    "Bağlanmamış net yok"
+  ],
+  "source": "Slayt 93"
+}

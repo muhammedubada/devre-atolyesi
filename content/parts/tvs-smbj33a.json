@@ -1,0 +1,26 @@
+{
+  "id": "tvs-smbj33a",
+  "name": "TVS diyot (SMBJ33A)",
+  "category": "yariiletken",
+  "symbolNote": "Diyot ailesinden; çizgili uç katot. Hat ile GND arasına paralel çizilir.",
+  "realLook": "SMB kılıf: diyota benzer, daha iridir.",
+  "orientation": "Çizgili uç katottur.",
+  "uses": [
+    {
+      "task": "Darbe koruması",
+      "detail": "Besleme ve haberleşme hatlarında ani darbeleri kırpar",
+      "example": "24 V girişte SMBJ33A"
+    }
+  ],
+  "typicalValues": [
+    "VRWM 33 V (normalde iletmez)",
+    "VBR ≈ 37 V (iletime başlar)",
+    "VC ≈ 53 V (darbe sırasında en yüksek hat gerilimi)"
+  ],
+  "notes": [
+    "TVS’den sonraki parçalar en az VC değerine dayanmalı ya da kısa süreli bu gerilimi kaldırabilmeli.",
+    "VRWM hattın en yüksek normal geriliminin üstünde olmalı: 24 V hatta 33 V.",
+    "Değerleri datasheet’ten doğrula."
+  ],
+  "source": "Slayt 41, Slayt 42, Slayt 45, Slayt 73, Slayt 77"
+}

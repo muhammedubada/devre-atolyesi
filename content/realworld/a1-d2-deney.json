@@ -1,0 +1,74 @@
+{
+  "id": "a1-d2-deney",
+  "lessonId": "a1-d2",
+  "stageId": "asama-1",
+  "title": "Zaman sabitini kronometreyle ölç",
+  "summary": "5 V, 100 kΩ ve 100 µF ile kondansatörün 3,16 V’a ulaşma süresini ölç ve τ = R × C = 10 s ile karşılaştır.",
+  "goalIds": [
+    "a1-h2"
+  ],
+  "materials": [
+    "Ayarlı güç kaynağı (5 V)",
+    "Multimetre",
+    "Kronometre",
+    "Breadboard ve jumper kablolar",
+    "100 kΩ direnç",
+    "100 µF elektrolitik kondansatör",
+    "47 kΩ direnç (ikinci tur)",
+    "Kondansatörü boşaltmak için bir direnç"
+  ],
+  "safety": [
+    "Elektrolitik kondansatörün eksi bacağını GND’ye bağla; ters bağlanmaz.",
+    "Güç kaynağının akım sınırını düşük tut (Ders 1’deki gibi 50 mA).",
+    "Tekrarlamadan önce kondansatörü bir dirençle boşalt."
+  ],
+  "steps": [
+    {
+      "text": "Kur: 5 V kaynak, 100 kΩ direnç ve 100 µF kondansatör seri. Multimetre kondansatörün uçlarında, gerilim kademesinde."
+    },
+    {
+      "text": "Hesapla: τ = 100 kΩ × 100 µF = 10 s. Hedef gerilim: 5 V × 0,63 = 3,16 V."
+    },
+    {
+      "text": "Ölç: kaynağı aç, 3,16 V’a ulaşma süresini kronometreyle ölç. 8–12 s arası normaldir.",
+      "measurementId": "tau-100k"
+    },
+    {
+      "text": "Kaynağı kapat, kondansatörü bir dirençle boşalt."
+    },
+    {
+      "text": "İkinci tur: direnci 47 kΩ yap, ölçümü tekrarla ve sürenin yarıya indiğini gör.",
+      "measurementId": "tau-47k"
+    },
+    {
+      "text": "Sonuç uyuşuyorsa hedef listesinde “RC filtre” kutusunu işaretle."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "tau-100k",
+      "label": "3,16 V’a ulaşma süresi (100 kΩ)",
+      "unit": "s",
+      "expected": 10,
+      "range": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "tau-47k",
+      "label": "3,16 V’a ulaşma süresi (47 kΩ)",
+      "unit": "s",
+      "expected": 4.7,
+      "tolerance": 0.2
+    }
+  ],
+  "causes": [
+    "Kondansatör toleransı: elektrolitik kondansatörün toleransı ±%20’dir; sonucun tam 10 s çıkmaması bundandır.",
+    "Direnç toleransı: %5 toleranslı direnç τ’yu da aynı oranda kaydırır.",
+    "Kronometre: başlatma ve durdurma anındaki tepki süresi ölçüme eklenir.",
+    "Kondansatör tam boşalmamış olabilir: başlangıç gerilimi sıfır değilse süre kısa çıkar.",
+    "Multimetre yüklemesi: multimetrenin iç direnci (genellikle 10 MΩ) kondansatöre paralel küçük bir yük oluşturur."
+  ],
+  "source": "Slayt 33"
+}

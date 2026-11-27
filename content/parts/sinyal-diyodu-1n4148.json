@@ -1,0 +1,21 @@
+{
+  "id": "sinyal-diyodu-1n4148",
+  "name": "Sinyal diyodu (1N4148)",
+  "kind": "diode",
+  "category": "yariiletken",
+  "symbolNote": "Diyot sembolü; çizgili uç katot. Referans harfi D.",
+  "realLook": "Kaynakta görünüşü verilmemiş.",
+  "orientation": "Çizgili uç katottur.",
+  "uses": [
+    {
+      "task": "Küçük akımlı kırpma, küçük röle bobini",
+      "detail": "Küçük akımlı devrelerde kırpma ve serbest geçiş",
+      "example": "1N4148"
+    }
+  ],
+  "typicalValues": [],
+  "notes": [
+    "Röle bobini için diyot akımı en az bobin akımı kadar olmalı (24 V, 50 mA röle: IF ≥ 50 mA, pay ile 100 mA; VRRM ≥ 40 V)."
+  ],
+  "source": "Slayt 46, Slayt 77"
+}

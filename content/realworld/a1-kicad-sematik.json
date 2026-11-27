@@ -1,0 +1,59 @@
+{
+  "id": "a1-kicad-sematik",
+  "lessonId": "a1-kicad",
+  "stageId": "asama-1",
+  "title": "Şematik ve ERC",
+  "summary": "Ders 6’da kâğıda çizdiğin üç devreyi (LED göstergesi, 24 V ölçüm girişi, röle sürücü) KiCad’de şematiğe dök ve ERC’yi sıfır hataya indir.",
+  "goalIds": [
+    "a1-h10"
+  ],
+  "materials": [
+    "KiCad",
+    "Ders 6 ödevindeki çizimler"
+  ],
+  "safety": [
+    "Bu iş masada enerji gerektirmez. Projeyi sık kaydet ve şematik ile PCB’yi her değişiklikten sonra eşitle."
+  ],
+  "steps": [
+    {
+      "text": "Yeni bir proje aç. Şematiği blok blok çiz ve her bloğun üstüne başlığını yaz."
+    },
+    {
+      "text": "Besleme için +24V, +3V3 ve GND sembollerini kullan; uzun tel çekme."
+    },
+    {
+      "text": "Uzak bağlantılar için anlamlı net etiketleri kullan (OUT1, LED_PWR …)."
+    },
+    {
+      "text": "Her entegre güç pinine 100 nF dekuplaj koy. Değer ve footprint’i şimdiden ata."
+    },
+    {
+      "text": "ERC’yi çalıştır. “Güç girişi sürülmüyor” uyarısı için PWR_FLAG ekle. Kalan hata sayısını gir.",
+      "measurementId": "erc"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "erc",
+      "label": "ERC hata sayısı",
+      "unit": "adet",
+      "expected": 0,
+      "range": [
+        0,
+        0
+      ]
+    }
+  ],
+  "causes": [
+    "ERC hatası kaldıysa: güç hatlarında PWR_FLAG eksik, bağlanmamış pin ya da aynı ada sahip iki farklı net olabilir. Her hatayı tek tek aç ve şematikte düzelt."
+  ],
+  "checklist": [
+    "Güç için sembol kullanıldı (+24V, +3V3, GND)",
+    "Uzak bağlantılarda anlamlı net etiketleri var",
+    "Her besleme pininde 100 nF dekuplaj var",
+    "Bütün parçaların değeri ve footprint’i atandı",
+    "ERC sıfır hata",
+    "Şematik blok blok, her bloğun başlığı yazılı"
+  ],
+  "source": "Slayt 90, Slayt 91"
+}

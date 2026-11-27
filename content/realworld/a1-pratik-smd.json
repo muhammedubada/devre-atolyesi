@@ -1,0 +1,60 @@
+{
+  "id": "a1-pratik-smd",
+  "lessonId": "a1-pratik",
+  "stageId": "asama-1",
+  "title": "SMD lehim: 0805 direnç ve SOIC entegre",
+  "summary": "Bir SMD lehim alıştırma kitinde 0805 direnç ve SOIC entegre lehimle. İlk denemeyi gerçek kartında yapma.",
+  "goalIds": [
+    "a1-h9"
+  ],
+  "materials": [
+    "SMD lehim alıştırma kiti (0805 pasifler ve SOIC entegre içeren)",
+    "Sıcaklık ayarlı havya, ince uç",
+    "Lehim teli, flux, lehim fitili",
+    "Cımbız",
+    "Büyüteç",
+    "Multimetre"
+  ],
+  "safety": [
+    "Havya ucuna ve sıcak parçalara dokunma; küçük SMD parçalar cımbızla tutulur.",
+    "Flux dumanını soluma; havalandırmayı açık tut."
+  ],
+  "steps": [
+    {
+      "text": "0805: önce tek pad’e az lehim koy."
+    },
+    {
+      "text": "Parçayı cımbızla tutup o pad’i ısıtarak oturt, sonra diğer ucunu lehimle."
+    },
+    {
+      "text": "SOIC: pin 1 yönünü kontrol et (nokta ya da çentik). Köşedeki bir bacağı sabitle."
+    },
+    {
+      "text": "Flux sür, kalan bacakları sırayla geç. Köprü olursa flux ve temiz uçla geri çek."
+    },
+    {
+      "text": "Gözle (büyüteçle) bak ve komşu bacaklar arasında kısa devre olup olmadığını multimetreyle ölç.",
+      "measurementId": "kopru"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "kopru",
+      "label": "Bulduğun lehim köprüsü sayısı (düzeltmeden önce)",
+      "unit": "adet"
+    }
+  ],
+  "causes": [
+    "Parça bir ucunda havaya kalkıyorsa (mezar taşı): iki pad’e eşit olmayan lehim verilmiş; önce tek pad, sonra diğer uç sırasını uygula.",
+    "Köprü: fazla lehim. Flux sür, temiz uçla geri çek ya da fitille al.",
+    "Entegre ters: pin 1 işareti serigrafiyle aynı yöne bakmıyor."
+  ],
+  "checklist": [
+    "0805: önce tek pad’e lehim, sonra parça, sonra diğer uç",
+    "SOIC: pin 1 yönü kontrol edildi",
+    "SOIC: önce köşedeki bir bacak sabitlendi, flux kullanıldı",
+    "Bütün lehimler büyüteçle kontrol edildi",
+    "Komşu bacaklar arasında kısa devre yok (multimetreyle ölçüldü)"
+  ],
+  "source": "Slayt 88, Slayt 73"
+}

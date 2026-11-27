@@ -1,0 +1,32 @@
+{
+  "id": "mosfet-n-sot23",
+  "name": "N-kanal MOSFET (SOT-23)",
+  "kind": "nmos",
+  "category": "yariiletken",
+  "symbolNote": "Üç uçlu sembol; gate soldaki ayrı uçtur, drain yukarıda, source aşağıda. Referans harfi Q.",
+  "realLook": "Üç bacaklı küçük kılıf.",
+  "orientation": "Bacak sırası datasheet’ten okunur.",
+  "uses": [
+    {
+      "task": "Yük anahtarlama",
+      "detail": "Low-side anahtar: yük artı hat ile drain arasında, source GND’de",
+      "example": "Kart 1 çıkış anahtarı"
+    },
+    {
+      "task": "Kayıpsız ters polarite koruması",
+      "detail": "Büyük akımlarda diyot yerine"
+    }
+  ],
+  "typicalValues": [
+    "VDS ≥ 40 V (24 V sistem), tercihen 60 V",
+    "RDS(on) ≤ 100 mΩ @ VGS = 4,5 V",
+    "SOT-23 RθJA ≈ 250 °C/W",
+    "Gate: 100 Ω seri, 10 kΩ pull-down"
+  ],
+  "notes": [
+    "3,3 V ile sürülecekse logic-level olmalı: RDS(on) VGS = 2,5 V ya da 4,5 V için verilmiş olmalı.",
+    "Kayıp P = I² × RDS(on); SOT-23 kabaca 0,3 W’a kadar.",
+    "Statik elektriğe duyarlıdır: dokunmadan önce topraklı bir yüzeye dokun."
+  ],
+  "source": "Slayt 50, Slayt 51, Slayt 52, Slayt 53, Slayt 55, Slayt 73, Slayt 77, Slayt 96"
+}

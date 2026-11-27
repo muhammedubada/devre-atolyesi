@@ -1,0 +1,52 @@
+{
+  "id": "kondansator-seramik",
+  "name": "Seramik kondansatör",
+  "kind": "capacitor",
+  "category": "pasif",
+  "symbolNote": "İki paralel çizgi. Referans harfi C; yanına değeri yazılır: “C2 100 nF”.",
+  "realLook": "Kahverengi ya da bej, üstü yazısız.",
+  "orientation": "Yönü yoktur.",
+  "uses": [
+    {
+      "task": "Dekuplaj",
+      "detail": "Her entegrenin her güç pininin hemen yanında; ani akımı karşılar",
+      "typical": "100 nF",
+      "example": "ESP32 yanında 100 nF + 10 µF"
+    },
+    {
+      "task": "Regülatör giriş/çıkışı",
+      "detail": "Regülatör giriş ve çıkışı, modül beslemesi",
+      "typical": "1 – 22 µF",
+      "example": "Buck çıkışında 22 µF"
+    },
+    {
+      "task": "Zamanlama (C0G)",
+      "detail": "Kristal yük kondansatörü, zamanlama; değeri sıcaklıkla değişmez",
+      "typical": "10 – 33 pF"
+    },
+    {
+      "task": "Zamanlama (RC)",
+      "detail": "Açılışı geciktirir",
+      "typical": "1 µF",
+      "example": "EN pini kondansatörü"
+    },
+    {
+      "task": "Titreşim filtresi",
+      "detail": "Buton pininde pull-up ile birlikte RC",
+      "typical": "100 nF",
+      "example": "10 kΩ ile τ = 1 ms"
+    }
+  ],
+  "typicalValues": [
+    "100 nF",
+    "1 – 22 µF",
+    "10 – 33 pF (C0G)"
+  ],
+  "notes": [
+    "Pine ne kadar yakınsa o kadar etkili.",
+    "Gerilim arttıkça büyük seramiklerin gerçek kapasitesi düşer.",
+    "Yazı olmadığı için şeritten çıkarınca karıştırma.",
+    "Seramik hızlıdır ve entegrelerin ani akımını karşılar; besleme girişinde elektrolitikle yan yana durur."
+  ],
+  "source": "Slayt 72, Slayt 76, Slayt 78, Slayt 79"
+}

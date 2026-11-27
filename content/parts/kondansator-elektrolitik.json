@@ -1,0 +1,27 @@
+{
+  "id": "kondansator-elektrolitik",
+  "name": "Elektrolitik kondansatör",
+  "kind": "capacitor",
+  "category": "pasif",
+  "symbolNote": "Kutuplu kondansatör sembolü; artı ucu işaretlidir. Referans harfi C.",
+  "realLook": "Silindir; 5–10 mm çapında.",
+  "orientation": "Kutupludur: şeritli taraf ve kısa bacak eksidir.",
+  "uses": [
+    {
+      "task": "Enerji deposu",
+      "detail": "Besleme girişinde enerji deposu, kısa kesintileri köprüleme, darbeleri yumuşatma",
+      "typical": "47 – 1000 µF",
+      "example": "Kart 1 girişinde 47 µF / 50 V"
+    }
+  ],
+  "typicalValues": [
+    "47 – 1000 µF",
+    "24 V hatta 50 V sınıfı"
+  ],
+  "notes": [
+    "Sıcakta ömrü kısalır.",
+    "Yavaştır ama çok enerji depolar; yanına 100 nF seramik konur.",
+    "Ters ve aşırı gerilime dayanıksızdır."
+  ],
+  "source": "Slayt 43, Slayt 72, Slayt 76, Slayt 78, Slayt 96"
+}

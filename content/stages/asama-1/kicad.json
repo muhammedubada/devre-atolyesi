@@ -1,0 +1,306 @@
+{
+  "id": "a1-kicad",
+  "stageId": "asama-1",
+  "order": 8,
+  "kind": "practice",
+  "title": "KiCad",
+  "subtitle": "Şematik doğruysa PCB’nin yarısı bitmiştir",
+  "goal": "Bu bölümün sonunda ERC’si temiz bir şematik, footprint’leri atanmış iki katmanlı bir PCB, hatasız DRC ve üretime gönderilebilecek Gerber ve delik dosyaların olacak.",
+  "duration": "birkaç oturum (KiCad menüleri için Phil’s Lab videosu)",
+  "needs": "Bilgisayarda KiCad. Ders 6’da kâğıda çizdiğin üç devre.",
+  "goalIds": [
+    "a1-h10",
+    "a1-h11",
+    "a1-h12",
+    "a1-h13"
+  ],
+  "sections": [
+    {
+      "type": "concept",
+      "title": "Dört KiCad hedefi",
+      "body": "Şematik doğruysa PCB’nin yarısı bitmiştir.",
+      "cards": [
+        {
+          "title": "Şematik ve ERC",
+          "body": "Semboller, bağlantılar ve elektriksel kural kontrolü."
+        },
+        {
+          "title": "Footprint ve PCB",
+          "body": "Her sembole kılıf ata, iki katmanlı kartı çiz."
+        },
+        {
+          "title": "Hatasız DRC",
+          "body": "Tasarım kuralı kontrolünde sıfır hata."
+        },
+        {
+          "title": "Üretim dosyaları",
+          "body": "Gerber ve delik dosyaları, üreticiye yükleme."
+        }
+      ],
+      "note": "KiCad’in menülerini Phil’s Lab videosundan izle; bu bölüm neyin neden yapıldığını anlatıyor.",
+      "source": "Slayt 89"
+    },
+    {
+      "type": "concept",
+      "title": "Karttan önce altı adım var ve sırası değişmez",
+      "body": "PCB’de bir bağlantıyı değiştirmek gerekirse **önce şematikte değiştir, sonra PCB’yi güncelle.** Şematik ile PCB’nin birbirinden kopması en zor bulunan hatadır.",
+      "cards": [
+        {
+          "title": "1 · Şematik",
+          "body": "Semboller ve bağlantılar."
+        },
+        {
+          "title": "2 · ERC",
+          "body": "Elektriksel kural kontrolü."
+        },
+        {
+          "title": "3 · Footprint",
+          "body": "Her sembole kılıf atama."
+        },
+        {
+          "title": "4 · PCB",
+          "body": "Yerleşim ve yol çizimi."
+        },
+        {
+          "title": "5 · DRC",
+          "body": "Tasarım kuralı kontrolü."
+        },
+        {
+          "title": "6 · Gerber",
+          "body": "Üretim dosyaları."
+        }
+      ],
+      "note": "ERC ve DRC’yi atlamak zaman kazandırmaz: gözden kaçan tek bir bağlantı, iki haftalık bir kart revizyonuna mal olur.",
+      "source": "Slayt 90"
+    },
+    {
+      "type": "concept",
+      "title": "Şematikte beş alışkanlık hataların çoğunu önler",
+      "body": "Ders 6’daki altı kural KiCad’de de geçerli. Bunlara beş alışkanlık ekle:",
+      "cards": [
+        {
+          "title": "Güç için sembol kullan",
+          "body": "+24V, +3V3 ve GND sembolleri. Besleme hatlarını uzun tellerle dolaştırma."
+        },
+        {
+          "title": "Uzak bağlantıda net etiketi",
+          "body": "Adı anlamlı olsun (OUT1, LED_PWR gibi)."
+        },
+        {
+          "title": "Her besleme pinine 100 nF",
+          "body": "Entegrenin her güç pinine birer dekuplaj kondansatörü."
+        },
+        {
+          "title": "Değer ve footprint’i şematikteyken ata",
+          "body": "PCB aşamasına eksik parça bırakma."
+        },
+        {
+          "title": "ERC’yi sıfır hataya indir",
+          "body": "“Güç girişi sürülmüyor” uyarısı için ilgili hatta PWR_FLAG ekle."
+        }
+      ],
+      "note": "Şematiği blok blok çiz: besleme, işlemci, çıkış. Her bloğun üstüne ne olduğunu yaz; üç ay sonra kendi şemanı okuyabilmelisin.",
+      "source": "Slayt 91"
+    },
+    {
+      "type": "formula",
+      "title": "İki katmanlı kartta yerleşim, yol çizmekten önce gelir",
+      "formulas": [
+        {
+          "expr": "P = I² × R",
+          "label": "Yol kaybı",
+          "desc": "Yol da bir dirençtir: dar yolda direnç ve ısınma artar. Ders 1: 0,2 Ω’luk yoldan 3 A geçerse 1,8 W (Slayt 19)."
+        }
+      ],
+      "table": {
+        "caption": "Yol genişliği (1 oz bakır, dış katman, yaklaşık 10 °C ısınma için)",
+        "headers": [
+          "Akım",
+          "Yol genişliği"
+        ],
+        "rows": [
+          [
+            "Sinyal",
+            "0,25 mm"
+          ],
+          [
+            "1 A",
+            "0,3 mm"
+          ],
+          [
+            "2 A",
+            "0,8 mm"
+          ],
+          [
+            "3 A",
+            "1,4 mm"
+          ]
+        ]
+      },
+      "body": "- Önce konnektörleri ve büyük parçaları yerleştir, sonra sinyal akışına göre diğerlerini.\n- Dekuplaj kondansatörü, beslediği pinin hemen yanında dursun.\n- Alt katmanı kesintisiz GND dökme alanı yap, yolları üst katmanda çiz.\n- Buck regülatörün bobin ve kondansatörlerini datasheet’teki yerleşime göre diz.\n\nYer varsa daha geniş çiz.",
+      "note": "Yol genişliği değerleri IPC-2221 hesabına dayanan yaklaşık değerlerdir. KiCad’in içindeki hesaplayıcıdan (Calculator Tools) kendi akımın için doğrula.",
+      "source": "Slayt 92"
+    },
+    {
+      "type": "concept",
+      "title": "Siparişten önce üç kontrol",
+      "body": "**Serigrafi kontrolü:** konnektörlerde artı ve eksi, entegrelerde pin 1 işareti, kart üzerinde revizyon numarası ve tarih okunuyor mu?",
+      "cards": [
+        {
+          "title": "Üretici kuralları",
+          "body": "Tipik sınırlar: en dar yol ve boşluk 0,15 mm, en küçük delik 0,3 mm. Kendi üreticinin sayfasından doğrula ve KiCad’de tasarım kurallarına gir."
+        },
+        {
+          "title": "DRC",
+          "body": "Sıfır hata ve bağlanmamış net kalmamalı. Kart kenarı (Edge.Cuts katmanı) kapalı bir şekil olmalı."
+        },
+        {
+          "title": "Çıktılar",
+          "body": "Gerber ve delik dosyalarını üret. Göndermeden önce bir Gerber görüntüleyicide katman katman bak."
+        }
+      ],
+      "note": "İlk siparişte en ucuz seçenek yeterli: 2 katman, 1,6 mm, 1 oz bakır, 5 adet. Dizgiyi ilk kartta kendin yap, öğrenmenin parçası.",
+      "source": "Slayt 93"
+    },
+    {
+      "type": "questions",
+      "title": "Kontrol soruları",
+      "questions": [
+        {
+          "id": "a1-kicad-s90-1",
+          "type": "choice",
+          "prompt": "PCB’yi çizerken bir bağlantının yanlış olduğunu fark ettin. Ne yaparsın?",
+          "options": [
+            "PCB’de yolu düzeltirim, şematik sonra bakılır",
+            "Önce şematikte değiştiririm, sonra PCB’yi güncellerim",
+            "Kartı üretip üzerinde kablo ile düzeltirim",
+            "Gerber dosyasını elle düzenlerim"
+          ],
+          "correct": 1,
+          "solution": "Önce şematikte değiştir, sonra PCB’yi güncelle. Şematik ile PCB’nin birbirinden kopması en zor bulunan hatadır.",
+          "hints": [
+            {
+              "text": "Altı adımın sırası değişmez (Slayt 90): kaynak şematiktir."
+            },
+            {
+              "whenOption": 0,
+              "text": "Böylece şematik ile PCB birbirinden kopar; bu en zor bulunan hatadır."
+            },
+            {
+              "whenOption": 2,
+              "text": "Gözden kaçan tek bir bağlantı iki haftalık bir kart revizyonuna mal olur; düzeltmeyi üretimden önce yap."
+            },
+            {
+              "whenOption": 3,
+              "text": "Gerber bir çıktıdır; elle düzenlemek şematik ve PCB ile bağını koparır."
+            }
+          ],
+          "source": "Slayt 90"
+        },
+        {
+          "id": "a1-kicad-s91-1",
+          "type": "choice",
+          "prompt": "ERC “güç girişi sürülmüyor” uyarısı veriyor, ama hat gerçekte konnektörden besleniyor. Ne yaparsın?",
+          "options": [
+            "Uyarıyı yok sayarım",
+            "İlgili hatta PWR_FLAG eklerim",
+            "Besleme sembolünü silerim",
+            "ERC’yi kapatırım"
+          ],
+          "correct": 1,
+          "solution": "İlgili hatta PWR_FLAG ekle; ERC’yi sıfır hataya indir.",
+          "hints": [
+            {
+              "text": "Beşinci alışkanlık: ERC’yi sıfır hataya indir (Slayt 91)."
+            },
+            {
+              "whenOption": 0,
+              "text": "Yok sayılan uyarılar arasında gerçek bir hata kaybolur. ERC sıfır hataya inmeli."
+            },
+            {
+              "whenOption": 2,
+              "text": "Besleme için sembol kullanmak doğru alışkanlıktır; sorunu çözmez, yeni hata doğurur."
+            },
+            {
+              "whenOption": 3,
+              "text": "ERC’yi atlamak zaman kazandırmaz (Slayt 90)."
+            }
+          ],
+          "source": "Slayt 91"
+        },
+        {
+          "id": "a1-kicad-s92-1",
+          "type": "choice",
+          "prompt": "1 oz bakır, dış katmanda 2 A taşıyacak bir yol için tablodaki genişlik hangisi?",
+          "options": [
+            "0,25 mm",
+            "0,3 mm",
+            "0,8 mm",
+            "1,4 mm"
+          ],
+          "correct": 2,
+          "solution": "2 A için 0,8 mm (yaklaşık 10 °C ısınma). Yer varsa daha geniş çiz ve KiCad hesaplayıcısıyla doğrula.",
+          "hints": [
+            {
+              "text": "Slayt 92’deki tabloya bak: akım arttıkça genişlik hızla büyür."
+            },
+            {
+              "whenOption": 0,
+              "text": "0,25 mm sinyal yolları içindir."
+            },
+            {
+              "whenOption": 1,
+              "text": "0,3 mm 1 A içindir; 2 A’de ısınma artar."
+            },
+            {
+              "whenOption": 3,
+              "text": "1,4 mm 3 A içindir. Daha geniş çizmek zarar vermez ama tablodaki değer 0,8 mm."
+            }
+          ],
+          "source": "Slayt 92"
+        },
+        {
+          "id": "a1-kicad-s93-1",
+          "type": "choice",
+          "prompt": "DRC sıfır hata veriyor. Siparişten önce başka ne kontrol edilmeli?",
+          "options": [
+            "Hiçbir şey; DRC yeterli",
+            "Edge.Cuts kapalı şekil mi, Gerber görüntüleyicide katmanlar ve serigrafi (artı/eksi, pin 1, revizyon) doğru mu",
+            "Yalnızca 3B görünüm",
+            "Parçaların fiyatı"
+          ],
+          "correct": 1,
+          "solution": "DRC’den sonra: kart kenarı (Edge.Cuts) kapalı bir şekil olmalı, Gerber ve delik dosyaları bir görüntüleyicide katman katman incelenmeli, serigrafide artı/eksi, pin 1 işareti, revizyon numarası ve tarih okunmalı.",
+          "hints": [
+            {
+              "text": "Slayt 93: üretici kuralları, DRC ve çıktılar; üçüncü kontrolde serigrafi var."
+            },
+            {
+              "whenOption": 0,
+              "text": "DRC kuralları denetler; serigrafi ve çıktı dosyalarının doğru üretildiğini göstermez."
+            },
+            {
+              "whenOption": 2,
+              "text": "3B görünüm faydalı ama Gerber’i ve serigrafiyi katman katman kontrol etmenin yerini tutmaz."
+            },
+            {
+              "whenOption": 3,
+              "text": "Fiyat seçim için önemli ama üretim kontrolü değil."
+            }
+          ],
+          "source": "Slayt 93"
+        }
+      ]
+    },
+    {
+      "type": "realworld",
+      "title": "KiCad’de",
+      "experimentIds": [
+        "a1-kicad-sematik",
+        "a1-kicad-pcb",
+        "a1-kicad-drc",
+        "a1-kicad-gerber"
+      ]
+    }
+  ]
+}

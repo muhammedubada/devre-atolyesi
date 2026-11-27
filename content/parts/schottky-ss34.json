@@ -1,0 +1,35 @@
+{
+  "id": "schottky-ss34",
+  "name": "Schottky diyot (SS34)",
+  "kind": "schottky",
+  "category": "yariiletken",
+  "symbolNote": "Diyot sembolü, Schottky çizgisiyle. Referans harfi D.",
+  "realLook": "SMA kılıflı siyah gövde; açık renkli çizgi katot.",
+  "orientation": "Çizgili uç katottur. Serbest geçişte katot artı hatta bakar.",
+  "uses": [
+    {
+      "task": "Ters polarite koruması",
+      "detail": "Girişte seri; kablo ters bağlanırsa akım geçmez",
+      "example": "Kart 1 girişindeki SS34"
+    },
+    {
+      "task": "Serbest geçiş",
+      "detail": "Bobinli yüke paralel, katodu artı hatta; kapanmada akıma yol verir",
+      "example": "MOSFET çıkışındaki SS34"
+    },
+    {
+      "task": "Buck regülatör",
+      "detail": "Anahtarlamalı regülatörlerde"
+    }
+  ],
+  "typicalValues": [
+    "SS34: 40 V, 3 A",
+    "VF ≈ 0,4 V (0,3 A’de); Schottky’de 0,3–0,5 V"
+  ],
+  "notes": [
+    "0,3 A’de kayıp 0,4 × 0,3 = 0,12 W; karta 23,6 V ulaşır.",
+    "Büyük akımlarda diyot yerine MOSFET’li ters polarite koruması kullanılır.",
+    "VF akıma ve sıcaklığa göre değişir; datasheet’teki VF–IF eğrisinden oku."
+  ],
+  "source": "Slayt 36, Slayt 37, Slayt 38, Slayt 42, Slayt 77, Slayt 96"
+}

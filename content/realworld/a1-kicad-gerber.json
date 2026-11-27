@@ -1,0 +1,43 @@
+{
+  "id": "a1-kicad-gerber",
+  "lessonId": "a1-kicad",
+  "stageId": "asama-1",
+  "title": "Gerber ve delik dosyaları",
+  "summary": "Gerber ve delik dosyalarını üret, bir Gerber görüntüleyicide katman katman incele ve üreticiye yükle.",
+  "goalIds": [
+    "a1-h13"
+  ],
+  "materials": [
+    "KiCad",
+    "DRC’si temiz PCB",
+    "Gerber görüntüleyici (KiCad’in kendi görüntüleyicisi ya da üreticinin)"
+  ],
+  "safety": [
+    "Bu iş masada enerji gerektirmez. Projeyi sık kaydet ve şematik ile PCB’yi her değişiklikten sonra eşitle."
+  ],
+  "steps": [
+    {
+      "text": "Gerber ve delik dosyalarını üret."
+    },
+    {
+      "text": "Göndermeden önce bir Gerber görüntüleyicide katman katman bak."
+    },
+    {
+      "text": "Serigrafi kontrolü: konnektörlerde artı ve eksi, entegrelerde pin 1 işareti, kart üzerinde revizyon numarası ve tarih okunuyor mu?"
+    },
+    {
+      "text": "Üreticiye yükle. İlk siparişte en ucuz seçenek yeterli: 2 katman, 1,6 mm, 1 oz bakır, 5 adet."
+    }
+  ],
+  "measurements": [],
+  "causes": [
+    "Görüntüleyicide bir katman eksik ya da kaymışsa: çıktı ayarlarında o katmanı seçip dosyaları yeniden üret."
+  ],
+  "checklist": [
+    "Gerber ve delik dosyaları üretildi",
+    "Gerber görüntüleyicide katman katman incelendi",
+    "Serigrafide artı/eksi, pin 1, revizyon numarası ve tarih okunuyor",
+    "Dosyalar üreticiye yüklendi"
+  ],
+  "source": "Slayt 93"
+}

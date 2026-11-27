@@ -1,0 +1,103 @@
+{
+  "id": "a1-pratik-olcum",
+  "lessonId": "a1-pratik",
+  "stageId": "asama-1",
+  "title": "Multimetreyle üç ölçüm",
+  "summary": "Ders 1’deki LED devresinde (24 V, 4,7 kΩ, LED) gerilim, akım ve süreklilik ölç. Akımı iki yoldan bul: seri direncin gerilimiyle (güvenli yol) ve multimetreyi seri bağlayarak. Sonuçlar uyuşuyorsa “Multimetreyle ölçüm” hedefini işaretle.",
+  "goalIds": [
+    "a1-h7"
+  ],
+  "materials": [
+    "Akım sınırlı ayarlı güç kaynağı (24 V)",
+    "Multimetre",
+    "Breadboard ve jumper kablolar",
+    "4,7 kΩ direnç, 1/4 W bacaklı",
+    "LED (kırmızı, yaklaşık 2 V)"
+  ],
+  "safety": [
+    "Güç kaynağının akım sınırını 50 mA’e ayarla.",
+    "Ölçüme başlamadan önce kademeyi ve prob girişini kontrol et.",
+    "Akım ölçümü bitince kırmızı probu A girişinden V girişine geri al; yoksa bir sonraki gerilim ölçümünde kısa devre yaparsın.",
+    "Süreklilik ve direnç ölçümünü yalnızca devre enerjisizken yap."
+  ],
+  "steps": [
+    {
+      "text": "Kaynağı 24 V’a, akım sınırını 50 mA’e ayarla. Çıkış kapalıyken devreyi kur: 24 V → 4,7 kΩ → LED → GND."
+    },
+    {
+      "text": "Gerilim: kaynağı aç. Problar paralel: kaynağın çıkışını (artı ile GND arası) ölç.",
+      "measurementId": "v-kaynak"
+    },
+    {
+      "text": "Gerilim: direncin iki ucunu ölç. 22 V civarı olmalı.",
+      "measurementId": "v-direnc"
+    },
+    {
+      "text": "Güvenli akım yolu: ölçtüğün direnç gerilimini 4,7 kΩ’a böl (I = V / R) ve sonucu gir.",
+      "measurementId": "i-hesap"
+    },
+    {
+      "text": "Akım: kaynağı kapat. Kırmızı probu A girişine tak, multimetreyi kaynak ile direnç arasına seri bağla. Kaynağı aç ve oku.",
+      "measurementId": "i-dogrudan"
+    },
+    {
+      "text": "Kaynağı kapat, multimetreyi devreden çıkar ve kırmızı probu V girişine geri al."
+    },
+    {
+      "text": "Süreklilik (enerjisiz): GND hattının iki ucu arasını süreklilik kademesinde ölç; bip sesi duymalısın. Direnç kademesinde direnci devreden çıkarıp ölç.",
+      "measurementId": "r-direnc"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "v-kaynak",
+      "label": "Kaynak çıkışı",
+      "unit": "V",
+      "expected": 24,
+      "tolerance": 0.02
+    },
+    {
+      "id": "v-direnc",
+      "label": "Direnç gerilimi",
+      "unit": "V",
+      "expected": 22,
+      "tolerance": 0.05
+    },
+    {
+      "id": "i-hesap",
+      "label": "Akım: I = V / R (güvenli yol)",
+      "unit": "mA",
+      "expected": 4.7,
+      "tolerance": 0.05
+    },
+    {
+      "id": "i-dogrudan",
+      "label": "Akım: multimetre seri (A girişi)",
+      "unit": "mA",
+      "expected": 4.7,
+      "tolerance": 0.05
+    },
+    {
+      "id": "r-direnc",
+      "label": "Direnç (devre dışında, enerjisiz)",
+      "unit": "kΩ",
+      "expected": 4.7,
+      "tolerance": 0.05
+    }
+  ],
+  "causes": [
+    "Direnç toleransı: %5’lik dirençte değer 4,47–4,94 kΩ arasında olabilir; akım ve gerilim aynı oranda değişir.",
+    "LED ileri gerilimi farkı: LED’in gerilimi tam 2 V değilse dirence kalan gerilim ve akım biraz değişir.",
+    "Kaynak ayarı: kaynak tam 24 V’a ayarlı değilse bütün ölçümler aynı oranda kayar.",
+    "Ampermetrenin iç direnci: seri bağlanan multimetre devreye küçük bir direnç ekler; bu devrede etkisi ihmal edilebilir.",
+    "Kart ya da breadboard üzerinde ölçülen direnç: paralel yollar sonucu küçültür; direnci devreden çıkarıp ölç.",
+    "Prob A girişinde unutulduysa gerilim ölçümü kısa devre yapar ve kaynak akım sınırına girer."
+  ],
+  "checklist": [
+    "Gerilimi paralel ölçtüm",
+    "Akımı seri ölçtüm ve probu V girişine geri aldım",
+    "Akımı seri direnç yöntemiyle hesapladım",
+    "Süreklilik ve direnci enerjisiz ölçtüm"
+  ],
+  "source": "Slayt 87, Slayt 14, Slayt 21"
+}

@@ -1,0 +1,1576 @@
+{
+  "id": "a1-d4",
+  "stageId": "asama-1",
+  "order": 4,
+  "kind": "lesson",
+  "title": "MOSFET",
+  "subtitle": "İşlemcinin 3,3 V’u ile 24 V’luk yükü sürmek",
+  "goal": "Bu dersin sonunda bir MOSFET’i datasheet’ten seçebilecek, kaybını hesaplayabilecek ve sürme devresini kurabileceksin. Bu ders, EtherCAT mosfet kartının da temelidir.",
+  "duration": "yaklaşık 60 dakika",
+  "goalIds": [
+    "a1-h4"
+  ],
+  "sections": [
+    {
+      "type": "concept",
+      "title": "MOSFET, gerilimle açılıp kapanan bir vanadır",
+      "body": "Gate gerilimi her zaman source’a göre ölçülür (**VGS**).\n\nTransistörden (BJT) farkı: BJT’yi açık tutmak için sürekli akım vermek gerekir; MOSFET’i açık tutmak için yalnızca gerilim yeter. Ayrıca açıkken üzerinde çok az gerilim kalır, bu yüzden büyük akımlarda daha az ısınır.",
+      "cards": [
+        {
+          "title": "Gate (G)",
+          "body": "Vananın kolu. Gerilime bakar; sürekli akım çekmez. Bu yüzden işlemci pini doğrudan sürebilir."
+        },
+        {
+          "title": "Drain (D)",
+          "body": "Akımın girdiği uç. N-kanal MOSFET’te yük buraya bağlanır."
+        },
+        {
+          "title": "Source (S)",
+          "body": "Akımın çıktığı uç. N-kanalda GND’ye bağlanır."
+        }
+      ],
+      "note": "Bu sunumda yalnızca N-kanal, kanal oluşturmalı (enhancement) MOSFET’i işliyoruz; güç anahtarlamada kullanılan tip budur.",
+      "source": "Slayt 48"
+    },
+    {
+      "type": "animation",
+      "title": "Gate’te gerilim yoksa kapalı, varsa açık",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "L1",
+            "kind": "load",
+            "x": 18,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 220,
+              "Pnom": 2.6
+            },
+            "label": "Lamba"
+          },
+          {
+            "id": "M1",
+            "kind": "nmos",
+            "x": 16,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "Vth": 2,
+              "Rdson": 0.05,
+              "RthJA": 250,
+              "Tamb": 45,
+              "TjMax": 150
+            },
+            "label": "M1",
+            "pkg": "SOT-23"
+          },
+          {
+            "id": "V2",
+            "kind": "vsource",
+            "x": 4,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "3,3 V"
+          },
+          {
+            "id": "S1",
+            "kind": "switch",
+            "x": 4,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "closed": 0
+            },
+            "label": "Gate anahtarı"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 14,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 9,
+            "y": 10,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 18,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 8,
+                "y": 6
+              },
+              {
+                "x": 16,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 0,
+            "y": -1.5,
+            "text": "+24 V"
+          },
+          {
+            "id": "a2",
+            "x": 12.5,
+            "y": 4.5,
+            "text": "Gate",
+            "probe": {
+              "component": "M1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a3",
+            "x": 9,
+            "y": 12,
+            "text": "GND"
+          },
+          {
+            "id": "a4",
+            "x": 20,
+            "y": 2,
+            "text": "Lamba"
+          }
+        ]
+      },
+      "interactive": [
+        "S1"
+      ],
+      "caption": "Anahtarla gate’i 0 V ya da 3,3 V’a bağla. **VGS = 0 V**: kapalı, lamba sönük. **VGS = 3,3 V**: açık, lamba yanıyor. Anahtar açıkken 10 kΩ’luk direnç gate’i GND’ye çeker.",
+      "bullets": [
+        "VGS = 0 V: drain ile source arası açık devre gibidir. Akım geçmez, yük çalışmaz.",
+        "VGS yeterince yüksek: drain ile source arası küçük bir direnç (RDS(on)) gibi davranır. Akım yükten ve MOSFET’ten geçip GND’ye iner.",
+        "Yük artı hatta, MOSFET eksi tarafta durur. Buna low-side anahtarlama denir ve N-kanal MOSFET ile en kolay bağlantı budur."
+      ],
+      "ariaLabel": "24 voltluk hat, lamba, N-kanal MOSFET ve GND’den oluşan low-side anahtar. Gate, bir anahtar üzerinden 3,3 V’a bağlanır; 10 kiloohmluk direnç gate’i GND’ye çeker. Anahtar açıkken VGS 0 V ve lamba sönük, kapalıyken VGS 3,3 V ve lamba yanıyor.",
+      "note": "MOSFET tam açık ya da tam kapalı kullanılır. Yarı açık bölgede hem akım hem gerilim taşır ve çok ısınır.",
+      "source": "Slayt 49"
+    },
+    {
+      "type": "concept",
+      "title": "MOSFET, gerilimle kontrol edilen bir anahtardır",
+      "body": "Gate ile source arasına yeterli gerilim verilince drain–source arası küçük bir direnç gibi davranır ve yük çalışır.\n\n**Datasheet’te neye bakılır?**",
+      "cards": [
+        {
+          "title": "VDS",
+          "body": "Dayanacağı en yüksek gerilim. 24 V için en az 40 V."
+        },
+        {
+          "title": "ID",
+          "body": "Sürekli taşıyacağı akım."
+        },
+        {
+          "title": "RDS(on)",
+          "body": "Açıkken direnci. Hangi VGS için verildiğine bak."
+        },
+        {
+          "title": "VGS(th)",
+          "body": "İletimin başladığı eşik. Anahtarlama gerilimi değildir."
+        }
+      ],
+      "note": "N-kanal MOSFET yükün eksi tarafını anahtarlar (low-side). Artı tarafı anahtarlamak için P-kanal ya da hazır high-side anahtar gerekir; o konu Aşama 3’te.",
+      "source": "Slayt 50"
+    },
+    {
+      "type": "formula",
+      "title": "3,3 V ile sürülen MOSFET’te eşik gerilimine değil RDS(on) satırına bakılır",
+      "formulas": [
+        {
+          "expr": "P = I² × RDS(on)",
+          "label": "Kayıp hesabı",
+          "desc": "2 A ve 50 mΩ için: 2² × 0,05 = 0,2 W. 3 A’de 0,45 W olur."
+        }
+      ],
+      "shortcut": "Küçük SOT-23 kılıf kabaca 0,3 W’a kadar güvenle çalışır. 3 A’lik yük için daha büyük kılıf ya da daha düşük RDS(on) gerekir.",
+      "body": "**Tuzak:** VGS(th) = 1–2 V yazması, MOSFET’in 3,3 V’ta tam açıldığı anlamına gelmez. O değer yalnızca 250 µA gibi çok küçük bir akımın başladığı noktadır.\n\n**Doğru kontrol:** Datasheet’te RDS(on) değeri VGS = 2,5 V ya da 4,5 V için verilmiş mi? Verilmişse parça “logic-level”dir ve 3,3 V ile sürülebilir.",
+      "note": "Ödev: seçtiğin bir MOSFET’in datasheet’ini aç, RDS(on) satırını bul, 1 A ve 2 A için kaybı hesapla.",
+      "source": "Slayt 51"
+    },
+    {
+      "type": "worked-example",
+      "title": "2 A’lik yük: MOSFET ne kadar ısınır?",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "L1",
+            "kind": "load",
+            "x": 18,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 12,
+              "Pnom": 48
+            },
+            "label": "YÜK 2 A"
+          },
+          {
+            "id": "D1",
+            "kind": "diode",
+            "x": 22,
+            "y": 4,
+            "rot": 270,
+            "params": {
+              "Vf": 0.7
+            },
+            "label": "D1"
+          },
+          {
+            "id": "M1",
+            "kind": "nmos",
+            "x": 16,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "Vth": 2,
+              "Rdson": 0.05,
+              "RthJA": 250,
+              "Tamb": 45,
+              "TjMax": 150
+            },
+            "label": "M1",
+            "pkg": "SOT-23"
+          },
+          {
+            "id": "V2",
+            "kind": "vsource",
+            "x": 4,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "GPIO 3,3 V"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 8,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "R": 100
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 14,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 9,
+            "y": 10,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 22,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 18,
+                "y": 4
+              },
+              {
+                "x": 22,
+                "y": 4
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 4,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 12,
+                "y": 6
+              },
+              {
+                "x": 16,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 0,
+            "y": -1.5,
+            "text": "+24 V"
+          },
+          {
+            "id": "a2",
+            "x": 12.5,
+            "y": 4.5,
+            "text": "Gate",
+            "probe": {
+              "component": "M1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a3",
+            "x": 9,
+            "y": 12,
+            "text": "GND"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Verilenler: yük akımı 2 A, RDS(on) = 50 mΩ (VGS = 4,5 V’ta), kılıf SOT-23."
+        },
+        {
+          "text": "Kayıp: P = I² × RDS(on) = 2² × 0,05 = 0,2 W.",
+          "predict": {
+            "label": "Kayıp",
+            "value": 0.2,
+            "unit": "W"
+          }
+        },
+        {
+          "text": "Sıcaklık artışı: ΔT = P × RθJA. SOT-23 için tipik RθJA ≈ 250 °C/W: 0,2 × 250 = 50 °C.",
+          "predict": {
+            "label": "Sıcaklık artışı",
+            "value": 50,
+            "unit": "°C"
+          }
+        },
+        {
+          "text": "Çip sıcaklığı: pano içi 45 °C ise 45 + 50 = 95 °C. Sınırın (150 °C) altında ama sıcak.",
+          "predict": {
+            "label": "Çip sıcaklığı",
+            "value": 95,
+            "unit": "°C"
+          }
+        },
+        {
+          "text": "Karar: çalışır. 3 A’de kayıp 0,45 W, artış 112 °C olur: daha büyük kılıf gerekir.",
+          "predict": {
+            "label": "3 A’de kayıp",
+            "value": 0.45,
+            "unit": "W"
+          }
+        }
+      ],
+      "takeaway": {
+        "title": "RθJA nedir?",
+        "body": "Çipten ortama ısıl direnç. Watt başına kaç derece ısındığını söyler. Datasheet’in “Thermal” bölümündedir; PCB’deki bakır alan büyüdükçe düşer."
+      },
+      "note": "RDS(on) sıcaklıkla artar (150 °C’de yaklaşık 1,5 katı). Sınıra yakın tasarımda hesabı sıcak değerle tekrarla.",
+      "source": "Slayt 52"
+    },
+    {
+      "type": "formula",
+      "title": "Isı hesabı: kayıptan çip sıcaklığına, sıcaklık sınırından akıma",
+      "formulas": [
+        {
+          "expr": "ΔT = P × RθJA",
+          "label": "Sıcaklık artışı",
+          "desc": "SOT-23 için tipik RθJA ≈ 250 °C/W."
+        },
+        {
+          "expr": "Tj = T ortam + P × RθJA",
+          "label": "Çip sıcaklığı",
+          "desc": "Pano içi 45 °C ile hesapla; sınır 150 °C."
+        },
+        {
+          "expr": "P izin = (Tj sınır − T ortam) / RθJA",
+          "label": "İzin verilen kayıp (tersten)"
+        },
+        {
+          "expr": "I en yüksek = √(P izin / RDS(on))",
+          "label": "En yüksek akım (tersten)"
+        }
+      ],
+      "shortcut": "2 A, 50 mΩ, SOT-23, 45 °C: 0,2 W → 50 °C artış → 95 °C.",
+      "body": "İlk iki formül Slayt 52’deki hesabın adımlarıdır; son ikisi aynı hesabı tersten yürütür (Slayt 54).",
+      "source": "Slayt 52, 54"
+    },
+    {
+      "type": "playground",
+      "title": "Deneme: yük akımı, RDS(on) ve çip sıcaklığı",
+      "intro": "Yük direncini değiştirerek akımı (24 V’ta 24 Ω → 1 A, 12 Ω → 2 A, 8 Ω → 3 A), RDS(on) sürgüsüyle MOSFET’i değiştir. Pano içi 45 °C, SOT-23 (RθJA 250 °C/W). Kayıp 0,24 W’ı geçerse çip 105 °C’yi aşar (Slayt 54); 0,42 W’ın üstünde 150 °C sınırı aşılır ve devrede MOSFET “yandı” olarak görünür. Slayt 52’deki 3 A durumunu dene. Çip sıcaklığını MOSFET’e tıklayıp da okuyabilirsin.",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "L1",
+            "kind": "load",
+            "x": 18,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 12,
+              "Pnom": 48
+            },
+            "label": "YÜK"
+          },
+          {
+            "id": "D1",
+            "kind": "diode",
+            "x": 22,
+            "y": 4,
+            "rot": 270,
+            "params": {
+              "Vf": 0.7
+            },
+            "label": "D1"
+          },
+          {
+            "id": "M1",
+            "kind": "nmos",
+            "x": 16,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "Vth": 2,
+              "Rdson": 0.05,
+              "RthJA": 250,
+              "Tamb": 45,
+              "TjMax": 150
+            },
+            "label": "M1",
+            "pkg": "SOT-23"
+          },
+          {
+            "id": "V2",
+            "kind": "vsource",
+            "x": 4,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "GPIO 3,3 V"
+          },
+          {
+            "id": "S1",
+            "kind": "switch",
+            "x": 4,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "closed": 1
+            },
+            "label": "GPIO çıkışı"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 8,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "R": 100
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 14,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 9,
+            "y": 10,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 22,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 18,
+                "y": 4
+              },
+              {
+                "x": 22,
+                "y": 4
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 12,
+                "y": 6
+              },
+              {
+                "x": 16,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 0,
+            "y": -1.5,
+            "text": "+24 V"
+          },
+          {
+            "id": "a2",
+            "x": 12.5,
+            "y": 4.5,
+            "text": "Gate",
+            "probe": {
+              "component": "M1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a3",
+            "x": 9,
+            "y": 12,
+            "text": "GND"
+          }
+        ]
+      },
+      "sliders": [
+        {
+          "component": "L1",
+          "param": "R",
+          "label": "Yük direnci (24 V’ta akımı belirler)",
+          "min": 8,
+          "max": 48,
+          "log": true,
+          "unit": "Ω",
+          "snap": [
+            8,
+            9.6,
+            12,
+            16,
+            24,
+            48
+          ]
+        },
+        {
+          "component": "M1",
+          "param": "Rdson",
+          "label": "RDS(on)",
+          "min": 10,
+          "max": 200,
+          "log": true,
+          "unit": "mΩ",
+          "snap": [
+            10,
+            20,
+            30,
+            50,
+            80,
+            100,
+            150,
+            200
+          ]
+        }
+      ],
+      "toggles": [
+        {
+          "label": "GPIO çıkışı 3,3 V (gate açık)",
+          "component": "S1",
+          "param": "closed",
+          "on": 1,
+          "off": 0
+        }
+      ],
+      "readouts": [
+        {
+          "label": "Yük akımı",
+          "source": {
+            "type": "element",
+            "component": "L1",
+            "field": "i"
+          },
+          "unit": "A"
+        },
+        {
+          "label": "VDS (I × RDS(on))",
+          "source": {
+            "type": "element",
+            "component": "M1",
+            "field": "v"
+          },
+          "unit": "mV"
+        },
+        {
+          "label": "MOSFET kaybı",
+          "source": {
+            "type": "element",
+            "component": "M1",
+            "field": "p"
+          },
+          "unit": "W",
+          "warnAbove": 0.24,
+          "warnText": "Kayıp 0,24 W’ı geçti: Tj = 45 + P × 250 > 105 °C. 0,42 W’ın üstünde 150 °C sınırı da aşılır. Akımı azalt ya da RDS(on)’u küçük bir parça seç."
+        }
+      ],
+      "ariaLabel": "Ayarlanabilir yük ve MOSFET ile low-side anahtar: 24 voltluk hat, yük, serbest geçiş diyodu, MOSFET, 100 ohmluk gate direnci ve 10 kiloohmluk pull-down, GPIO kaynağı ve anahtarı."
+    },
+    {
+      "type": "worked-example",
+      "title": "24 V, 1 A’lik valf için MOSFET seçmek",
+      "steps": [
+        {
+          "text": "Gerilim: hat 29 V’a çıkabilir, darbeler var. VDS en az 40 V, tercihen 60 V."
+        },
+        {
+          "text": "Akım: yük 1 A. ID en az 2 A olan bir parça."
+        },
+        {
+          "text": "Sürme: gate 3,3 V ile sürülecek. RDS(on) değeri VGS = 2,5 V ya da 4,5 V için verilmiş olmalı."
+        },
+        {
+          "text": "Kayıp hedefi: RDS(on) ≤ 100 mΩ seçilirse P = 1² × 0,1 = 0,1 W.",
+          "predict": {
+            "label": "Kayıp",
+            "value": 0.1,
+            "unit": "W"
+          }
+        },
+        {
+          "text": "Sıcaklık: SOT-23’te 0,1 W × 250 °C/W = 25 °C artış. Rahat.",
+          "predict": {
+            "label": "Sıcaklık artışı",
+            "value": 25,
+            "unit": "°C"
+          }
+        },
+        {
+          "text": "Karar: 60 V, logic-level, RDS(on) ≤ 100 mΩ, SOT-23 kılıflı bir N-kanal MOSFET. Yanına serbest geçiş diyodu."
+        }
+      ],
+      "takeaway": {
+        "title": "Arama filtresi",
+        "body": "Distribütör sitesinde bu dört değeri filtre olarak gir: VDS ≥ 60 V, ID ≥ 2 A, RDS(on) @ 4,5 V ≤ 100 mΩ, kılıf SOT-23. Çıkanlardan stokta olan ve ucuz olanı seç."
+      },
+      "note": "Seçtiğin parçanın datasheet’inde RDS(on) satırını kendi gözünle doğrula; filtre sonuçları bazen 10 V değerini gösterir.",
+      "source": "Slayt 53"
+    },
+    {
+      "type": "worked-example",
+      "title": "Tersten hesap: bu MOSFET en fazla kaç amper taşır?",
+      "steps": [
+        {
+          "text": "Verilenler: RDS(on) = 50 mΩ, SOT-23 (250 °C/W), pano içi 45 °C, çip sıcaklığı 105 °C’yi geçmesin."
+        },
+        {
+          "text": "İzin verilen artış: 105 − 45 = 60 °C.",
+          "predict": {
+            "label": "İzin verilen artış",
+            "value": 60,
+            "unit": "°C"
+          }
+        },
+        {
+          "text": "İzin verilen kayıp: P = ΔT / RθJA = 60 / 250 = 0,24 W.",
+          "predict": {
+            "label": "İzin verilen kayıp",
+            "value": 0.24,
+            "unit": "W"
+          }
+        },
+        {
+          "text": "En yüksek akım: I = √(P / RDS(on)) = √(0,24 / 0,05) = √4,8 ≈ 2,2 A.",
+          "predict": {
+            "label": "En yüksek akım",
+            "value": 2.2,
+            "unit": "A",
+            "accept": [
+              2.19
+            ]
+          }
+        },
+        {
+          "text": "Karar: datasheet’te ID = 5 A yazsa bile bu kılıfta ve bu ortamda sürekli 2,2 A’den fazlasını taşıtma."
+        }
+      ],
+      "takeaway": {
+        "title": "Datasheet’teki ID yanıltır",
+        "body": "ID değeri ideal soğutma koşulunda verilir. Gerçek sınırı her zaman ısı hesabı belirler. Mosfet kartında 9 A için büyük kılıf seçilmesinin nedeni budur."
+      },
+      "note": "RDS(on) sıcakken arttığı için gerçek sınır biraz daha düşüktür; %20–30 pay bırak.",
+      "source": "Slayt 54"
+    },
+    {
+      "type": "animation",
+      "title": "Low-side anahtar devresinde her parçanın bir görevi var",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "L1",
+            "kind": "load",
+            "x": 18,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 24,
+              "Pnom": 24
+            },
+            "label": "YÜK (valf 1 A)"
+          },
+          {
+            "id": "D1",
+            "kind": "diode",
+            "x": 22,
+            "y": 4,
+            "rot": 270,
+            "params": {
+              "Vf": 0.7
+            },
+            "label": "D1"
+          },
+          {
+            "id": "M1",
+            "kind": "nmos",
+            "x": 16,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "Vth": 2,
+              "Rdson": 0.05,
+              "RthJA": 250,
+              "Tamb": 45,
+              "TjMax": 150
+            },
+            "label": "M1",
+            "pkg": "SOT-23"
+          },
+          {
+            "id": "V2",
+            "kind": "vsource",
+            "x": 4,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "GPIO 3,3 V"
+          },
+          {
+            "id": "S1",
+            "kind": "switch",
+            "x": 4,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "closed": 1
+            },
+            "label": "GPIO çıkışı"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 8,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "R": 100
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 14,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 9,
+            "y": 10,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 22,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 18,
+                "y": 4
+              },
+              {
+                "x": 22,
+                "y": 4
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 12,
+                "y": 6
+              },
+              {
+                "x": 16,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 0,
+            "y": -1.5,
+            "text": "+24 V"
+          },
+          {
+            "id": "a2",
+            "x": 12.5,
+            "y": 4.5,
+            "text": "Gate",
+            "probe": {
+              "component": "M1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a3",
+            "x": 9,
+            "y": 12,
+            "text": "GND"
+          }
+        ]
+      },
+      "interactive": [
+        "S1"
+      ],
+      "caption": "GPIO anahtarını aç: işlemci resetteyken pin havada kalır. R2 gate’i GND’ye çektiği için yük kapalı kalır. Anahtarı kapat: gate’e 3,27 V ulaşır, valf çalışır.",
+      "bullets": [
+        "R1, 100 Ω: gate’e seri. Çınlamayı ve işlemci pininden çekilen ani akımı sınırlar.",
+        "R2, 10 kΩ: gate’i GND’ye çeker. İşlemci resetteyken yük kapalı kalır.",
+        "D1: endüktif yüklerde kapanma darbesini söndürür (Ders 3). Katodu artı hatta bakar.",
+        "Yük: artı hat ile drain arasında."
+      ],
+      "ariaLabel": "Low-side anahtar devresi: +24 V hattı, yük (valf) ve ona ters paralel D1 diyodu, MOSFET’in drain ucu yükün alt ucunda, source GND’de. GPIO 3,3 V kaynağı bir anahtar ve 100 ohmluk R1 üzerinden gate’e gider; 10 kiloohmluk R2 gate’i GND’ye çeker.",
+      "note": "R2 unutulursa işlemci açılırken gate havada kalır ve yük kendiliğinden çalışabilir. Makinede bu bir valfin istem dışı açılması demektir.",
+      "source": "Slayt 55"
+    },
+    {
+      "type": "worked-example",
+      "title": "R1 ile R2 bir bölücüdür: gate’e kaç volt ulaşır?",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "L1",
+            "kind": "load",
+            "x": 18,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 24,
+              "Pnom": 24
+            },
+            "label": "YÜK (valf 1 A)"
+          },
+          {
+            "id": "D1",
+            "kind": "diode",
+            "x": 22,
+            "y": 4,
+            "rot": 270,
+            "params": {
+              "Vf": 0.7
+            },
+            "label": "D1"
+          },
+          {
+            "id": "M1",
+            "kind": "nmos",
+            "x": 16,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "Vth": 2,
+              "Rdson": 0.05,
+              "RthJA": 250,
+              "Tamb": 45,
+              "TjMax": 150
+            },
+            "label": "M1",
+            "pkg": "SOT-23"
+          },
+          {
+            "id": "V2",
+            "kind": "vsource",
+            "x": 4,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "GPIO 3,3 V"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 8,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "R": 100
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 14,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 9,
+            "y": 10,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 22,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 18,
+                "y": 4
+              },
+              {
+                "x": 22,
+                "y": 4
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 10
+              },
+              {
+                "x": 18,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 4,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 12,
+                "y": 6
+              },
+              {
+                "x": 16,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 0,
+            "y": -1.5,
+            "text": "+24 V"
+          },
+          {
+            "id": "a2",
+            "x": 12.5,
+            "y": 4.5,
+            "text": "Gate",
+            "probe": {
+              "component": "M1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a3",
+            "x": 9,
+            "y": 12,
+            "text": "GND"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Verilenler: GPIO 3,3 V, R1 = 100 Ω (seri), R2 = 10 kΩ (gate–GND)."
+        },
+        {
+          "text": "R1 ile R2 bir gerilim bölücü oluşturur (Ders 1): VG = 3,3 × 10 / 10,1.",
+          "predict": {
+            "label": "Gate gerilimi",
+            "value": 3.27,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Bölücüden geçen akım: 3,3 V / 10,1 kΩ ≈ 0,33 mA. Kayıp önemsizdir."
+        }
+      ],
+      "takeaway": {
+        "title": "Sonuç",
+        "body": "Gate’e 3,27 V ulaşır; pull-down direnci sürme gerilimini neredeyse hiç düşürmez."
+      },
+      "source": "Slayt 55"
+    },
+    {
+      "type": "concept",
+      "title": "Gate bir kondansatör gibi davranır",
+      "body": "Datasheet’te bu kapasite **Qg** (gate yükü) ya da **Ciss** olarak verilir. Kart 1’deki aç/kapa çıkışı için bakmana gerek yok; var olduğunu bilmen yeterli.",
+      "cards": [
+        {
+          "title": "Neden?",
+          "body": "Gate, kanaldan ince bir yalıtkanla ayrılmıştır; bu yapı küçük bir kondansatördür. MOSFET’i açmak, bu kondansatörü doldurmak demektir."
+        },
+        {
+          "title": "Sonucu",
+          "body": "R1 ile gate kapasitesi bir RC oluşturur (Ders 2). 100 Ω ve 1 nF için τ = 0,1 µs. Aç/kapa işlerinde bu gecikme önemsizdir."
+        },
+        {
+          "title": "Ne zaman önemli?",
+          "body": "Hızlı PWM’de. Geçiş sırasında MOSFET yarı açık kalır ve ısınır. Yüksek frekansta gate sürücü entegresi gerekir; bu konu Aşama 3’te."
+        }
+      ],
+      "note": "Statik elektriğe duyarlılığın nedeni de bu ince yalıtkandır: MOSFET’e çıplak elle dokunmadan önce topraklı bir yüzeye dokun.",
+      "source": "Slayt 56"
+    },
+    {
+      "type": "questions",
+      "title": "Kendin çöz",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "a1-d4-s57-1",
+          "prompt": "1,5 A’lik yük, RDS(on) = 80 mΩ. Kayıp nedir?",
+          "answers": [
+            {
+              "label": "Kayıp",
+              "value": 0.18,
+              "unit": "W"
+            }
+          ],
+          "solution": "P = 1,5² × 0,08 = 0,18 W.",
+          "hints": [
+            {
+              "text": "Formül: P = I² × RDS(on). Önce akımın karesini al."
+            },
+            {
+              "text": "RDS(on)’u ohm’a çevir: 80 mΩ = 0,08 Ω. Sonuç doğrudan watt çıkar."
+            },
+            {
+              "whenValue": 0.12,
+              "text": "Akımın karesini almayı unuttun: 1,5 × 0,08 değil, 1,5² × 0,08."
+            },
+            {
+              "whenValue": 180,
+              "text": "Bu sonuç mW cinsinden ya da RDS(on)’u ohm’a çevirmedin. Cevabı W olarak gir (80 mΩ = 0,08 Ω)."
+            },
+            {
+              "whenValue": 0.0096,
+              "text": "RDS(on)’un karesini almışsın. Kare akımın üzerindedir."
+            }
+          ],
+          "source": "Slayt 57"
+        },
+        {
+          "type": "choice",
+          "id": "a1-d4-s57-2",
+          "prompt": "Datasheet’te VGS(th) = 2 V, RDS(on) yalnızca VGS = 10 V için verilmiş. 3,3 V ile sürülür mü?",
+          "options": [
+            "Evet: 3,3 V eşik geriliminden (2 V) büyük, MOSFET açılır.",
+            "Hayır: 3,3 V’ta tam açılacağının garantisi yok; logic-level bir parça seç.",
+            "Evet, gate direnci (R1) küçültülürse."
+          ],
+          "correct": 1,
+          "solution": "Hayır. 3,3 V’ta tam açılacağının garantisi yok; logic-level bir parça seç.",
+          "hints": [
+            {
+              "whenOption": 0,
+              "text": "Slayt 51’deki tuzak: VGS(th) yalnızca 250 µA gibi çok küçük bir akımın başladığı noktadır, anahtarlama gerilimi değildir."
+            },
+            {
+              "whenOption": 2,
+              "text": "R1 gate’e ulaşan gerilimi değiştirmez (gate akım çekmez). Sorun gerilimin kendisi: RDS(on) 3,3 V’a yakın bir VGS için verilmemiş."
+            },
+            {
+              "text": "Doğru kontrol: RDS(on) VGS = 2,5 V ya da 4,5 V için verilmiş mi?"
+            }
+          ],
+          "source": "Slayt 57"
+        },
+        {
+          "type": "choice",
+          "id": "a1-d4-s57-3",
+          "prompt": "Gate’teki 10 kΩ pull-down direnci unutulursa ne olur?",
+          "options": [
+            "Yük hiç çalışmaz.",
+            "MOSFET hemen yanar.",
+            "İşlemci açılırken gate havada kalır; yük kendiliğinden çalışabilir.",
+            "Hiçbir şey: gate akım çekmediği için pull-down gerekmez."
+          ],
+          "correct": 2,
+          "solution": "İşlemci açılırken gate havada kalır; yük kendiliğinden çalışabilir.",
+          "hints": [
+            {
+              "whenOption": 0,
+              "text": "GPIO 3,3 V verdiğinde gate yine 3,3 V’u görür; yük çalışır. Sorun işlemci resetteyken, pin havadayken çıkar."
+            },
+            {
+              "whenOption": 1,
+              "text": "Pull-down kaybı ısınmaya yol açmaz. Düşün: işlemci resetteyken gate’in gerilimini ne belirler?"
+            },
+            {
+              "whenOption": 3,
+              "text": "Gate akım çekmediği için tam da bu yüzden havada kalabilir: onu belli bir gerilimde tutan bir yol gerekir (Slayt 55)."
+            },
+            {
+              "text": "Slayt 55’teki R2’nin görevini hatırla: işlemci resetteyken yük kapalı kalmalı."
+            }
+          ],
+          "source": "Slayt 57"
+        }
+      ]
+    },
+    {
+      "type": "questions",
+      "title": "Ek sorular",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "a1-d4-s58-1",
+          "prompt": "24 V, 60 W’lık bir LED şeridi sürülecek. Akım nedir? RDS(on) = 30 mΩ ise kayıp?",
+          "answers": [
+            {
+              "label": "Akım",
+              "value": 2.5,
+              "unit": "A"
+            },
+            {
+              "label": "Kayıp",
+              "value": 0.19,
+              "unit": "W",
+              "accept": [
+                0.1875
+              ]
+            }
+          ],
+          "solution": "I = 60 / 24 = 2,5 A. Kayıp 2,5² × 0,03 ≈ 0,19 W.",
+          "hints": [
+            {
+              "text": "Akım adımı: P = V × I’dan I = P / V."
+            },
+            {
+              "text": "Kayıp adımı: P = I² × RDS(on); 30 mΩ = 0,03 Ω."
+            },
+            {
+              "whenValue": 0.4,
+              "text": "Gerilimi güce bölmüşsün. Akım = güç / gerilim: 60 / 24."
+            },
+            {
+              "whenValue": 0.075,
+              "text": "Akımın karesini almayı unuttun: 2,5² × 0,03."
+            },
+            {
+              "whenValue": 187.5,
+              "text": "Bu sonuç mW cinsinden. Cevabı W olarak gir."
+            }
+          ],
+          "source": "Slayt 58"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d4-s58-2",
+          "prompt": "Kayıp 0,5 W, RθJA = 100 °C/W, ortam 50 °C. Çip sıcaklığı?",
+          "answers": [
+            {
+              "label": "Çip sıcaklığı",
+              "value": 100,
+              "unit": "°C"
+            }
+          ],
+          "solution": "50 + 0,5 × 100 = 100 °C.",
+          "hints": [
+            {
+              "text": "Önce sıcaklık artışı: ΔT = P × RθJA."
+            },
+            {
+              "text": "Çip sıcaklığı = ortam sıcaklığı + artış."
+            },
+            {
+              "whenValue": 50,
+              "text": "Bu yalnızca sıcaklık artışı (ya da yalnızca ortam). Ortam sıcaklığını ekle."
+            },
+            {
+              "whenValue": 150,
+              "text": "RθJA’yı kayıpla çarpmadan eklemişsin. Artış = 0,5 W × 100 °C/W."
+            }
+          ],
+          "source": "Slayt 58"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d4-s58-3",
+          "prompt": "İzin verilen kayıp 0,3 W, RDS(on) = 100 mΩ. En yüksek akım?",
+          "answers": [
+            {
+              "label": "En yüksek akım",
+              "value": 1.73,
+              "unit": "A"
+            }
+          ],
+          "solution": "I = √(0,3 / 0,1) ≈ 1,73 A.",
+          "hints": [
+            {
+              "text": "P = I² × RDS(on) formülünü tersten kullan: I² = P / RDS(on)."
+            },
+            {
+              "text": "RDS(on)’u ohm’a çevir (100 mΩ = 0,1 Ω), sonra karekök al."
+            },
+            {
+              "whenValue": 3,
+              "text": "P / RDS(on)’u buldun ama karekökünü almadın. Bu I²’dir."
+            },
+            {
+              "whenValue": 0.173,
+              "text": "0,03’ün karekökünü almışsın: P’yi RDS(on) ile çarpmak yerine böl."
+            },
+            {
+              "whenValue": 0.0548,
+              "text": "RDS(on)’u mΩ olarak bırakmışsın. 100 mΩ = 0,1 Ω."
+            }
+          ],
+          "source": "Slayt 58"
+        }
+      ]
+    },
+    {
+      "type": "circuit-task",
+      "title": "Devre görevleri",
+      "taskIds": [
+        "a1-d4-kur-lowside",
+        "a1-d4-kur-breadboard",
+        "a1-d4-tasarla-valf",
+        "a1-d4-tasarla-en-buyuk-yuk",
+        "a1-d4-hata-pulldown",
+        "a1-d4-hata-diyot",
+        "a1-d4-sec-mosfet"
+      ]
+    },
+    {
+      "type": "realworld",
+      "title": "Masada dene: MOSFET ile 24 V’luk yük sür",
+      "experimentIds": [
+        "a1-d4-breadboard"
+      ]
+    }
+  ]
+}

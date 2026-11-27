@@ -1,0 +1,26 @@
+{
+  "id": "sigorta-smd",
+  "name": "SMD sigorta",
+  "category": "pasif",
+  "symbolNote": "Kaynakta sembolü verilmemiş; KiCad’deki sigorta sembolünü kullan.",
+  "realLook": "Beyaz seramik gövde, gümüş uçlar.",
+  "orientation": "Yönü yoktur.",
+  "uses": [
+    {
+      "task": "Kısa devre koruması",
+      "detail": "Kısa devrede hattı keser; koruma zincirinin ilk parçası",
+      "typical": "çalışma akımının 1,5–2 katı",
+      "example": "Kart 1: 1 A, gecikmeli, 63 V sınıfı"
+    }
+  ],
+  "typicalValues": [
+    "1 A gecikmeli (T tipi), 63 V sınıfı (Kart 1)"
+  ],
+  "notes": [
+    "Girişte büyük kondansatör varsa açılış darbesinde atmaması için gecikmeli (T tipi) seç.",
+    "Anma gerilimi hat geriliminden yüksek olmalı (en az 32 V DC).",
+    "Sigorta kartı değil, kablolamayı ve kaynağı korur.",
+    "Sıra önemlidir: sigorta en başta olmalı ki TVS kısa devre olursa hattı o kessin."
+  ],
+  "source": "Slayt 43, Slayt 44, Slayt 74, Slayt 96"
+}

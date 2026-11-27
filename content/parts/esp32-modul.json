@@ -1,0 +1,25 @@
+{
+  "id": "esp32-modul",
+  "name": "ESP32 modülü (ESP32-WROOM-32E)",
+  "category": "modul",
+  "symbolNote": "Dikdörtgen kutu, pin adlarıyla. Referans harfi U.",
+  "realLook": "Metal kapak altında işlemci, üstte anten izi, kenarlarda lehim pedleri.",
+  "orientation": "Anten kart kenarından dışarı bakmalı.",
+  "uses": [
+    {
+      "task": "İşlemci",
+      "detail": "İşlemci, anten ve kristal hazır; lehimi kolay",
+      "example": "Kart 1"
+    }
+  ],
+  "typicalValues": [
+    "Dekuplaj: 3V3 pinine 100 nF + 10 µF",
+    "EN: 10 kΩ pull-up ve 1 µF"
+  ],
+  "notes": [
+    "IO0, IO2 ve IO12 açılışta okunur; IO12 yüksekte kalırsa modül başlamaz.",
+    "Anten altında bakır ve parça olmasın.",
+    "WiFi anında akım artar."
+  ],
+  "source": "Slayt 74, Slayt 78, Slayt 96, Slayt 98"
+}

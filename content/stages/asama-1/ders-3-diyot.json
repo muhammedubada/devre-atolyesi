@@ -1,0 +1,1525 @@
+{
+  "id": "a1-d3",
+  "stageId": "asama-1",
+  "order": 3,
+  "kind": "lesson",
+  "title": "Diyot ailesi",
+  "subtitle": "Akımı yönlendiren ve kartı koruyan parçalar",
+  "goal": "Bu dersin sonunda diyot, Schottky, Zener ve TVS’nin farkını anlatabilecek ve 24 V giriş için koruma devresi kurabileceksin.",
+  "duration": "yaklaşık 60 dakika",
+  "goalIds": [
+    "a1-h3"
+  ],
+  "sections": [
+    {
+      "type": "animation",
+      "title": "Diyot tek yönlü bir vanadır",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+V"
+          },
+          {
+            "id": "D1",
+            "kind": "diode",
+            "x": 6,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "Vf": 0.7
+            },
+            "label": "Doğru yön"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "D2",
+            "kind": "diode",
+            "x": 12,
+            "y": 6,
+            "rot": 270,
+            "params": {
+              "Vf": 0.7
+            },
+            "label": "Ters yön"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 12,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 3,
+            "y": 12,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 12,
+                "y": 0
+              },
+              {
+                "x": 12,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 12
+              },
+              {
+                "x": 12,
+                "y": 12
+              },
+              {
+                "x": 12,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 6,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 12
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 3,
+            "y": 13.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "caption": "Diyot sembolündeki ok, akımın geçebildiği yönü gösterir. Okun ucundaki çizgi katot, diğer uç anottur. Soldaki kolda diyot doğru yönde, sağdakinde ters yönde.",
+      "bullets": [
+        "Doğru yön: anot artıdayken akım geçer; diyot üzerinde yaklaşık 0,7 V kalır.",
+        "Ters yön: katot artıdayken akım geçmez; diyot, ters gerilime dayanır.",
+        "Parça üzerinde katot bir çizgiyle işaretlidir. PCB’de bu çizgiyi serigrafiye de koy."
+      ],
+      "ariaLabel": "Bir kaynaktan beslenen iki kol: soldaki kolda diyot doğru yönde ve akım geçiyor, sağdaki kolda diyot ters yönde ve akım geçmiyor. Her kolda diyotla seri bir direnç var.",
+      "note": "Ters polarite koruması tam olarak budur: besleme ters bağlanırsa diyot ters yönde kalır ve akım geçmez.",
+      "source": "Slayt 35"
+    },
+    {
+      "type": "formula",
+      "title": "Diyot seçerken üç değere bakılır",
+      "formulas": [
+        {
+          "expr": "P = VF × I",
+          "label": "Diyot kaybı",
+          "desc": "Akım geçerken diyot üzerinde kalan gerilim ile akımın çarpımı."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Değer",
+          "Anlamı",
+          "Seçim kuralı"
+        ],
+        "rows": [
+          [
+            "İleri gerilim (VF)",
+            "Akım geçerken diyot üzerinde kalan gerilim",
+            "Silikonda yaklaşık 0,7 V, Schottky’de 0,3–0,5 V"
+          ],
+          [
+            "Ters gerilim (VRRM)",
+            "Dayanabileceği en yüksek ters gerilim",
+            "24 V’luk sistemde en az 40–60 V sınıfı"
+          ],
+          [
+            "İleri akım (IF)",
+            "Sürekli taşıyabileceği akım",
+            "Çalışma akımının en az iki katı"
+          ]
+        ]
+      },
+      "body": "Örnek: 1 A geçen silikon diyotta kayıp 0,7 V × 1 A = 0,7 W; aynı akımda 0,45 V’luk Schottky’de 0,45 W. Düşük gerilimli ve yüksek akımlı yerlerde Schottky bu yüzden tercih edilir.",
+      "note": "Deney: diyotu multimetrenin diyot kademesinde iki yönde ölç. Bir yönde 0,5–0,7 V, diğer yönde ‘OL’ görmelisin.",
+      "source": "Slayt 36"
+    },
+    {
+      "type": "worked-example",
+      "title": "Kart 1 için ters polarite diyodu seçmek",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "24 V"
+          },
+          {
+            "id": "D1",
+            "kind": "schottky",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "Vf": 0.4,
+              "Imax": 3,
+              "Vrrm": 40
+            },
+            "label": "SS34"
+          },
+          {
+            "id": "LD1",
+            "kind": "load",
+            "x": 10,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "R": 80,
+              "Pnom": 7.2
+            },
+            "label": "Kart (0,3 A)"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 11.5,
+            "y": 1,
+            "text": "Karta ulaşan gerilim",
+            "probe": {
+              "component": "LD1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Verilenler: giriş 24 V (en çok 29 V), kartın çektiği akım en çok 0,3 A."
+        },
+        {
+          "text": "Ters gerilim: ters bağlantıda diyot 29 V görür. Pay ile 40 V sınıfı yeterli.",
+          "predict": {
+            "label": "Diyotun gördüğü ters gerilim",
+            "value": 29,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Akım: 0,3 A’in en az iki katı. 1–3 A’lik bir Schottky rahat karşılar.",
+          "predict": {
+            "label": "En az ileri akım",
+            "value": 0.6,
+            "unit": "A"
+          }
+        },
+        {
+          "text": "Kayıp: SS34’te 0,3 A’de VF ≈ 0,4 V. P = 0,4 × 0,3 = 0,12 W.",
+          "predict": {
+            "label": "Kayıp",
+            "value": 0.12,
+            "unit": "W"
+          }
+        },
+        {
+          "text": "Karta ulaşan gerilim: 24 − 0,4 = 23,6 V. Regülatör için fark etmez.",
+          "predict": {
+            "label": "Karta ulaşan gerilim",
+            "value": 23.6,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Karar: SS34 (40 V, 3 A) uygundur."
+        }
+      ],
+      "takeaway": {
+        "title": "Akım büyürse",
+        "body": "9 A’lik mosfet kartında aynı diyot 0,5 V × 9 A = 4,5 W harcardı. Büyük akımlarda diyot yerine MOSFET’li ters polarite koruması kullanılır."
+      },
+      "note": "VF değeri akıma ve sıcaklığa göre değişir; datasheet’teki VF–IF eğrisinden kendi akımın için oku.",
+      "source": "Slayt 37"
+    },
+    {
+      "type": "animation",
+      "title": "Serbest geçiş diyodu yoksa: anahtar açılınca gerilim fırlar",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "L1",
+            "kind": "inductor",
+            "x": 8,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "L": 0.1,
+              "I0": 0.05
+            },
+            "label": "Röle bobini"
+          },
+          {
+            "id": "RC",
+            "kind": "resistor",
+            "x": 8,
+            "y": 4,
+            "rot": 90,
+            "params": {
+              "R": 480
+            },
+            "label": "Bobin iç direnci"
+          },
+          {
+            "id": "S1",
+            "kind": "switch",
+            "x": 8,
+            "y": 8,
+            "rot": 90,
+            "params": {
+              "closed": 1,
+              "toggleAt": 0.001
+            },
+            "label": "Anahtar"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 4,
+            "y": 14,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 8,
+                "y": 12
+              },
+              {
+                "x": 8,
+                "y": 14
+              },
+              {
+                "x": 0,
+                "y": 14
+              },
+              {
+                "x": 0,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 4.5,
+            "y": 9,
+            "text": "Anahtar ucu",
+            "probe": {
+              "component": "S1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": 4,
+            "y": 15.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "transient": {
+        "tEnd": 0.003,
+        "dt": 0.000001,
+        "playbackSeconds": 6
+      },
+      "caption": "Anahtar 1 ms’de açılıyor. Bobin, içinden geçen akımın aniden kesilmesine izin vermez: akımı sürdürmek için anahtarın ucundaki gerilimi yüzlerce, hatta binlerce volta çıkarır. Gerçek devrede bu anahtar bir MOSFET’tir ve delinir.",
+      "ariaLabel": "24 voltluk kaynak, röle bobini (bobin ve iç direnci) ve GND’ye giden anahtar; diyot yok. Anahtar açıldığı anda bobin akımı birden kesilir ve anahtar ucunda çok yüksek bir gerilim darbesi oluşur.",
+      "source": "Slayt 38"
+    },
+    {
+      "type": "animation",
+      "title": "Serbest geçiş diyodu varsa: akım diyot üzerinden söner",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "L1",
+            "kind": "inductor",
+            "x": 8,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "L": 0.1,
+              "I0": 0.05
+            },
+            "label": "Röle bobini"
+          },
+          {
+            "id": "RC",
+            "kind": "resistor",
+            "x": 8,
+            "y": 4,
+            "rot": 90,
+            "params": {
+              "R": 480
+            },
+            "label": "Bobin iç direnci"
+          },
+          {
+            "id": "S1",
+            "kind": "switch",
+            "x": 8,
+            "y": 8,
+            "rot": 90,
+            "params": {
+              "closed": 1,
+              "toggleAt": 0.001
+            },
+            "label": "Anahtar"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 4,
+            "y": 14,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "D1",
+            "kind": "schottky",
+            "x": 12,
+            "y": 6,
+            "rot": 270,
+            "params": {
+              "Vf": 0.4,
+              "Imax": 3,
+              "Vrrm": 40
+            },
+            "label": "D1"
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 8,
+                "y": 12
+              },
+              {
+                "x": 8,
+                "y": 14
+              },
+              {
+                "x": 0,
+                "y": 14
+              },
+              {
+                "x": 0,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 12,
+                "y": 2
+              },
+              {
+                "x": 12,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 12,
+                "y": 6
+              },
+              {
+                "x": 12,
+                "y": 8
+              },
+              {
+                "x": 8,
+                "y": 8
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 4.5,
+            "y": 9,
+            "text": "Anahtar ucu",
+            "probe": {
+              "component": "S1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": 4,
+            "y": 15.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "transient": {
+        "tEnd": 0.003,
+        "dt": 0.000001,
+        "playbackSeconds": 6
+      },
+      "caption": "Röle, valf ve motor gibi yüklerin içinde bobin vardır. Diyot varsa anahtar açıldığında akım diyot üzerinden bobine geri döner ve sönerek biter.",
+      "bullets": [
+        "Bağlantı: diyot bobine paralel, katodu artı hatta bakar.",
+        "Normal çalışmada ters yönde kalır ve akım geçirmez.",
+        "Anahtar ucundaki gerilim, besleme artı diyotun ileri gerilimi civarında kalır."
+      ],
+      "ariaLabel": "24 voltluk kaynak, röle bobini ve anahtar; bobine paralel, katodu artı hatta bakan bir Schottky diyot. Anahtar açılınca bobin akımı diyot üzerinden dolaşarak azalır.",
+      "note": "Hızlı bir Schottky ya da genel amaçlı hızlı diyot kullan. Diyotun akım değeri, yükün çalışma akımı kadar olmalı.",
+      "source": "Slayt 38"
+    },
+    {
+      "type": "animation",
+      "title": "Zener, gerilimi belirli bir değerde tutar",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "1206"
+          },
+          {
+            "id": "Z1",
+            "kind": "zener",
+            "x": 10,
+            "y": 6,
+            "rot": 270,
+            "params": {
+              "Vz": 3.3
+            },
+            "label": "Z1 3,3 V"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 11.5,
+            "y": 1,
+            "text": "Pin",
+            "probe": {
+              "component": "Z1",
+              "pin": 1
+            }
+          },
+          {
+            "id": "a2",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "caption": "Zener ters yönde bağlanır. Üzerindeki gerilim Zener değerine ulaşana kadar akım geçirmez; ulaşınca iletime geçer ve gerilimi orada sabitler. Şart: önünde akımı sınırlayan bir seri direnç olmalı; yoksa Zener fazla akımı kendi üzerine alır ve yanar.",
+      "bullets": [
+        "Örnek, ADC pini koruması: gerilim bölücünün çıkışına 3,3 V’luk Zener (BZX84-C3V3) paralel bağlanır. Giriş 30 V’a çıksa bile pin 3,3 V civarında kalır."
+      ],
+      "ariaLabel": "24 voltluk kaynak, 10 kiloohmluk seri direnç ve katodu pine, anodu GND’ye bağlı 3,3 voltluk Zener. Pin gerilimi 3,3 V’ta sabit kalır.",
+      "note": "Zener değeri akıma göre biraz değişir ve küçük akımlarda tam 3,3 V’ta kırpmaz; hassas referans olarak kullanılmaz, koruma için yeterlidir.",
+      "source": "Slayt 39"
+    },
+    {
+      "type": "worked-example",
+      "title": "24 V’luk sinyali Zener ile 3,3 V’luk girişe indirmek",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "1206"
+          },
+          {
+            "id": "Z1",
+            "kind": "zener",
+            "x": 10,
+            "y": 6,
+            "rot": 270,
+            "params": {
+              "Vz": 3.3
+            },
+            "label": "Z1 3,3 V"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 11.5,
+            "y": 1,
+            "text": "Pin",
+            "probe": {
+              "component": "Z1",
+              "pin": 1
+            }
+          },
+          {
+            "id": "a2",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Devre: 24 V sinyal, seri direnç, ardından GND’ye paralel 3,3 V Zener; işlemci pini Zener’in üstüne bağlı."
+        },
+        {
+          "text": "Zener akımını seç: düzgün kırpması için yaklaşık 2 mA."
+        },
+        {
+          "text": "Seri direnç: R = (24 − 3,3) / 2 mA = 10,35 kΩ. Standart 10 kΩ; akım 2,07 mA.",
+          "predict": {
+            "label": "Seri direnç",
+            "value": 10.35,
+            "unit": "kΩ",
+            "accept": [
+              10
+            ]
+          }
+        },
+        {
+          "text": "Güçler (24 V’ta): dirençte 20,7 V × 2,07 mA = 43 mW, Zener’de 3,3 V × 2,07 mA = 7 mW.",
+          "predict": {
+            "label": "Direnç gücü",
+            "value": 43,
+            "unit": "mW"
+          }
+        },
+        {
+          "text": "En kötü durum (30 V): akım 2,67 mA, dirençte 71 mW.",
+          "predict": {
+            "label": "30 V’ta direnç gücü",
+            "value": 71,
+            "unit": "mW"
+          }
+        },
+        {
+          "text": "Karar: 10 kΩ 1206 direnç ve BZX84-C3V3. 0805’te 71 mW sınırın yarısını aşar."
+        }
+      ],
+      "takeaway": {
+        "title": "PLC girişi mantığı",
+        "body": "24 V’luk bir sensör çıkışını işlemciye bağlamanın en basit yolu budur. Gürültülü ortamda Zener yerine optokuplör tercih edilir."
+      },
+      "note": "Zener küçük akımlarda nominal değerinin biraz altında kırpar; pin için bu bir sorun değil, 3,3 V sınırı aşılmaz.",
+      "source": "Slayt 40"
+    },
+    {
+      "type": "playground",
+      "title": "Deneme: Zener ile pin koruması",
+      "intro": "Giriş gerilimini 0’dan 30 V’a kadar değiştir ve pin gerilimini izle. “Zener bağlı” seçeneğini kaldırınca pin, girişin tamamını görür. Devre: 10 kΩ 1206 seri direnç, 3,3 V Zener (Slayt 40).",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "1206"
+          },
+          {
+            "id": "S1",
+            "kind": "switch",
+            "x": 10,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "closed": 1
+            },
+            "label": "Zener bağlı"
+          },
+          {
+            "id": "Z1",
+            "kind": "zener",
+            "x": 10,
+            "y": 10,
+            "rot": 270,
+            "params": {
+              "Vz": 3.3
+            },
+            "label": "Z1 3,3 V"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 12,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 12
+              },
+              {
+                "x": 10,
+                "y": 12
+              },
+              {
+                "x": 10,
+                "y": 10
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 11.5,
+            "y": 1,
+            "text": "Pin",
+            "probe": {
+              "component": "Z1",
+              "pin": 1
+            }
+          },
+          {
+            "id": "a2",
+            "x": 5,
+            "y": 13.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "sliders": [
+        {
+          "component": "V1",
+          "param": "V",
+          "label": "Giriş gerilimi",
+          "min": 0,
+          "max": 30,
+          "step": 0.5,
+          "unit": "V"
+        }
+      ],
+      "toggles": [
+        {
+          "label": "Zener bağlı",
+          "component": "S1",
+          "param": "closed",
+          "on": 1,
+          "off": 0
+        }
+      ],
+      "readouts": [
+        {
+          "label": "Pin gerilimi",
+          "source": {
+            "type": "node",
+            "component": "Z1",
+            "pin": 1
+          },
+          "unit": "V",
+          "warnAbove": 3.4,
+          "warnText": "Pin gerilimi 3,3 V’luk girişin sınırını aştı."
+        },
+        {
+          "label": "Zener akımı",
+          "source": {
+            "type": "element",
+            "component": "S1",
+            "field": "i"
+          },
+          "unit": "mA"
+        },
+        {
+          "label": "Direnç gücü",
+          "source": {
+            "type": "element",
+            "component": "R1",
+            "field": "p"
+          },
+          "unit": "mW",
+          "warnAbove": 125,
+          "warnText": "Direnç gücü 1206 kılıfın sınırının (250 mW) yarısını aştı."
+        }
+      ],
+      "ariaLabel": "Ayarlanabilir giriş gerilimi, 10 kiloohmluk seri direnç ve bir anahtar üzerinden pine paralel bağlanan 3,3 voltluk Zener."
+    },
+    {
+      "type": "concept",
+      "title": "TVS, besleme hattındaki ani darbeleri kırpar",
+      "body": "Panoda kontaktör ve valfler kapanırken besleme hattına kısa ama yüksek darbeler (100 V ve üstü) basar. TVS, hat ile GND arasına paralel bağlanır ve darbeyi kendi üzerinden GND’ye akıtır.",
+      "cards": [
+        {
+          "title": "VRWM: 33 V",
+          "body": "Normalde iletmediği gerilim (SMBJ33A)."
+        },
+        {
+          "title": "VBR: yaklaşık 37 V",
+          "body": "İletime başladığı gerilim."
+        },
+        {
+          "title": "VC: yaklaşık 53 V",
+          "body": "Darbe sırasında hattın çıktığı en yüksek gerilim."
+        }
+      ],
+      "note": "Sonuç: TVS’den sonraki parçalar (regülatör, kondansatör) en az VC değerine dayanmalı ya da kısa süreli bu gerilimi kaldırabilmeli. SMBJ33A değerlerini datasheet’ten doğrula.",
+      "source": "Slayt 41"
+    },
+    {
+      "type": "concept",
+      "title": "Diyot, Zener ve TVS birbirinin yerine kullanılmaz",
+      "body": "Zener sürekli ve küçük güçler için, TVS kısa süreli ve büyük darbeler için tasarlanır. TVS seçerken çalışma gerilimi (33 V) hattın en yüksek normal geriliminin üstünde olmalıdır.",
+      "cards": [
+        {
+          "title": "Schottky diyot",
+          "body": "Akımı tek yönde geçirir. Ters polarite koruması, serbest geçiş. Örnek: SS34 (40 V, 3 A)."
+        },
+        {
+          "title": "Zener diyot",
+          "body": "Ters yönde gerilimi sabit bir değerde tutar. Küçük akımlı sinyal sınırlama, ADC pini koruması. Örnek: BZX84-C3V3 (3,3 V)."
+        },
+        {
+          "title": "TVS diyot",
+          "body": "Ani darbeyi çok hızlı kırpar, yüksek darbe gücü emer. Besleme ve konnektör girişleri. Örnek: SMBJ33A (24 V hat için)."
+        }
+      ],
+      "note": "Hedef listesindeki madde: bu üçünün farkını ve nerede kullanıldığını kendi cümlelerinle anlatabilmek.",
+      "source": "Slayt 42"
+    },
+    {
+      "type": "concept",
+      "title": "24 V girişte koruma zinciri bu sırayla kurulur",
+      "body": "Sıra önemlidir: sigorta en başta olmalı ki TVS kısa devre olursa hattı o kessin. Kart 1’de bu dört parçanın hepsi yer alacak.",
+      "cards": [
+        {
+          "title": "1. Sigorta",
+          "body": "Kısa devrede hattı keser. Çalışma akımının 1,5–2 katı seçilir."
+        },
+        {
+          "title": "2. Ters polarite diyodu",
+          "body": "Kablo ters bağlanırsa akım geçmez. Seri Schottky."
+        },
+        {
+          "title": "3. TVS",
+          "body": "Hat ile GND arasına paralel. Darbeleri kırpar."
+        },
+        {
+          "title": "4. Kondansatör",
+          "body": "Dalgalanmayı süzer. 24 V hatta 50 V sınıfı kullan."
+        }
+      ],
+      "note": "Panoda aynı kaynaktan kontaktör ve valfler de beslenir; onların kapanma darbeleri senin kartına gelir. TVS bu yüzden zorunludur.",
+      "source": "Slayt 43"
+    },
+    {
+      "type": "worked-example",
+      "title": "Kart için sigorta değeri seçmek",
+      "steps": [
+        {
+          "text": "Çalışma akımı: kartın normalde çektiği en yüksek akım 0,4 A."
+        },
+        {
+          "text": "Kural: sigorta değeri çalışma akımının 1,5–2 katı: 0,6–0,8 A.",
+          "predict": {
+            "label": "Üst sınır (2 kat)",
+            "value": 0.8,
+            "unit": "A",
+            "accept": [
+              0.6
+            ]
+          }
+        },
+        {
+          "text": "Standart değer: bir üst standart değer 1 A.",
+          "predict": {
+            "label": "Standart sigorta",
+            "value": 1,
+            "unit": "A"
+          }
+        },
+        {
+          "text": "Tip: girişte büyük kondansatör varsa açılış anında kısa süreli yüksek akım çekilir. Gecikmeli (T tipi) sigorta bu darbede atmaz."
+        },
+        {
+          "text": "Gerilim sınıfı: sigortanın anma gerilimi hat geriliminden yüksek olmalı (en az 32 V DC)."
+        },
+        {
+          "text": "Karar: 1 A, gecikmeli, 63 V sınıfı SMD sigorta."
+        }
+      ],
+      "takeaway": {
+        "title": "Sigorta neyi korur?",
+        "body": "Sigorta kartı değil, kablolamayı ve kaynağı korur: kart içinde kısa devre olursa yangını önler. Hassas parçaları TVS ve akım sınırlı sürücüler korur."
+      },
+      "note": "Kendini resetleyen sigortalar (PTC) da kullanılabilir, ama tepkileri yavaştır ve sıcak ortamda erken devreye girer.",
+      "source": "Slayt 44"
+    },
+    {
+      "type": "questions",
+      "title": "Kendin çöz",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "a1-d3-s45-1",
+          "prompt": "2 A geçen, VF = 0,45 V olan Schottky diyotta ne kadar güç harcanır?",
+          "answers": [
+            {
+              "label": "Güç",
+              "value": 0.9,
+              "unit": "W"
+            }
+          ],
+          "followUp": {
+            "prompt": "Küçük bir kılıf bu gücü taşır mı?",
+            "options": [
+              "Taşır",
+              "Taşımaz; büyük kılıf ve bakır alan gerekir"
+            ],
+            "correct": 1
+          },
+          "solution": "P = 0,45 × 2 = 0,9 W. Küçük kılıf için fazla; büyük kılıf ve bakır alan gerekir.",
+          "hints": [
+            {
+              "text": "Diyot kaybı: P = VF × I (Slayt 36)."
+            },
+            {
+              "whenValue": 900,
+              "text": "Bu değer mW cinsinden. Cevabı W olarak gir."
+            },
+            {
+              "whenValue": 4.44,
+              "text": "Gerilimi akıma bölmüşsün. Güç, gerilim ile akımın çarpımıdır."
+            }
+          ],
+          "source": "Slayt 45"
+        },
+        {
+          "type": "choice",
+          "id": "a1-d3-s45-2",
+          "prompt": "24 V’luk pano hattına TVS seçiyorsun. VRWM 24 V mu olmalı, 33 V mu?",
+          "options": [
+            "24 V",
+            "33 V"
+          ],
+          "correct": 1,
+          "solution": "33 V. Hat normalde 28–29 V’a çıkabilir; 24 V’luk TVS sürekli iletime girip ısınır.",
+          "hints": [
+            {
+              "text": "VRWM, TVS’nin normalde iletmediği gerilimdir. Hattın en yüksek normal gerilimi kaç volt olabilir?"
+            },
+            {
+              "text": "Slayt 37: 24 V’luk giriş en çok 29 V’a çıkabiliyor."
+            }
+          ],
+          "source": "Slayt 45"
+        },
+        {
+          "type": "choice",
+          "id": "a1-d3-s45-3",
+          "prompt": "Röle bobinine paralel bağlanan diyotun katodu hangi uca bakar?",
+          "options": [
+            "Artı hatta",
+            "Anahtar (GND) tarafına"
+          ],
+          "correct": 0,
+          "solution": "Artı hatta. Normal çalışmada ters yönde kalmalı.",
+          "hints": [
+            {
+              "text": "Normal çalışmada diyot akım geçirmemeli: ters yönde kalmalı."
+            },
+            {
+              "text": "Ters yön: katot artıdayken akım geçmez (Slayt 35)."
+            }
+          ],
+          "source": "Slayt 45"
+        }
+      ]
+    },
+    {
+      "type": "questions",
+      "title": "Ek sorular",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "a1-d3-s46-1",
+          "prompt": "12 V’tan 5,1 V’luk Zener ile 5 mA’lik bir kırpma devresi kuruyorsun. Seri direnç kaç olmalı?",
+          "answers": [
+            {
+              "label": "Seri direnç (standart değer)",
+              "value": 1.5,
+              "unit": "kΩ",
+              "accept": [
+                1.38
+              ]
+            },
+            {
+              "label": "Standart değerle akım",
+              "value": 4.6,
+              "unit": "mA"
+            }
+          ],
+          "solution": "R = (12 − 5,1) / 5 mA = 1,38 kΩ; standart 1,5 kΩ (akım 4,6 mA).",
+          "hints": [
+            {
+              "text": "Direncin üzerinde kalan gerilim: giriş − Zener gerilimi. Sonra R = V / I."
+            },
+            {
+              "text": "Standart değer seçince akımı yeniden hesapla."
+            },
+            {
+              "whenValue": 2.4,
+              "text": "Girişin tamamını dirence vermişsin. Zener 5,1 V’u tutar; dirence kalan farktır."
+            },
+            {
+              "whenValue": 1.02,
+              "text": "Zener gerilimini kullanmışsın. Dirence düşen gerilim, giriş ile Zener arasındaki farktır."
+            },
+            {
+              "whenValue": 1380,
+              "text": "Değer Ω cinsinden. Cevabı kΩ olarak gir."
+            }
+          ],
+          "source": "Slayt 46"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d3-s46-2",
+          "prompt": "24 V, 50 mA’lik bir röle bobinine serbest geçiş diyodu seçiyorsun. En az hangi akım ve ters gerilim?",
+          "answers": [
+            {
+              "label": "En az ileri akım (IF)",
+              "value": 50,
+              "unit": "mA",
+              "accept": [
+                100
+              ]
+            },
+            {
+              "label": "En az ters gerilim (VRRM)",
+              "value": 40,
+              "unit": "V"
+            }
+          ],
+          "solution": "IF en az 50 mA (pay ile 100 mA ve üstü), VRRM en az 40 V.",
+          "hints": [
+            {
+              "text": "Serbest geçiş diyotunun akım değeri, yükün çalışma akımı kadar olmalı (Slayt 38)."
+            },
+            {
+              "text": "24 V’luk sistemde ters gerilim için en az 40–60 V sınıfı seçilir (Slayt 36)."
+            },
+            {
+              "whenValue": 24,
+              "text": "Hat geriliminin kendisi yetmez; pay bırakılmış bir sınıf seç."
+            },
+            {
+              "text": "Bu sorularda tek doğru parça yok; önemli olan sınır değerleri doğru belirlemek."
+            }
+          ],
+          "source": "Slayt 46"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d3-s46-3",
+          "prompt": "3 A geçen, VF = 0,5 V olan bir Schottky’de kayıp nedir? Ne anlama gelir?",
+          "answers": [
+            {
+              "label": "Kayıp",
+              "value": 1.5,
+              "unit": "W"
+            }
+          ],
+          "followUp": {
+            "prompt": "Ne anlama gelir?",
+            "options": [
+              "Küçük kılıf yeter",
+              "Küçük kılıf yetmez; büyük kılıf ve geniş bakır alan gerekir"
+            ],
+            "correct": 1
+          },
+          "solution": "1,5 W. Küçük kılıf yetmez; büyük kılıf ve geniş bakır alan gerekir.",
+          "hints": [
+            {
+              "text": "Diyot kaybı: P = VF × I."
+            },
+            {
+              "whenValue": 1500,
+              "text": "Bu değer mW cinsinden. Cevabı W olarak gir."
+            },
+            {
+              "whenValue": 6,
+              "text": "Akımı gerilime bölmüşsün. Güç, gerilim ile akımın çarpımıdır."
+            }
+          ],
+          "source": "Slayt 46"
+        }
+      ]
+    },
+    {
+      "type": "circuit-task",
+      "title": "Devre görevleri",
+      "taskIds": [
+        "a1-d3-kur-ters-polarite",
+        "a1-d3-kur-serbest-gecis",
+        "a1-d3-tasarla-zener-pin",
+        "a1-d3-tasarla-zener-5v1",
+        "a1-d3-hata-serbest-gecis",
+        "a1-d3-sec-tvs",
+        "a1-d3-sec-ters-polarite"
+      ]
+    },
+    {
+      "type": "realworld",
+      "title": "Masada dene: diyotu iki yönde ölç",
+      "experimentIds": [
+        "a1-d3-deney"
+      ]
+    }
+  ]
+}

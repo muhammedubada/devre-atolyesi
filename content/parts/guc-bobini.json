@@ -1,0 +1,23 @@
+{
+  "id": "guc-bobini",
+  "name": "Güç bobini",
+  "kind": "inductor",
+  "category": "pasif",
+  "symbolNote": "Bobin sembolü (sarım). Referans harfi L.",
+  "realLook": "Koyu kare blok. Buck regülatörün yanında durur.",
+  "orientation": "Yönü yoktur.",
+  "uses": [
+    {
+      "task": "Enerji depolama",
+      "detail": "Buck regülatörde kıyılmış gerilimi yumuşatır: anahtar açıkken enerji depolar, kapalıyken yüke verir",
+      "example": "L1, 10 µH"
+    }
+  ],
+  "typicalValues": [
+    "10 µH (Kart 1)"
+  ],
+  "notes": [
+    "Değerini ve yerleşimini buck entegresinin datasheet’indeki örnek devreden al."
+  ],
+  "source": "Slayt 62, Slayt 72, Slayt 77, Slayt 96"
+}

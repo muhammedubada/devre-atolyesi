@@ -1,0 +1,1568 @@
+[
+  {
+    "id": "a1-d2-kur-en-rc",
+    "lessonId": "a1-d2",
+    "type": "build",
+    "title": "EN pinine açılış gecikmesi",
+    "brief": "Slayt 26’daki RC’yi kur: EN pini 10 kΩ ile 3,3 V’a, 1 µF ile GND’ye.",
+    "requirements": [
+      "R1 = 10 kΩ, 3,3 V ile EN pini arasında",
+      "C1 = 1 µF, EN pini ile GND arasında",
+      "Kararlı durumda EN = 3,3 V"
+    ],
+    "hints": [
+      "Direnç seri, kondansatör paralel: kaynak → R → EN → C → GND.",
+      "Kondansatörün bir ucu EN hattına, diğer ucu GND’ye.",
+      "τ = 10 kΩ × 1 µF = 10 ms."
+    ],
+    "source": "Slayt 26",
+    "reference": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "3,3 V",
+          "locked": true
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 3,
+          "y": 0,
+          "rot": 0,
+          "params": {
+            "R": 10000
+          },
+          "label": "R1",
+          "pkg": "0805"
+        },
+        {
+          "id": "C1",
+          "kind": "capacitor",
+          "x": 10,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "C": 0.000001
+          },
+          "label": "C1"
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 14,
+          "y": 2,
+          "rot": 90,
+          "params": {},
+          "label": "EN pini",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 5,
+          "y": 8,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 7,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 10,
+              "y": 2
+            },
+            {
+              "x": 10,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 14,
+              "y": 8
+            },
+            {
+              "x": 14,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "id": "w5",
+          "points": [
+            {
+              "x": 10,
+              "y": 6
+            },
+            {
+              "x": 10,
+              "y": 8
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 15.5,
+          "y": 1,
+          "text": "EN",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": 5,
+          "y": 9.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "3,3 V",
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 14,
+          "y": 2,
+          "rot": 90,
+          "params": {},
+          "label": "EN pini",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 5,
+          "y": 8,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 14,
+              "y": 8
+            },
+            {
+              "x": 14,
+              "y": 6
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 15.5,
+          "y": 1,
+          "text": "EN",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": 5,
+          "y": 9.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "palette": [
+      "resistor",
+      "capacitor"
+    ],
+    "scenarios": [
+      {
+        "name": "Besleme açık (kararlı durum)",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 1,
+            "max": 1,
+            "message": "Tek bir direnç olmalı."
+          },
+          {
+            "type": "count",
+            "kind": "capacitor",
+            "min": 1,
+            "max": 1,
+            "message": "Tek bir kondansatör olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "resistor"
+            },
+            "param": "R",
+            "min": 9700,
+            "max": 10300,
+            "message": "Direnç 10 kΩ olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "capacitor"
+            },
+            "param": "C",
+            "min": 9.7e-7,
+            "max": 0.00000103,
+            "message": "Kondansatör 1 µF olmalı."
+          },
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: bağlantıları ve GND’yi kontrol et."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "id": "VM1"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "EN pini doğrudan 3,3 V’a bağlı: arada direnç olmalı."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "capacitor"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "Kondansatör 3,3 V hattına bağlı: EN pini ile GND arasına alınmalı, yoksa gecikme olmaz."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "capacitor"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "Kondansatör 3,3 V hattına bağlı: EN pini ile GND arasına alınmalı, yoksa gecikme olmaz."
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "capacitor"
+            },
+            "field": "v",
+            "abs": true,
+            "min": 3.2,
+            "message": "Kondansatör EN pini ile GND arasında olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 3.2,
+            "max": 3.4,
+            "message": "Kararlı durumda EN pini 3,3 V’a çıkmalı."
+          }
+        ]
+      }
+    ],
+    "explanation": "τ = 10 kΩ × 1 µF = 10 ms. Besleme geldiğinde EN pini 10 ms sonra 3,3 V’un %63’üne (2,1 V) ulaşır; işlemci besleme oturduktan sonra başlar. Kararlı durumda kondansatör akım geçirmez, EN 3,3 V’tadır."
+  },
+  {
+    "id": "a1-d2-kur-buton-rc",
+    "lessonId": "a1-d2",
+    "type": "build",
+    "title": "Butona titreşim filtresi",
+    "brief": "Slayt 27’deki buton devresini kur: pull-up, buton ve pinden GND’ye kondansatör.",
+    "requirements": [
+      "R1 = 10 kΩ, 3,3 V ile pin arasında (pull-up)",
+      "Buton pin ile GND arasında",
+      "C1 = 100 nF, pin ile GND arasında",
+      "Bırakılınca pin 3,3 V, basılınca 0 V"
+    ],
+    "hints": [
+      "Pull-up: direnç pini 3,3 V’a çeker; buton basılınca pini GND’ye çeker.",
+      "Kondansatör butona paralel: pin ile GND arası.",
+      "τ = 10 kΩ × 100 nF = 1 ms."
+    ],
+    "source": "Slayt 27",
+    "reference": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "3,3 V"
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 6,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "R": 10000
+          },
+          "label": "R1",
+          "pkg": "0805"
+        },
+        {
+          "id": "B1",
+          "kind": "button",
+          "x": 10,
+          "y": 6,
+          "rot": 90,
+          "params": {
+            "pressed": 0
+          },
+          "label": "Buton"
+        },
+        {
+          "id": "C1",
+          "kind": "capacitor",
+          "x": 14,
+          "y": 6,
+          "rot": 90,
+          "params": {
+            "C": 1e-7
+          },
+          "label": "C1"
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 18,
+          "y": 6,
+          "rot": 90,
+          "params": {},
+          "label": "GPIO pini"
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 4,
+          "y": 12,
+          "rot": 0,
+          "params": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 6
+            },
+            {
+              "x": 18,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 12
+            },
+            {
+              "x": 18,
+              "y": 12
+            },
+            {
+              "x": 18,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 10,
+              "y": 10
+            },
+            {
+              "x": 10,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "id": "w5",
+          "points": [
+            {
+              "x": 14,
+              "y": 10
+            },
+            {
+              "x": 14,
+              "y": 12
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 19.5,
+          "y": 5,
+          "text": "Pin",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": 4,
+          "y": 13.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "3,3 V",
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 18,
+          "y": 6,
+          "rot": 90,
+          "params": {},
+          "label": "GPIO pini",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 4,
+          "y": 12,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 12
+            },
+            {
+              "x": 18,
+              "y": 12
+            },
+            {
+              "x": 18,
+              "y": 10
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 19.5,
+          "y": 5,
+          "text": "Pin",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": 4,
+          "y": 13.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "palette": [
+      "resistor",
+      "capacitor",
+      "button"
+    ],
+    "scenarios": [
+      {
+        "name": "Buton bırakılmış",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: bağlantıları ve GND’yi kontrol et."
+          },
+          {
+            "type": "count",
+            "kind": "button",
+            "min": 1,
+            "max": 1,
+            "message": "Bir buton olmalı."
+          },
+          {
+            "type": "count",
+            "kind": "capacitor",
+            "min": 1,
+            "max": 1,
+            "message": "Tek bir kondansatör olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "resistor"
+            },
+            "param": "R",
+            "min": 9700,
+            "max": 10300,
+            "message": "Pull-up direnci 10 kΩ olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "capacitor"
+            },
+            "param": "C",
+            "min": 9.7e-8,
+            "max": 1.03e-7,
+            "message": "Kondansatör 100 nF olmalı."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "capacitor"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "Kondansatör 3,3 V hattına bağlı: pin ile GND arasına alınmalı."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "capacitor"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "Kondansatör 3,3 V hattına bağlı: pin ile GND arasına alınmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "capacitor"
+            },
+            "field": "v",
+            "abs": true,
+            "min": 3.2,
+            "message": "Kondansatör pin ile GND arasında olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 3.2,
+            "max": 3.4,
+            "message": "Buton bırakılınca pin 3,3 V olmalı (pull-up)."
+          }
+        ]
+      },
+      {
+        "name": "Buton basılı",
+        "overrides": [
+          {
+            "target": {
+              "kind": "button"
+            },
+            "param": "pressed",
+            "value": 1
+          }
+        ],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Buton basılınca devre çözülemiyor: buton kaynağı kısa devre ediyor olabilir. Buton pin ile GND arasında olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "max": 0.1,
+            "message": "Buton basılıyken pin GND’ye (0 V) inmeli."
+          }
+        ]
+      }
+    ],
+    "explanation": "Pull-up direnci pini 3,3 V’ta tutar; buton basılınca pin GND’ye iner. Kondansatör butona paralel olduğu için buton bırakılınca pin τ = 10 kΩ × 100 nF = 1 ms zaman sabitiyle, 5τ = 5 ms içinde yükselir; daha kısa titreşimler pine yansımaz."
+  },
+  {
+    "id": "a1-d2-tasarla-adc-filtre",
+    "lessonId": "a1-d2",
+    "type": "design",
+    "title": "ADC girişine 100 Hz filtre",
+    "brief": "Sensör sinyali 10 kΩ üzerinden ADC pinine geliyor. 100 Hz’in üstündeki gürültüyü süzecek kondansatörü seç ve yerleştir.",
+    "requirements": [
+      "Kesim frekansı yaklaşık 100 Hz (C ≈ 150–159 nF)",
+      "Kondansatör ADC pini ile GND arasında, direncin arkasında",
+      "R1 = 10 kΩ değişmez"
+    ],
+    "hints": [
+      "C = 1 / (2π × R × fc).",
+      "Hesapladığın değere en yakın standart değeri seç ve fc’yi yeniden hesapla.",
+      "Kondansatör ADC pininin hemen yanına, direnç ondan önce."
+    ],
+    "source": "Slayt 30",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "Sensör",
+          "locked": true
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 3,
+          "y": 0,
+          "rot": 0,
+          "params": {
+            "R": 10000
+          },
+          "label": "R1",
+          "pkg": "0805",
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 14,
+          "y": 2,
+          "rot": 90,
+          "params": {},
+          "label": "ADC pini",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 5,
+          "y": 8,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 7,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 14,
+              "y": 8
+            },
+            {
+              "x": 14,
+              "y": 6
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 15.5,
+          "y": 1,
+          "text": "ADC",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": 5,
+          "y": 9.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "palette": [
+      "capacitor"
+    ],
+    "scenarios": [
+      {
+        "name": "Kararlı durum",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor."
+          },
+          {
+            "type": "count",
+            "kind": "capacitor",
+            "min": 1,
+            "max": 1,
+            "message": "Tek bir kondansatör olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "capacitor"
+            },
+            "param": "C",
+            "min": 1.455e-7,
+            "max": 1.638e-7,
+            "message": "Kesim frekansı 100 Hz civarında olmalı: C ≈ 150–159 nF."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "capacitor"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "Kondansatör sensör tarafına bağlı: ADC pini ile GND arasına, direncin arkasına alınmalı."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "capacitor"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "Kondansatör sensör tarafına bağlı: ADC pini ile GND arasına, direncin arkasına alınmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "capacitor"
+            },
+            "field": "v",
+            "abs": true,
+            "min": 3.2,
+            "message": "Kondansatör ADC pini ile GND arasında olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 3.2,
+            "max": 3.4,
+            "message": "Kararlı durumda ADC, sensör gerilimini kayıpsız görmeli."
+          }
+        ]
+      }
+    ],
+    "explanation": "C = 1 / (6,28 × 10 000 × 100) = 159 nF; standart değer 150 nF ile gerçek kesim frekansı 106 Hz. Kondansatör ADC pininin yanında, direnç ondan önce: yavaş değişimler geçer, hızlı gürültü zayıflar."
+  },
+  {
+    "id": "a1-d2-tasarla-buton-tau",
+    "lessonId": "a1-d2",
+    "type": "design",
+    "title": "Uzun titreşen buton",
+    "brief": "Butonun titreşimi 5 ms’den uzun sürüyor. Pull-up 10 kΩ; kondansatörü seç ve pin ile GND arasına koy.",
+    "requirements": [
+      "5τ titreşimden uzun olsun: τ 1 ms’den büyük (C > 100 nF)",
+      "τ en fazla 10 ms (C ≤ 1 µF), tepki fark edilmesin",
+      "Bırakılınca pin 3,3 V, basılınca 0 V"
+    ],
+    "hints": [
+      "τ = R × C; R = 10 kΩ sabit.",
+      "100 nF ile τ = 1 ms, 5τ = 5 ms: yetmez.",
+      "Slayt 27’nin kararı: 1 µF (τ = 10 ms). Arada başka standart değerler de iş görür."
+    ],
+    "source": "Slayt 27",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "3,3 V",
+          "locked": true
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 6,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "R": 10000
+          },
+          "label": "R1",
+          "pkg": "0805",
+          "locked": true
+        },
+        {
+          "id": "B1",
+          "kind": "button",
+          "x": 10,
+          "y": 6,
+          "rot": 90,
+          "params": {
+            "pressed": 0
+          },
+          "label": "Buton",
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 18,
+          "y": 6,
+          "rot": 90,
+          "params": {},
+          "label": "GPIO pini",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 4,
+          "y": 12,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 6
+            },
+            {
+              "x": 18,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 12
+            },
+            {
+              "x": 18,
+              "y": 12
+            },
+            {
+              "x": 18,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 10,
+              "y": 10
+            },
+            {
+              "x": 10,
+              "y": 12
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 19.5,
+          "y": 5,
+          "text": "Pin",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": 4,
+          "y": 13.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "palette": [
+      "capacitor"
+    ],
+    "scenarios": [
+      {
+        "name": "Buton bırakılmış",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor."
+          },
+          {
+            "type": "count",
+            "kind": "capacitor",
+            "min": 1,
+            "max": 1,
+            "message": "Tek bir kondansatör olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "capacitor"
+            },
+            "param": "C",
+            "min": 1.03e-7,
+            "max": 0.00000103,
+            "message": "C, 100 nF’tan büyük, en fazla 1 µF olmalı (τ: 1–10 ms)."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "capacitor"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "Kondansatör 3,3 V hattına bağlı: pin ile GND arasına alınmalı."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "capacitor"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "Kondansatör 3,3 V hattına bağlı: pin ile GND arasına alınmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "capacitor"
+            },
+            "field": "v",
+            "abs": true,
+            "min": 3.2,
+            "message": "Kondansatör pin ile GND arasında olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 3.2,
+            "max": 3.4,
+            "message": "Buton bırakılınca pin 3,3 V olmalı."
+          }
+        ]
+      },
+      {
+        "name": "Buton basılı",
+        "overrides": [
+          {
+            "target": {
+              "kind": "button"
+            },
+            "param": "pressed",
+            "value": 1
+          }
+        ],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Buton basılınca devre çözülemiyor: buton kaynağı kısa devre ediyor olabilir. Buton pin ile GND arasında olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "max": 0.1,
+            "message": "Buton basılıyken pin GND’ye (0 V) inmeli."
+          }
+        ]
+      }
+    ],
+    "explanation": "Titreşim 5 ms’den uzunsa 100 nF (5τ = 5 ms) yetmez. Slayt 27’nin önerisi 1 µF: τ = 10 ms, 5τ = 50 ms. τ = 10 ms insan için fark edilmez; daha büyüğü tepkiyi yavaşlatır. Yazılımda bekleme eklemek de bir seçenektir."
+  },
+  {
+    "id": "a1-d2-hata-en-rc",
+    "lessonId": "a1-d2",
+    "type": "fix",
+    "title": "Gecikmeyen EN pini",
+    "brief": "EN pinindeki RC çalışmıyor: işlemci beslemeyle aynı anda başlıyor. Kondansatörün yerini düzelt.",
+    "requirements": [
+      "Kondansatör EN pini ile GND arasında olsun",
+      "R1 = 10 kΩ, C1 = 1 µF kalsın",
+      "Kararlı durumda EN = 3,3 V"
+    ],
+    "hints": [
+      "Kondansatör şu an direncin iki ucuna bağlı: 3,3 V ile EN arasında.",
+      "Gecikme için kondansatör EN’i GND’ye bağlamalı; böylece EN’in yükselmesi zaman alır."
+    ],
+    "source": "Slayt 26",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "3,3 V",
+          "locked": true
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 3,
+          "y": 0,
+          "rot": 0,
+          "params": {
+            "R": 10000
+          },
+          "label": "R1",
+          "pkg": "0805"
+        },
+        {
+          "id": "C1",
+          "kind": "capacitor",
+          "x": 3,
+          "y": -3,
+          "rot": 0,
+          "params": {
+            "C": 0.000001
+          },
+          "label": "C1"
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 14,
+          "y": 2,
+          "rot": 90,
+          "params": {},
+          "label": "EN pini",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 5,
+          "y": 8,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 7,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 14,
+              "y": 8
+            },
+            {
+              "x": 14,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "id": "w6",
+          "points": [
+            {
+              "x": 3,
+              "y": -3
+            },
+            {
+              "x": 1,
+              "y": -3
+            },
+            {
+              "x": 1,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w7",
+          "points": [
+            {
+              "x": 7,
+              "y": -3
+            },
+            {
+              "x": 9,
+              "y": -3
+            },
+            {
+              "x": 9,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 15.5,
+          "y": 1,
+          "text": "EN",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": 5,
+          "y": 9.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "palette": [
+      "capacitor"
+    ],
+    "scenarios": [
+      {
+        "name": "Besleme açık (kararlı durum)",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "param",
+            "target": {
+              "kind": "capacitor"
+            },
+            "param": "C",
+            "min": 9.7e-7,
+            "max": 0.00000103,
+            "message": "Kondansatör 1 µF kalmalı."
+          },
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: bağlantıları ve GND’yi kontrol et."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "id": "VM1"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "EN pini doğrudan 3,3 V’a bağlı: arada direnç olmalı."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "capacitor"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "Kondansatör 3,3 V hattına bağlı: EN pini ile GND arasına alınmalı, yoksa gecikme olmaz."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "capacitor"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 0
+            },
+            "expect": false,
+            "message": "Kondansatör 3,3 V hattına bağlı: EN pini ile GND arasına alınmalı, yoksa gecikme olmaz."
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "capacitor"
+            },
+            "field": "v",
+            "abs": true,
+            "min": 3.2,
+            "message": "Kondansatör EN pini ile GND arasında olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 3.2,
+            "max": 3.4,
+            "message": "Kararlı durumda EN pini 3,3 V’a çıkmalı."
+          }
+        ]
+      }
+    ],
+    "explanation": "Direncin iki ucuna bağlı kondansatör, besleme geldiği anda EN’i doğrudan 3,3 V’a çeker: gecikme olmaz. Kondansatör EN ile GND arasına alınınca EN, τ = 10 ms ile yükselir."
+  }
+]

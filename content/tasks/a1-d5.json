@@ -1,0 +1,1312 @@
+[
+  {
+    "id": "a1-d5-kur-geri-besleme",
+    "lessonId": "a1-d5",
+    "type": "build",
+    "title": "Geri besleme bölücüsünü kur",
+    "brief": "Slayt 66’daki bölücüyü kur: regülatörün 3,31 V’luk çıkışını FB pinine 0,6 V olarak böl. Çıkış burada bir kaynakla, FB pini bir voltmetreyle temsil ediliyor.",
+    "requirements": [
+      "R1 = 100 kΩ çıkış (Vout) ile FB arasında",
+      "R2 = 22,1 kΩ FB ile GND arasında",
+      "FB pini (voltmetre) 0,6 V okusun"
+    ],
+    "hints": [
+      "Ders 1’deki bölücünün aynısı: Vout → R1 → FB → R2 → GND.",
+      "Voltmetrenin artı ucu R1 ile R2’nin birleştiği noktaya, eksi ucu GND’ye.",
+      "Büyük direnç üstte: FB, alttaki direncin payıdır."
+    ],
+    "source": "Slayt 66",
+    "reference": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 3.31
+          },
+          "label": "Vout"
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 6,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "R": 100000
+          },
+          "label": "R1",
+          "pkg": "0603"
+        },
+        {
+          "id": "R2",
+          "kind": "resistor",
+          "x": 6,
+          "y": 8,
+          "rot": 90,
+          "params": {
+            "R": 22100
+          },
+          "label": "R2",
+          "pkg": "0603"
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 3,
+          "y": 14,
+          "rot": 0,
+          "params": {}
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 16,
+          "y": 8,
+          "rot": 90,
+          "params": {},
+          "label": "FB pini (VFB)"
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 6,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w6",
+          "points": [
+            {
+              "x": 16,
+              "y": 12
+            },
+            {
+              "x": 16,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": -2,
+          "y": 6,
+          "text": "Vout = 3,31 V"
+        },
+        {
+          "id": "a2",
+          "x": 8,
+          "y": 5.2,
+          "text": "FB",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a3",
+          "x": 3,
+          "y": 15.5,
+          "text": "GND"
+        }
+      ]
+    },
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 3.31
+          },
+          "label": "Vout",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 3,
+          "y": 14,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 16,
+          "y": 8,
+          "rot": 90,
+          "params": {},
+          "label": "FB pini (VFB)",
+          "locked": true
+        }
+      ],
+      "wires": [],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": -2,
+          "y": 6,
+          "text": "Vout = 3,31 V"
+        },
+        {
+          "id": "a2",
+          "x": 8,
+          "y": 5.2,
+          "text": "FB",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a3",
+          "x": 3,
+          "y": 15.5,
+          "text": "GND"
+        }
+      ]
+    },
+    "palette": [
+      "resistor"
+    ],
+    "scenarios": [
+      {
+        "name": "Çıkış 3,31 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: bağlantıları ve GND’yi kontrol et."
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 2,
+            "max": 2,
+            "message": "Bölücüde iki direnç olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "resistor",
+              "match": "any"
+            },
+            "param": "R",
+            "min": 99000,
+            "max": 101000,
+            "message": "R1 = 100 kΩ olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "resistor",
+              "match": "any"
+            },
+            "param": "R",
+            "min": 21900,
+            "max": 22300,
+            "message": "R2 = 22,1 kΩ olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 0.582,
+            "max": 0.618,
+            "message": "FB pini 0,6 V (±%3) okumalı: R1 üstte (Vout tarafında), R2 altta (GND tarafında) mı? Voltmetre birleşim noktasında mı?"
+          }
+        ]
+      }
+    ],
+    "explanation": "VFB = 3,31 × 22,1 / (100 + 22,1) = 0,6 V. Tersinden: Vout = 0,6 × (1 + 100 / 22,1) = 3,31 V. Gerçek devrede entegre FB’yi 0,6 V’ta tutacak şekilde çıkışı ayarlar; bölücü bu yüzden çıkış gerilimini belirler."
+  },
+  {
+    "id": "a1-d5-kur-ldo-modeli",
+    "lessonId": "a1-d5",
+    "type": "build",
+    "title": "LDO’nun ısısını gör",
+    "brief": "Slayt 61’deki LDO’yu “ayarlı direnç” modeliyle kur: 24 V girişten 100 mA çeken 3,3 V’luk devreyi besle. Bu çalışma noktasında LDO’nun direnci 20,7 V / 0,1 A = 207 Ω’dur.",
+    "requirements": [
+      "LDO yerine 207 Ω’luk direnç, Vin ile 3,3 V’luk devre arasında",
+      "Çıkışta 3,3 V",
+      "Direncin kılıfı 2,07 W’a dayansın; yanan parça olmasın"
+    ],
+    "hints": [
+      "Direnci yatay koy: sol ucu Vin’e, sağ ucu yükün üst ucuna.",
+      "Dirençte 20,7 V × 0,1 A = 2,07 W harcanır: SMD kılıflar anında yanar. “THT-5W” seç.",
+      "Bu ısı LDO’nun kendisinde açığa çıkar; gerçekte SOT-223 bile yaklaşık 1 W ile sınırlıdır."
+    ],
+    "source": "Slayt 61",
+    "reference": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "Vin"
+        },
+        {
+          "id": "RLDO",
+          "kind": "resistor",
+          "x": 3,
+          "y": 0,
+          "rot": 0,
+          "params": {
+            "R": 207
+          },
+          "label": "LDO",
+          "pkg": "THT-5W"
+        },
+        {
+          "id": "RL",
+          "kind": "load",
+          "x": 10,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "R": 33,
+            "Pnom": 0.33
+          },
+          "label": "3,3 V devre"
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 5,
+          "y": 8,
+          "rot": 0,
+          "params": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 7,
+              "y": 0
+            },
+            {
+              "x": 10,
+              "y": 0
+            },
+            {
+              "x": 10,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 6
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 11.5,
+          "y": 1,
+          "text": "Vout",
+          "probe": {
+            "component": "RL",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": 5,
+          "y": 9.5,
+          "text": "GND"
+        }
+      ]
+    },
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "Vin",
+          "locked": true
+        },
+        {
+          "id": "RL",
+          "kind": "load",
+          "x": 10,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "R": 33,
+            "Pnom": 0.33
+          },
+          "label": "3,3 V devre",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 5,
+          "y": 8,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 6
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 11.5,
+          "y": 1,
+          "text": "Vout",
+          "probe": {
+            "component": "RL",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": 5,
+          "y": 9.5,
+          "text": "GND"
+        }
+      ]
+    },
+    "palette": [
+      "resistor"
+    ],
+    "scenarios": [
+      {
+        "name": "Vin 24 V, yük 100 mA",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: direnç Vin ile yükün üst ucu arasında mı?"
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 1,
+            "max": 1,
+            "message": "LDO’yu temsil eden tek bir direnç olmalı."
+          },
+          {
+            "type": "voltage",
+            "a": {
+              "target": {
+                "id": "RL"
+              },
+              "pin": 0
+            },
+            "min": 3.2,
+            "max": 3.4,
+            "message": "Çıkış 3,3 V olmalı: direnç değeri 207 Ω mu?"
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "resistor"
+            },
+            "field": "p",
+            "min": 2,
+            "max": 2.14,
+            "message": "LDO direncindeki güç 2,07 W (±%3) olmalı."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Direnç yanıyor: 2,07 W’a dayanan bir kılıf seç (THT-5W)."
+          }
+        ]
+      }
+    ],
+    "explanation": "LDO’nun üzerinde 24 − 3,3 = 20,7 V kalır; 100 mA’de kayıp 2,07 W. Yüke yalnızca 0,33 W gider, verim %14. Simülasyonda bu ısıyı 5 W’lık bir direnç taşıyabildi; gerçek bir LDO kılıfı (SOT-223 bile yaklaşık 1 W) taşıyamaz. Bu yüzden 24 V’tan 3,3 V’a buck kullanılır."
+  },
+  {
+    "id": "a1-d5-tasarla-5v",
+    "lessonId": "a1-d5",
+    "type": "design",
+    "title": "5 V çıkış için R1’i seç",
+    "brief": "Regülatörün VFB’si 0,6 V, R2 = 22,1 kΩ hazır. Çıkış 5 V olacak (kaynakla temsil ediliyor). R1’i hesapla, yerleştir ve bağla.",
+    "requirements": [
+      "5 V çıkışta FB pini 0,6 V okusun (±%2)",
+      "R2 = 22,1 kΩ değişmez",
+      "%1 serisinden bir değer kullan"
+    ],
+    "hints": [
+      "R1 = R2 × (Vout / VFB − 1) = 22,1 × (5 / 0,6 − 1).",
+      "R1’i Vout (kaynağın artı ucu) ile FB düğümü arasına bağla.",
+      "Sonuç %1 serisinde birebir var (Slayt 67)."
+    ],
+    "source": "Slayt 67",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 5
+          },
+          "label": "Vout",
+          "locked": true
+        },
+        {
+          "id": "R2",
+          "kind": "resistor",
+          "x": 6,
+          "y": 8,
+          "rot": 90,
+          "params": {
+            "R": 22100
+          },
+          "label": "R2",
+          "pkg": "0603",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 3,
+          "y": 14,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 16,
+          "y": 8,
+          "rot": 90,
+          "params": {},
+          "label": "FB pini (VFB)",
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 6,
+              "y": 8
+            },
+            {
+              "x": 6,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w6",
+          "points": [
+            {
+              "x": 16,
+              "y": 12
+            },
+            {
+              "x": 16,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": -2,
+          "y": 6,
+          "text": "Vout = 5 V"
+        },
+        {
+          "id": "a2",
+          "x": 8,
+          "y": 5.2,
+          "text": "FB",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a3",
+          "x": 3,
+          "y": 15.5,
+          "text": "GND"
+        }
+      ]
+    },
+    "palette": [
+      "resistor"
+    ],
+    "scenarios": [
+      {
+        "name": "Çıkış 5 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: R1’i Vout ile FB arasına bağla."
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 2,
+            "max": 2,
+            "message": "Bölücüde iki direnç olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "id": "R2"
+            },
+            "param": "R",
+            "min": 22099,
+            "max": 22101,
+            "message": "R2 = 22,1 kΩ kalmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 0.588,
+            "max": 0.612,
+            "message": "5 V’ta FB 0,6 V (±%2) olmalı: R1 çok küçükse FB yükselir, çok büyükse düşer."
+          }
+        ]
+      }
+    ],
+    "explanation": "R1 = 22,1 × (5 / 0,6 − 1) = 22,1 × 7,33 = 162 kΩ; %1 serisinde vardır. Sağlama: 0,6 × (1 + 162 / 22,1) = 5,0 V. %1’lik dirençlerle çıkış yaklaşık ±%2 oynar; geri beslemede %5’lik direnç kullanma."
+  },
+  {
+    "id": "a1-d5-tasarla-vfb-08",
+    "lessonId": "a1-d5",
+    "type": "design",
+    "title": "VFB 0,8 V olan entegreyle 3,3 V",
+    "brief": "Bu kez entegrenin VFB’si 0,8 V, R2 = 10 kΩ. 3,3 V çıkış için R1’i seç.",
+    "requirements": [
+      "3,3 V çıkışta FB pini 0,8 V okusun (±%2)",
+      "R2 = 10 kΩ değişmez",
+      "Hesaplanan değere en yakın %1 serisi değeri kullan"
+    ],
+    "hints": [
+      "R1 = 10 × (3,3 / 0,8 − 1).",
+      "Hesaplanan değer %1 serisinde yok; en yakın değeri seç ve çıkışı yeniden hesapla.",
+      "VFB’yi 0,6 V alma: her entegrenin VFB’si farklıdır (Slayt 66 notu)."
+    ],
+    "source": "Slayt 69",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "Vout",
+          "locked": true
+        },
+        {
+          "id": "R2",
+          "kind": "resistor",
+          "x": 6,
+          "y": 8,
+          "rot": 90,
+          "params": {
+            "R": 10000
+          },
+          "label": "R2",
+          "pkg": "0603",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 3,
+          "y": 14,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 16,
+          "y": 8,
+          "rot": 90,
+          "params": {},
+          "label": "FB pini (VFB)",
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 6,
+              "y": 8
+            },
+            {
+              "x": 6,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w6",
+          "points": [
+            {
+              "x": 16,
+              "y": 12
+            },
+            {
+              "x": 16,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": -2,
+          "y": 6,
+          "text": "Vout = 3,3 V"
+        },
+        {
+          "id": "a2",
+          "x": 8,
+          "y": 5.2,
+          "text": "FB",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a3",
+          "x": 3,
+          "y": 15.5,
+          "text": "GND"
+        }
+      ]
+    },
+    "palette": [
+      "resistor"
+    ],
+    "scenarios": [
+      {
+        "name": "Çıkış 3,3 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: R1’i Vout ile FB arasına bağla."
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 2,
+            "max": 2,
+            "message": "Bölücüde iki direnç olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "id": "R2"
+            },
+            "param": "R",
+            "min": 9999,
+            "max": 10001,
+            "message": "R2 = 10 kΩ kalmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 0.784,
+            "max": 0.816,
+            "message": "3,3 V’ta FB 0,8 V (±%2) olmalı. VFB’yi 0,6 V almadın, değil mi?"
+          }
+        ]
+      }
+    ],
+    "explanation": "R1 = 10 × (3,3 / 0,8 − 1) = 31,25 kΩ; %1 serisinde 31,6 kΩ. Çıkış 0,8 × (1 + 3,16) = 3,33 V. Aynı bölücü 0,6 V’luk entegreyle 3,3 V yerine çok farklı bir çıkış verirdi: VFB’yi her zaman kendi parçanın datasheet’inden al."
+  },
+  {
+    "id": "a1-d5-hata-fb-ters",
+    "lessonId": "a1-d5",
+    "type": "fix",
+    "title": "Kart açılıyor ama işlemci çalışmıyor",
+    "brief": "Buck’ın çıkışı 3,3 V yerine 0,73 V çıkıyor. Geri besleme bölücüsünde iki direnç yer değiştirmiş. Simülasyonda çıkışı 3,31 V’ta tutup FB’yi ölçüyoruz: FB 0,6 V yerine 2,7 V gösteriyor. Düzelt.",
+    "requirements": [
+      "FB pini 3,31 V çıkışta 0,6 V okusun",
+      "Dirençler 100 kΩ ve 22,1 kΩ kalsın (yalnızca yerleri düzelecek)"
+    ],
+    "hints": [
+      "Vout = VFB × (1 + R1 / R2): R1 üstte (çıkış–FB), R2 altta (FB–GND).",
+      "Büyük direnç (100 kΩ) üstte olmalı; FB alttaki direncin payıdır.",
+      "İki direncin değerlerini birbiriyle değiştirmek de yerlerini değiştirmekle aynı sonucu verir."
+    ],
+    "source": "Slayt 66",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 3.31
+          },
+          "label": "Vout",
+          "locked": true
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 6,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "R": 22100
+          },
+          "label": "R1",
+          "pkg": "0603"
+        },
+        {
+          "id": "R2",
+          "kind": "resistor",
+          "x": 6,
+          "y": 8,
+          "rot": 90,
+          "params": {
+            "R": 100000
+          },
+          "label": "R2",
+          "pkg": "0603"
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 3,
+          "y": 14,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 16,
+          "y": 8,
+          "rot": 90,
+          "params": {},
+          "label": "FB pini (VFB)",
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 6,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w6",
+          "points": [
+            {
+              "x": 16,
+              "y": 12
+            },
+            {
+              "x": 16,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": -2,
+          "y": 6,
+          "text": "Vout = 3,31 V"
+        },
+        {
+          "id": "a2",
+          "x": 8,
+          "y": 5.2,
+          "text": "FB",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a3",
+          "x": 3,
+          "y": 15.5,
+          "text": "GND"
+        }
+      ]
+    },
+    "palette": [
+      "resistor"
+    ],
+    "scenarios": [
+      {
+        "name": "Çıkış 3,31 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor."
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 2,
+            "max": 2,
+            "message": "Bölücüde iki direnç olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "resistor",
+              "match": "any"
+            },
+            "param": "R",
+            "min": 99000,
+            "max": 101000,
+            "message": "100 kΩ’luk direnç devrede kalmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "resistor",
+              "match": "any"
+            },
+            "param": "R",
+            "min": 21900,
+            "max": 22300,
+            "message": "22,1 kΩ’luk direnç devrede kalmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 0.582,
+            "max": 0.618,
+            "message": "FB 0,6 V olmalı: 100 kΩ üstte (çıkış–FB), 22,1 kΩ altta (FB–GND)."
+          }
+        ]
+      }
+    ],
+    "explanation": "Dirençler yer değiştirince bölücü oranı tersine döner: FB = 3,31 × 100 / 122,1 = 2,7 V. Entegre FB’yi 0,6 V’a indirmek için çıkışı düşürür ve çıkış 0,6 × (1 + 22,1 / 100) = 0,73 V’ta kalır. Doğru yerleşimde Vout = 0,6 × (1 + 100 / 22,1) = 3,31 V."
+  },
+  {
+    "id": "a1-d5-sec-regulator",
+    "lessonId": "a1-d5",
+    "type": "pick",
+    "title": "Kart 1 için regülatör seç",
+    "brief": "24 V’luk pano beslemesinden 3,3 V, 0,3–0,5 A elde edeceksin. Hat 28,8 V’a çıkabilir ve darbeler vardır. Tablodaki adaylar kurgusaldır; uygun olanı seç ve gerekçeleri işaretle.",
+    "requirements": [
+      "En yüksek giriş gerilimi 28,8 V’un rahatça üstünde",
+      "Çıkış akımı 0,3–0,5 A’i rahat karşılasın",
+      "Kayıp küçük bir kılıfın atabileceği kadar olsun"
+    ],
+    "hints": [
+      "Önce türü ele: 24 V’tan 3,3 V’a LDO’nun kaybı 0,3 A’de (24 − 3,3) × 0,3 ≈ 6,2 W.",
+      "Sonra giriş sınırı: 28 V’luk parça yeterli pay bırakmaz (Slayt 64, 68).",
+      "Çıkış akımı: 1–2 A’lik bir parça 0,3–0,5 A’i rahat karşılar (Slayt 66)."
+    ],
+    "source": "Slayt 64, 66, 68",
+    "table": {
+      "headers": [
+        "Aday",
+        "Tür",
+        "En yüksek giriş",
+        "Çıkış akımı",
+        "VFB"
+      ],
+      "rows": [
+        {
+          "id": "a",
+          "cells": [
+            "Aday A",
+            "LDO",
+            "40 V",
+            "0,5 A",
+            "—"
+          ]
+        },
+        {
+          "id": "b",
+          "cells": [
+            "Aday B",
+            "Buck",
+            "28 V",
+            "2 A",
+            "0,6 V"
+          ]
+        },
+        {
+          "id": "c",
+          "cells": [
+            "Aday C",
+            "Buck",
+            "36 V",
+            "1 A",
+            "0,6 V"
+          ]
+        },
+        {
+          "id": "d",
+          "cells": [
+            "Aday D",
+            "Buck",
+            "36 V",
+            "0,2 A",
+            "0,8 V"
+          ]
+        }
+      ]
+    },
+    "correctRowIds": [
+      "c"
+    ],
+    "reasons": [
+      {
+        "id": "r1",
+        "text": "Giriş ile çıkış arasındaki fark büyük: LDO 0,3 A’de yaklaşık 6,2 W ısı üretir, buck gerekir.",
+        "correct": true
+      },
+      {
+        "id": "r2",
+        "text": "36 V giriş sınırı: hat 28,8 V’a çıkabilir ve darbeler vardır.",
+        "correct": true
+      },
+      {
+        "id": "r3",
+        "text": "1 A’lik çıkış, 0,3–0,5 A ihtiyacını rahat karşılar.",
+        "correct": true
+      },
+      {
+        "id": "r4",
+        "text": "Pano 24 V olduğu için 28 V’luk entegre yeterlidir.",
+        "correct": false
+      },
+      {
+        "id": "r5",
+        "text": "LDO daha az parça istediği için her durumda tercih edilir.",
+        "correct": false
+      },
+      {
+        "id": "r6",
+        "text": "VFB 0,6 V olan entegre, 0,8 V olandan daha doğru çıkış verir.",
+        "correct": false
+      }
+    ],
+    "explanation": "Aday C: buck, 36 V giriş, 1 A çıkış. Aday A bir LDO: 24 V’tan 3,3 V’a 0,3 A’de (24 − 3,3) × 0,3 ≈ 6,2 W ısı, hiçbir küçük kılıf atamaz. Aday B’nin 28 V sınırı, 28,8 V’a çıkabilen ve darbeli bir hatta pay bırakmaz. Aday D’nin 0,2 A’lik çıkışı 0,3–0,5 A ihtiyacını karşılamaz. VFB değeri seçim ölçütü değildir; yalnızca geri besleme dirençlerini değiştirir. (Tablodaki adaylar ve değerleri alıştırma için uydurulmuştur; gerçek parça değildir.)"
+  }
+]

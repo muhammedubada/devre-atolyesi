@@ -1,0 +1,66 @@
+{
+  "id": "a1-d3-deney",
+  "lessonId": "a1-d3",
+  "stageId": "asama-1",
+  "title": "Diyotu multimetrenin diyot kademesinde ölç",
+  "summary": "Diyotu iki yönde ölç: bir yönde 0,5–0,7 V, diğer yönde ‘OL’ görmelisin.",
+  "goalIds": [
+    "a1-h3"
+  ],
+  "materials": [
+    "Multimetre (diyot kademesi)",
+    "Genel amaçlı silikon diyot",
+    "Schottky diyot (isteğe bağlı, karşılaştırma için)"
+  ],
+  "safety": [
+    "Ölçümü devre dışındaki diyotta yap; diyot bir devrede ise önce beslemeyi kapat."
+  ],
+  "steps": [
+    {
+      "text": "Multimetreyi diyot kademesine al."
+    },
+    {
+      "text": "Kırmızı probu anoda, siyah probu katoda (çizgili uç) değdir ve okumayı gir: 0,5–0,7 V görmelisin.",
+      "measurementId": "fwd"
+    },
+    {
+      "text": "Probları ters çevir: ekranda ‘OL’ görmelisin (ters yönde akım geçmez)."
+    },
+    {
+      "text": "İsteğe bağlı: aynı ölçümü Schottky diyotta yap ve ileri gerilimi karşılaştır.",
+      "measurementId": "fwd-schottky"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "fwd",
+      "label": "Silikon diyot, ileri yön",
+      "unit": "V",
+      "range": [
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "id": "fwd-schottky",
+      "label": "Schottky diyot, ileri yön (isteğe bağlı)",
+      "unit": "V",
+      "range": [
+        0.3,
+        0.5
+      ]
+    }
+  ],
+  "causes": [
+    "Problar ters: ileri yönde ‘OL’ görüyorsan kırmızı prob katotta olabilir; katot çizgiyle işaretlidir.",
+    "Diyot türü: Schottky’nin ileri gerilimi silikondan düşüktür (0,3–0,5 V).",
+    "İleri gerilim akıma ve sıcaklığa göre değişir; multimetrenin ölçüm akımı küçük olduğu için okuma biraz düşük çıkabilir.",
+    "İki yönde de düşük değer görüyorsan diyot kısa devre, iki yönde de ‘OL’ görüyorsan açık devre (bozuk) olabilir."
+  ],
+  "checklist": [
+    "İleri yönde 0,5–0,7 V okudum.",
+    "Ters yönde ‘OL’ gördüm.",
+    "Katot işaretini parçanın üzerinde buldum."
+  ],
+  "source": "Slayt 36"
+}

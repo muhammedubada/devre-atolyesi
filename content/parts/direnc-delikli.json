@@ -1,0 +1,31 @@
+{
+  "id": "direnc-delikli",
+  "name": "Direnç (delikli)",
+  "kind": "resistor",
+  "category": "pasif",
+  "symbolNote": "Dikdörtgen (IEC). Zikzak çizgi (ABD gösterimi) aynı anlama gelir. Referans harfi R.",
+  "realLook": "Bej gövde, renk bantları değeri verir. Breadboard’da bunu kullanırsın.",
+  "orientation": "Yönü yoktur.",
+  "uses": [
+    {
+      "task": "Akım sınırlama",
+      "detail": "LED ya da girişten geçen akımı belirler",
+      "typical": "330 Ω – 10 kΩ",
+      "example": "Gösterge LED’i"
+    },
+    {
+      "task": "Deney yükü",
+      "detail": "Breadboard’da MOSFET ile sürülen yük",
+      "typical": "220 Ω, 5 W",
+      "example": "Slayt 86 deneyi"
+    }
+  ],
+  "typicalValues": [
+    "1/4 W bacaklı (Ders 1 deneyi)",
+    "5 W güç direnci (breadboard MOSFET deneyi)"
+  ],
+  "notes": [
+    "Hesaplanan güç, direncin güç sınırının en fazla yarısı olmalı (Slayt 8)."
+  ],
+  "source": "Slayt 71, Slayt 72, Slayt 75, Slayt 86"
+}

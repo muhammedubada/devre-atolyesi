@@ -1,0 +1,20 @@
+{
+  "id": "ferrit-boncuk",
+  "name": "Ferrit boncuk",
+  "kind": "inductor",
+  "category": "pasif",
+  "symbolNote": "Şemada bobin gibi çizilir ama görevi farklıdır.",
+  "realLook": "Kaynakta görünüşü verilmemiş.",
+  "uses": [
+    {
+      "task": "Gürültü süzme",
+      "detail": "Yüksek frekanslı gürültüyü besleme hattından süzer",
+      "example": "Analog besleme girişi"
+    }
+  ],
+  "typicalValues": [],
+  "notes": [
+    "Enerji depolamaz, gürültüyü ısıya çevirir."
+  ],
+  "source": "Slayt 77"
+}

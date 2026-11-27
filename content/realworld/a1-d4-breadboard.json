@@ -1,0 +1,126 @@
+{
+  "id": "a1-d4-breadboard",
+  "lessonId": "a1-d4",
+  "stageId": "asama-1",
+  "title": "Breadboard’da MOSFET ile 24 V’luk yük sür",
+  "summary": "Low-side anahtarı masada kur, yükü 3,3 V’luk gate sinyaliyle aç ve kapat. Yük çalışırken drain–source gerilimini ölç ve I × RDS(on) hesabınla karşılaştır. Devre çalışıp ölçüm hesapla uyuşuyorsa Pratik bölümündeki “Breadboard’da MOSFET ile 24 V’luk bir yükü sürdüm” hedefini işaretle.",
+  "goalIds": [
+    "a1-h6"
+  ],
+  "materials": [
+    "Akım sınırlı ayarlı güç kaynağı (24 V)",
+    "3,3 V kaynak (kaynağın ikinci kanalı ya da bir geliştirme kartının 3,3 V pini)",
+    "Multimetre",
+    "Breadboard ve jumper kablolar",
+    "Logic-level N-kanal MOSFET (RDS(on) VGS = 4,5 V için verilmiş, VDS ≥ 40 V, breadboard’a takılabilen bacaklı kılıf) ve datasheet’i",
+    "Yük: 220 Ω, 5 W direnç ya da 24 V’luk küçük lamba",
+    "100 Ω direnç (gate, seri)",
+    "10 kΩ direnç (gate pull-down)"
+  ],
+  "safety": [
+    "Güç kaynağını 24 V’a, akım sınırını 200 mA’e ayarla. Çıkışı kapalı tut. Akım sınırı bu deneyin sigortasıdır: yanlış bağlantıda kaynak akımı keser ve parça yanmaz.",
+    "Breadboard kontakları 1 A’in üstünü taşımaz. Yük akımını 0,5 A’in altında tut.",
+    "220 Ω ile akım 109 mA, dirençteki güç 2,6 W olur; direnç ısınır, dokunma.",
+    "MOSFET’e çıplak elle dokunmadan önce topraklı bir yüzeye dokun: gate’in ince yalıtkanı statik elektriğe duyarlıdır.",
+    "Gerilim ölçerken problar ölçülecek iki noktaya paralel bağlanır. Akım ölçtüysen kırmızı probu V girişine geri al; yoksa bir sonraki gerilim ölçümünde kısa devre yaparsın.",
+    "Ölçüme başlamadan önce kademeyi ve prob girişini kontrol et."
+  ],
+  "steps": [
+    {
+      "text": "Güç kaynağını 24 V’a, akım sınırını 200 mA’e ayarla. Çıkışı kapalı tut."
+    },
+    {
+      "text": "Yükü (220 Ω, 5 W direnç ya da 24 V’luk küçük lamba) artı hat ile drain arasına bağla."
+    },
+    {
+      "text": "Source’u GND’ye, gate’i 10 kΩ ile GND’ye bağla. 3,3 V kaynağın eksi ucunu da aynı GND’ye bağla."
+    },
+    {
+      "text": "Kaynağı aç. Gate 3,3 V’a bağlı değilken yük çalışmamalı. Drain–source gerilimini ölç: MOSFET kapalıyken hattın tamamını (24 V civarı) taşır.",
+      "measurementId": "vds-off"
+    },
+    {
+      "text": "Gate’e 100 Ω üzerinden 3,3 V ver: yük çalışmalı. Gate ile source arasındaki gerilimi ölç (beklenen 3,27 V).",
+      "measurementId": "vgs"
+    },
+    {
+      "text": "Yükün (220 Ω) uçlarındaki gerilimi ölç.",
+      "measurementId": "v-load"
+    },
+    {
+      "text": "Yük akımını I = V / R ile hesapla: ölçtüğün gerilimi 220 Ω’a böl, mA olarak gir. (Akımı multimetreyle seri ölçmek yerine bu yol daha güvenlidir.)",
+      "measurementId": "i-load"
+    },
+    {
+      "text": "Yük çalışırken drain–source gerilimini ölç. Değer mV seviyesindedir; multimetreyi en küçük gerilim kademesine al ve probları doğrudan MOSFET’in bacaklarına değdir.",
+      "measurementId": "vds-on"
+    },
+    {
+      "text": "MOSFET’in datasheet’inden RDS(on) değerini (VGS = 4,5 V satırı) bul ve gir.",
+      "measurementId": "rdson"
+    },
+    {
+      "text": "Hesapla: VDS = I × RDS(on). Ölçtüğün akımı (A) datasheet RDS(on) değeriyle (Ω) çarp, mV olarak gir ve ölçtüğün VDS ile karşılaştır.",
+      "measurementId": "vds-calc"
+    },
+    {
+      "text": "Gate’i 3,3 V’tan ayır: yük durmalı (R2 gate’i GND’ye çeker). Devre beklendiği gibi çalıştıysa ve ölçümler hesapla uyuştuysa hedef listesinde MOSFET kutusunu işaretle."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "vds-off",
+      "label": "VDS, MOSFET kapalı",
+      "unit": "V",
+      "expected": 24,
+      "tolerance": 0.03
+    },
+    {
+      "id": "vgs",
+      "label": "VGS, gate 3,3 V’ta (R1–R2 bölücüsü)",
+      "unit": "V",
+      "expected": 3.27,
+      "tolerance": 0.05
+    },
+    {
+      "id": "v-load",
+      "label": "Yük gerilimi, MOSFET açık",
+      "unit": "V",
+      "expected": 24,
+      "tolerance": 0.03
+    },
+    {
+      "id": "i-load",
+      "label": "Yük akımı (I = V / 220 Ω)",
+      "unit": "mA",
+      "expected": 109,
+      "tolerance": 0.05
+    },
+    {
+      "id": "vds-on",
+      "label": "VDS, MOSFET açık (ölçülen)",
+      "unit": "mV"
+    },
+    {
+      "id": "rdson",
+      "label": "Datasheet RDS(on) (VGS = 4,5 V)",
+      "unit": "mΩ"
+    },
+    {
+      "id": "vds-calc",
+      "label": "Hesaplanan VDS = I × RDS(on)",
+      "unit": "mV"
+    }
+  ],
+  "causes": [
+    "Gate gerilimi 4,5 V değil 3,27 V: RDS(on) datasheet’teki 4,5 V değerinden biraz büyük olabilir; ölçülen VDS hesaptan büyük çıkar.",
+    "RDS(on) sıcaklıkla artar (150 °C’de yaklaşık 1,5 katı); datasheet değeri genellikle 25 °C içindir.",
+    "Breadboard kontak direnci: probları breadboard sırasına değdirirsen kontak ve kablo dirençleri de ölçüme girer. Probları doğrudan MOSFET bacaklarına değdir.",
+    "Multimetre çözünürlüğü: birkaç mV’luk gerilimde son hane oynar; en küçük kademeyi kullan.",
+    "Direnç toleransı: 220 Ω %5 toleranslıysa akım 104–115 mA arasında olabilir.",
+    "Kaynak ayarı: kaynak tam 24 V değilse yük gerilimi ve akım aynı oranda kayar; kaynağın çıkışını ölç.",
+    "Akım sınırı devreye girmiş olabilir: kaynak 200 mA sınırında gösteriyorsa bir yerde kısa devre ya da yanlış bağlantı var.",
+    "Yük hiç çalışmıyorsa: source GND’de mi, MOSFET’in bacak sırası (G-D-S) datasheet’teki gibi mi, 3,3 V kaynağın eksisi ortak GND’de mi?"
+  ],
+  "source": "Slayt 86, 87"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "led",
+  "name": "LED",
+  "kind": "led",
+  "category": "yariiletken",
+  "symbolNote": "Diyot sembolü ve dışa doğru iki ok; çizgili uç katot. Referans harfi LED ya da D.",
+  "realLook": "Delikli LED: uzun ve kısa bacak, gövdede düz kenar. SMD LED: alt yüzde işaret ya da köşede kesik.",
+  "orientation": "Uzun bacak anot (artı), kısa bacak ve düz kenar katottur. SMD LED’de katot işareti üreticiye göre değişir; datasheet’e bak.",
+  "uses": [
+    {
+      "task": "Durum göstergesi",
+      "detail": "Besleme ve çıkış durumu",
+      "typical": "1 kΩ seri direnç (3,3 V)",
+      "example": "PWR ve ERR LED’leri"
+    },
+    {
+      "task": "Optokuplör ışık kaynağı",
+      "detail": "Optokuplörün içinde ışık kaynağı"
+    }
+  ],
+  "typicalValues": [
+    "Kırmızı ≈ 2 V",
+    "Mavi ve beyaz ≈ 3 V",
+    "Örnek akımlar: 5 mA (24 V, Slayt 14), 2 mA (3,3 V, Slayt 15)"
+  ],
+  "notes": [
+    "Gösterge LED’lerini mümkünse 3,3 V hattından besle; 24 V’ta direnç gücü büyür (Slayt 14–15)."
+  ],
+  "source": "Slayt 14, Slayt 15, Slayt 73, Slayt 77, Slayt 96"
+}

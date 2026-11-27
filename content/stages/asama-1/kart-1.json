@@ -1,0 +1,702 @@
+{
+  "id": "a1-kart1",
+  "stageId": "asama-1",
+  "order": 9,
+  "kind": "practice",
+  "title": "Kart 1",
+  "subtitle": "24 V girer, ESP32 çalışır, bir çıkış yük sürer",
+  "goal": "Bu bölümün sonunda kendi çizdiğin, lehimlediğin ve programladığın bir kart çalışıyor olacak: 24 V giriş, 3,3 V regülatör, ESP32 modülü, LED ve bir MOSFET çıkışı.",
+  "duration": "birkaç hafta (sipariş ve kargo dahil)",
+  "needs": "KiCad, akım sınırlı ayarlı güç kaynağı, multimetre, havya, harici USB–seri dönüştürücü.",
+  "goalIds": [
+    "a1-h14",
+    "a1-h15",
+    "a1-h16",
+    "a1-h17"
+  ],
+  "sections": [
+    {
+      "type": "concept",
+      "title": "İlk üç bölüm bu kartta bir araya geliyor",
+      "body": "24 V girer, ESP32 çalışır, bir çıkış yük sürer. İlk üç bölümde öğrenilen her şey bu kartta bir araya geliyor. Kart sonraki aşamada geliştirme kartın olacak.",
+      "note": "Kart 1’i küçük tut. Amaç özellik eklemek değil, baştan sona bir kartı çalıştırmak.",
+      "source": "Slayt 94"
+    },
+    {
+      "type": "concept",
+      "title": "Beş blok, soldan sağa güç ve sinyal akışı",
+      "body": "**Programlama:** altı pinli başlık (3V3, GND, TX, RX, EN, IO0) ve harici bir USB–seri dönüştürücü. USB devresini karta koymak ikinci karta kalsın.\n\nPCB’de de aynı sırayı koru: giriş klemensi bir kenarda, çıkış klemensi karşı kenarda, anten kartın dışına bakacak şekilde.",
+      "cards": [
+        {
+          "title": "1 · 24 V giriş",
+          "body": "İki kutuplu vidalı klemens."
+        },
+        {
+          "title": "2 · Koruma",
+          "body": "Sigorta, Schottky, TVS, kondansatör (Ders 3, Slayt 43)."
+        },
+        {
+          "title": "3 · Buck",
+          "body": "24 V’tan 3,3 V’a (Ders 5)."
+        },
+        {
+          "title": "4 · ESP32 modülü",
+          "body": "İşlemci, anten ve kristal hazır."
+        },
+        {
+          "title": "5 · Çıkışlar",
+          "body": "Durum LED’i ve bir MOSFET çıkışı (Ders 4, Ders 6)."
+        }
+      ],
+      "note": "Blok diyagramı şematikten önce kâğıda çiz. Her bloğun girişini ve çıkışını yazabiliyorsan şematiğe hazırsın.",
+      "source": "Slayt 95"
+    },
+    {
+      "type": "formula",
+      "title": "Parça listesi: her satır bir önceki bölümden geliyor",
+      "formulas": [
+        {
+          "expr": "Sigorta = (1,5 … 2) × çalışma akımı",
+          "label": "Sigorta (Slayt 44)",
+          "desc": "Çalışma akımı 0,4 A → 0,6–0,8 A → bir üst standart değer 1 A, gecikmeli."
+        },
+        {
+          "expr": "P = VF × I",
+          "label": "Ters polarite diyodu (Slayt 37)",
+          "desc": "SS34, 0,3 A: 0,4 × 0,3 = 0,12 W."
+        },
+        {
+          "expr": "Vout = VFB × (1 + R1 / R2)",
+          "label": "Buck çıkışı (Slayt 66)",
+          "desc": "Geri besleme dirençleri entegrenin datasheet’indeki örnek devreden."
+        }
+      ],
+      "table": {
+        "caption": "Kart 1 parça listesi",
+        "headers": [
+          "Blok",
+          "Parça",
+          "Neden"
+        ],
+        "rows": [
+          [
+            "Giriş",
+            "2’li vidalı klemens, 5,08 mm",
+            "Pano kablosu doğrudan girer"
+          ],
+          [
+            "Koruma",
+            "1 A sigorta, SS34, SMBJ33A, 47 µF / 50 V",
+            "Koruma zinciri"
+          ],
+          [
+            "Regülatör",
+            "36 V girişli buck entegresi, 10 µH bobin",
+            "24 V’ta LDO ısınır"
+          ],
+          [
+            "İşlemci",
+            "ESP32-WROOM-32E modülü, 100 nF + 10 µF",
+            "Lehimi kolay, anten hazır"
+          ],
+          [
+            "Çıkış",
+            "Logic-level N-kanal MOSFET (VDS ≥ 40 V), SS34, 2’li klemens",
+            "Low-side anahtar"
+          ],
+          [
+            "Gösterge",
+            "2 LED ve 1 kΩ dirençler",
+            "Besleme ve çıkış durumu"
+          ]
+        ]
+      },
+      "body": "Buck entegresinin çevre elemanlarını (bobin, kondansatörler, geri besleme dirençleri) kendi datasheet’indeki örnek devreden al.",
+      "note": "Parça seçerken stok ve kılıfa bak: ilk kartta 0805 pasifler ve bacaklı kılıflar (SOT-23, SOIC) seç, QFN’den kaçın.",
+      "source": "Slayt 96"
+    },
+    {
+      "type": "animation",
+      "title": "Çıkış bloğu: Ders 6’daki low-side anahtar",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V24",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 0,
+            "y": 6,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "LOAD1",
+            "kind": "load",
+            "x": 14,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "R": 480
+            },
+            "label": "Yük (röle bobini)"
+          },
+          {
+            "id": "GPIO",
+            "kind": "vsource",
+            "x": -2,
+            "y": 10,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "GPIO 3,3 V"
+          },
+          {
+            "id": "G2",
+            "kind": "ground",
+            "x": -2,
+            "y": 16,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "Q1",
+            "kind": "nmos",
+            "x": 12,
+            "y": 10,
+            "rot": 0,
+            "params": {
+              "Vth": 2,
+              "Rdson": 0.05,
+              "RthJA": 250,
+              "Tamb": 45
+            },
+            "label": "Q1",
+            "pkg": "SOT-23"
+          },
+          {
+            "id": "G4",
+            "kind": "ground",
+            "x": 14,
+            "y": 14,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 10,
+            "rot": 0,
+            "params": {
+              "R": 100
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 11,
+            "y": 12,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G3",
+            "kind": "ground",
+            "x": 11,
+            "y": 18,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "D1",
+            "kind": "schottky",
+            "x": 18,
+            "y": 6,
+            "rot": 270,
+            "params": {
+              "Vf": 0.4,
+              "Imax": 3,
+              "Vrrm": 40
+            },
+            "label": "D1"
+          },
+          {
+            "id": "S1",
+            "kind": "switch",
+            "x": 1,
+            "y": 10,
+            "rot": 0,
+            "params": {
+              "closed": 1
+            },
+            "label": "S1"
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 14,
+                "y": 6
+              },
+              {
+                "x": 14,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 14,
+                "y": 12
+              },
+              {
+                "x": 14,
+                "y": 14
+              }
+            ]
+          },
+          {
+            "id": "w7",
+            "points": [
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 12,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "w8",
+            "points": [
+              {
+                "x": 11,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 12
+              }
+            ]
+          },
+          {
+            "id": "w9",
+            "points": [
+              {
+                "x": 11,
+                "y": 16
+              },
+              {
+                "x": 11,
+                "y": 18
+              }
+            ]
+          },
+          {
+            "id": "w10",
+            "points": [
+              {
+                "x": 18,
+                "y": 2
+              },
+              {
+                "x": 18,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w11",
+            "points": [
+              {
+                "x": 18,
+                "y": 6
+              },
+              {
+                "x": 18,
+                "y": 7
+              },
+              {
+                "x": 14,
+                "y": 7
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": -2,
+                "y": 14
+              },
+              {
+                "x": -2,
+                "y": 16
+              }
+            ]
+          },
+          {
+            "id": "w6",
+            "points": [
+              {
+                "x": -2,
+                "y": 10
+              },
+              {
+                "x": 1,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "w6b",
+            "points": [
+              {
+                "x": 5,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a3",
+            "x": 11,
+            "y": 8.5,
+            "text": "Gate",
+            "probe": {
+              "component": "Q1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a4",
+            "x": 7,
+            "y": -1.5,
+            "text": "+24 V hattı"
+          },
+          {
+            "id": "a5",
+            "x": 16.5,
+            "y": 9,
+            "text": "Drain",
+            "probe": {
+              "component": "Q1",
+              "pin": 1
+            }
+          },
+          {
+            "id": "a2",
+            "x": 3,
+            "y": 8.5,
+            "text": "İşlemci pini"
+          }
+        ]
+      },
+      "caption": "Kart 1’in çıkış bloğu Ders 6’da çizdiğin devrenin aynısı: gate’e seri 100 Ω, pull-down 10 kΩ, yüke paralel SS34 (katot +24 V’ta). S1’e tıklayarak işlemci pinini aç ve kapat.",
+      "interactive": [
+        "S1"
+      ],
+      "ariaLabel": "Kart 1 çıkış bloğu. İşlemci pini (3,3 volt kaynak ve S1 anahtarı) 100 ohm R1 üzerinden Q1 MOSFET’in gate’ine bağlı, gate ile GND arasında 10 kiloohm R2 var. +24 volt hattı ile drain arasında 480 ohmluk yük (röle bobini) ve ona paralel, katodu +24 voltta olan SS34 diyodu var.",
+      "note": "Yük olarak Slayt 46’daki 24 V, 50 mA röle bobini (480 Ω) gösterildi.",
+      "source": "Slayt 96, Slayt 82"
+    },
+    {
+      "type": "concept",
+      "title": "Devreye alma: ilk enerjiyi akım sınırıyla ver",
+      "body": "- Gözle kontrol: lehim köprüsü, ters parça, eksik lehim.\n- Enerjisizken +24 V–GND ve +3V3–GND arasında kısa devre ölç.\n- Kaynağı 24 V’a, akım sınırını 50 mA’e ayarla ve enerji ver.\n- 3,3 V hattını ölç: 3,2–3,4 V arasında olmalı.\n- Programlayıcıyı bağla, LED yakıp söndüren kodu yükle.\n- Çıkışa yük bağla, akım sınırını yükselt ve MOSFET çıkışını dene.\n\n**Sınıra takılırsa:** kaynak akım sınırına giriyorsa enerjiyi hemen kes. Önce ısınan parçayı, sonra regülatör çevresini ve diyot yönlerini kontrol et. WiFi açıldığında akım artar; o aşamada sınırı 200 mA’e çıkar.",
+      "note": "Sırayı atlama: 3,3 V doğrulanmadan programlayıcı bağlanmaz. Yanlış gerilim hem modülü hem dönüştürücüyü bozabilir.",
+      "source": "Slayt 97"
+    },
+    {
+      "type": "questions",
+      "title": "Devreye almadan önce",
+      "questions": [
+        {
+          "id": "a1-kart1-s63-1",
+          "type": "numeric",
+          "prompt": "Kart 1, 3,3 V tarafında 300 mA çekiyor; buck’ın verimi %88. Kart 24 V kaynaktan kaç mA çeker?",
+          "answers": [
+            {
+              "label": "Giriş akımı",
+              "value": 47,
+              "unit": "mA"
+            }
+          ],
+          "solution": "Çıkış gücü 3,3 × 0,3 = 0,99 W; giriş gücü 0,99 / 0,88 = 1,13 W; giriş akımı 1,13 W / 24 V = 47 mA.",
+          "hints": [
+            {
+              "text": "Buck’ta güç korunur: önce çıkış gücünü bul, verime böl, sonra 24 V’a böl."
+            },
+            {
+              "whenValue": 41,
+              "text": "Verimi hesaba katmamışsın: giriş gücü, çıkış gücünün verime bölümüdür (0,99 / 0,88)."
+            },
+            {
+              "whenValue": 36,
+              "text": "Verimle çarpmışsın; bölmelisin. Giriş gücü çıkış gücünden büyüktür."
+            },
+            {
+              "whenValue": 300,
+              "text": "Buck’ta giriş akımı çıkış akımına eşit değildir: gerilim düşerken akım artar. Güçten git."
+            },
+            {
+              "whenValue": 0.047,
+              "text": "Bu değer amper cinsinden. Cevabı mA olarak gir."
+            }
+          ],
+          "followUp": {
+            "prompt": "İlk enerjide akım sınırını neden 50 mA’e ayarlıyorsun?",
+            "options": [
+              "Kart 300 mA’de bile 24 V’tan ~47 mA çeker; daha fazlası bir sorun (kısa devre, ters parça) demektir ve kaynak keser",
+              "ESP32 50 mA’den fazla akımda bozulur",
+              "50 mA sigortanın değeridir",
+              "Buck entegresi 50 mA’den fazla veremez"
+            ],
+            "correct": 0,
+            "hints": [
+              {
+                "whenOption": 1,
+                "text": "Sınır 24 V tarafında; modülün dayanımıyla ilgili değil. Hesapladığın 47 mA ile karşılaştır."
+              },
+              {
+                "whenOption": 2,
+                "text": "Kart 1’in sigortası 1 A’dir (Slayt 44). Akım sınırı kaynağın ayarıdır."
+              },
+              {
+                "whenOption": 3,
+                "text": "Buck 3,3 V tarafında 0,3–0,5 A verebilir; 50 mA 24 V giriş tarafındaki beklenen akımdır."
+              }
+            ]
+          },
+          "source": "Slayt 63, Slayt 97"
+        },
+        {
+          "id": "a1-kart1-s37-1",
+          "type": "numeric",
+          "prompt": "Girişteki SS34 ters polarite diyodundan 0,3 A geçiyor, VF ≈ 0,4 V. Diyottaki kayıp ve karta ulaşan gerilim nedir?",
+          "answers": [
+            {
+              "label": "Kayıp",
+              "value": 0.12,
+              "unit": "W"
+            },
+            {
+              "label": "Karta ulaşan gerilim",
+              "value": 23.6,
+              "unit": "V",
+              "tolerance": 0.005
+            }
+          ],
+          "solution": "P = 0,4 × 0,3 = 0,12 W. Karta ulaşan gerilim 24 − 0,4 = 23,6 V; regülatör için fark etmez.",
+          "hints": [
+            {
+              "text": "Diyot kaybı P = VF × I; karta ulaşan gerilim giriş eksi VF."
+            },
+            {
+              "whenValue": 120,
+              "text": "Bu mW cinsinden. Kaybı W olarak gir."
+            },
+            {
+              "whenValue": 23.3,
+              "text": "Silikon diyotun 0,7 V’unu kullanmışsın; SS34 bir Schottky, VF ≈ 0,4 V."
+            }
+          ],
+          "source": "Slayt 37"
+        },
+        {
+          "id": "a1-kart1-s97-1",
+          "type": "choice",
+          "prompt": "3,3 V hattını 3,6 V ölçtün. Sıradaki adım ne olmalı?",
+          "options": [
+            "Programlayıcıyı bağlayıp kodu yüklemek",
+            "Enerjiyi kesip regülatör çevresini (geri besleme dirençleri) kontrol etmek",
+            "Akım sınırını 200 mA’e çıkarmak",
+            "WiFi’yi açıp akımı ölçmek"
+          ],
+          "correct": 1,
+          "solution": "3,3 V hattı 3,2–3,4 V arasında olmalı. Dışındaysa programlayıcı bağlanmaz: yanlış gerilim hem modülü hem dönüştürücüyü bozabilir. Enerjiyi kes, geri besleme dirençlerini ve regülatör çevresini kontrol et.",
+          "hints": [
+            {
+              "text": "Sıra (Slayt 97): 3,3 V doğrulanmadan programlayıcı bağlanmaz."
+            },
+            {
+              "whenOption": 0,
+              "text": "3,6 V aralığın (3,2–3,4 V) dışında. Yanlış gerilim modülü ve dönüştürücüyü bozabilir."
+            },
+            {
+              "whenOption": 2,
+              "text": "Akım sınırını yükseltmek gerilim hatasını düzeltmez; sorunu büyütebilir."
+            },
+            {
+              "whenOption": 3,
+              "text": "Kod henüz yüklenmedi ve gerilim doğrulanmadı; önce 3,3 V hattını düzelt."
+            }
+          ],
+          "source": "Slayt 97"
+        },
+        {
+          "id": "a1-kart1-s98-1",
+          "type": "choice",
+          "prompt": "Şematikte IO12 pinine bir yük (pull-up ile LED) bağladın. Ne olabilir?",
+          "options": [
+            "Sorun olmaz, her pin aynıdır",
+            "IO12 açılışta okunur; yüksekte kalırsa modül başlamaz",
+            "LED daha parlak yanar",
+            "Yalnızca WiFi çalışmaz"
+          ],
+          "correct": 1,
+          "solution": "IO0, IO2 ve IO12 açılışta okunur. IO12 yüksekte kalırsa modül başlamaz; bu pinlere yük bağlama. Güncel listeyi modülün datasheet’inden doğrula.",
+          "hints": [
+            {
+              "text": "Slayt 98’deki altı hatadan biri: açılış pinleri."
+            },
+            {
+              "whenOption": 0,
+              "text": "Açılış (strapping) pinleri farklıdır: açılışta seviyeleri okunur."
+            },
+            {
+              "whenOption": 2,
+              "text": "Sorun parlaklık değil; modülün açılışı."
+            },
+            {
+              "whenOption": 3,
+              "text": "IO12 yüksekte kalırsa modül hiç başlamaz."
+            }
+          ],
+          "source": "Slayt 98"
+        }
+      ]
+    },
+    {
+      "type": "concept",
+      "title": "İlk kartta en sık yapılan altı hata",
+      "body": "Siparişten önce bu altı maddeyi tek tek kontrol et.",
+      "cards": [
+        {
+          "title": "Yanlış footprint",
+          "body": "Paket adını ve pin sırasını datasheet ile karşılaştır. PCB’yi 1:1 yazdırıp parçayı üstüne koy."
+        },
+        {
+          "title": "EN ve IO0 unutulur",
+          "body": "EN pinine 10 kΩ pull-up ve 1 µF, IO0’a başlık pini. Yoksa modül programlanamaz."
+        },
+        {
+          "title": "Açılış pinleri",
+          "body": "IO0, IO2 ve IO12 açılışta okunur. IO12 yüksekte kalırsa modül başlamaz; bu pinlere yük bağlama."
+        },
+        {
+          "title": "Dekuplaj eksik",
+          "body": "Modülün 3V3 pinine 100 nF ve 10 µF, pinin hemen yanına."
+        },
+        {
+          "title": "Test noktası yok",
+          "body": "3V3, GND, TX ve RX için prob takılabilecek noktalar bırak."
+        },
+        {
+          "title": "Anten altında bakır",
+          "body": "ESP32 anteninin altında bakır ve parça olmasın; anten kart kenarından dışarı baksın."
+        }
+      ],
+      "note": "Açılış pinlerinin güncel listesini modülün datasheet’inden doğrula.",
+      "source": "Slayt 98"
+    },
+    {
+      "type": "realworld",
+      "title": "Kart 1’i yap",
+      "experimentIds": [
+        "a1-kart1-sematik",
+        "a1-kart1-pcb",
+        "a1-kart1-devreye",
+        "a1-kart1-cikis"
+      ]
+    },
+    {
+      "type": "concept",
+      "title": "Aşama 1 sonu: elinde dört şey olur",
+      "body": "**Sırada Aşama 2 var: gömülü yazılım.** Kart 1 orada geliştirme kartın olacak; GPIO, kesme, ADC ve SPI çalışmalarını onun üzerinde yapacaksın.",
+      "cards": [
+        {
+          "title": "5 elle yapılmış hesap",
+          "body": "LED direnci, bölücü, RC, MOSFET kaybı, regülatör kaybı."
+        },
+        {
+          "title": "4 doğrulanmış deney",
+          "body": "Hesabı ölçümle karşılaştırılmış devreler."
+        },
+        {
+          "title": "1 KiCad projesi",
+          "body": "ERC ve DRC’si temiz, üretime gönderilmiş."
+        },
+        {
+          "title": "1 çalışan kart",
+          "body": "Kendi çizdiğin, lehimlediğin ve programladığın."
+        }
+      ],
+      "note": "Yol haritasında Aşama 1’in bitiş tarihini doldur. Şemanı ve PCB’ni sipariş öncesi birlikte gözden geçirelim.",
+      "source": "Slayt 99"
+    }
+  ]
+}

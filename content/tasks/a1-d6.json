@@ -1,0 +1,2024 @@
+[
+  {
+    "id": "a1-d6-kur-low-side",
+    "lessonId": "a1-d6",
+    "type": "build",
+    "title": "Low-side anahtarı kurallara göre kur",
+    "brief": "Slayt 81–82’deki low-side anahtar devresini adım adım kur: önce Q1 ve ana akım yolu, sonra gate dirençleri, en son koruma diyodu.",
+    "requirements": [
+      "Q1 (N-kanal MOSFET): source GND’de, drain yükün alt ucunda",
+      "R1 = 100 Ω: GPIO ile gate arasında (seri)",
+      "R2 = 10 kΩ: gate ile GND arasında (pull-down)",
+      "D1 (Schottky, SS34) yüke paralel; katodu +24 V’ta, anodu drain’de",
+      "GPIO 3,3 V iken yük çalışsın (yaklaşık 109 mA), GPIO 0 V iken dursun",
+      "Kurallar: güç yukarıda, GND aşağıda (gerekirse yeni GND sembolü ekle), sinyal soldan sağa"
+    ],
+    "hints": [
+      "MOSFET pinleri: gate solda, drain yukarıda, source aşağıda. Source’u aşağıdaki bir GND sembolüne bağla.",
+      "R1’i GPIO kaynağının artı ucu ile gate arasına yatay koy; R2’yi gate ile GND arasına dikey koy. Gate hattına T biçiminde bağla.",
+      "D1’i dikey koy ve gerekirse döndür: çizgili uç (katot) yukarıda, +24 V hattında olmalı. Etiketi D1 kalsın.",
+      "Ana akım yolu: +24 V → yük → drain → source → GND. Gate tarafı bu yola dokunmaz."
+    ],
+    "source": "Slayt 81–82",
+    "reference": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V24",
+          "kind": "vsource",
+          "x": 0,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "+24 V"
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 0,
+          "y": 6,
+          "rot": 0,
+          "params": {}
+        },
+        {
+          "id": "LOAD1",
+          "kind": "load",
+          "x": 14,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "R": 220
+          },
+          "label": "YÜK 220 Ω"
+        },
+        {
+          "id": "GPIO",
+          "kind": "vsource",
+          "x": 2,
+          "y": 10,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "GPIO 3,3 V"
+        },
+        {
+          "id": "G2",
+          "kind": "ground",
+          "x": 2,
+          "y": 16,
+          "rot": 0,
+          "params": {}
+        },
+        {
+          "id": "Q1",
+          "kind": "nmos",
+          "x": 12,
+          "y": 10,
+          "rot": 0,
+          "params": {
+            "Vth": 2,
+            "Rdson": 0.05,
+            "RthJA": 250,
+            "Tamb": 45
+          },
+          "label": "Q1",
+          "pkg": "SOT-23"
+        },
+        {
+          "id": "G4",
+          "kind": "ground",
+          "x": 14,
+          "y": 14,
+          "rot": 0,
+          "params": {}
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 6,
+          "y": 10,
+          "rot": 0,
+          "params": {
+            "R": 100
+          },
+          "label": "R1",
+          "pkg": "0805"
+        },
+        {
+          "id": "R2",
+          "kind": "resistor",
+          "x": 11,
+          "y": 12,
+          "rot": 90,
+          "params": {
+            "R": 10000
+          },
+          "label": "R2",
+          "pkg": "0805"
+        },
+        {
+          "id": "G3",
+          "kind": "ground",
+          "x": 11,
+          "y": 18,
+          "rot": 0,
+          "params": {}
+        },
+        {
+          "id": "D1",
+          "kind": "schottky",
+          "x": 18,
+          "y": 6,
+          "rot": 270,
+          "params": {
+            "Vf": 0.4,
+            "Imax": 3,
+            "Vrrm": 40
+          },
+          "label": "D1"
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 2,
+              "y": 14
+            },
+            {
+              "x": 2,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 14,
+              "y": 6
+            },
+            {
+              "x": 14,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w5",
+          "points": [
+            {
+              "x": 14,
+              "y": 12
+            },
+            {
+              "x": 14,
+              "y": 14
+            }
+          ]
+        },
+        {
+          "id": "w6",
+          "points": [
+            {
+              "x": 2,
+              "y": 10
+            },
+            {
+              "x": 6,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "id": "w7",
+          "points": [
+            {
+              "x": 10,
+              "y": 10
+            },
+            {
+              "x": 12,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "id": "w8",
+          "points": [
+            {
+              "x": 11,
+              "y": 10
+            },
+            {
+              "x": 11,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "id": "w9",
+          "points": [
+            {
+              "x": 11,
+              "y": 16
+            },
+            {
+              "x": 11,
+              "y": 18
+            }
+          ]
+        },
+        {
+          "id": "w10",
+          "points": [
+            {
+              "x": 18,
+              "y": 2
+            },
+            {
+              "x": 18,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w11",
+          "points": [
+            {
+              "x": 18,
+              "y": 6
+            },
+            {
+              "x": 18,
+              "y": 7
+            },
+            {
+              "x": 14,
+              "y": 7
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a2",
+          "x": 4,
+          "y": 8.5,
+          "text": "OUT1"
+        },
+        {
+          "id": "a3",
+          "x": 11,
+          "y": 8.5,
+          "text": "Gate",
+          "probe": {
+            "component": "Q1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a4",
+          "x": 7,
+          "y": -1.5,
+          "text": "+24 V hattı"
+        },
+        {
+          "id": "a5",
+          "x": 16.5,
+          "y": 9,
+          "text": "Drain",
+          "probe": {
+            "component": "Q1",
+            "pin": 1
+          }
+        }
+      ]
+    },
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V24",
+          "kind": "vsource",
+          "x": 0,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "+24 V",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 0,
+          "y": 6,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "LOAD1",
+          "kind": "load",
+          "x": 14,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "R": 220
+          },
+          "label": "YÜK 220 Ω",
+          "locked": true
+        },
+        {
+          "id": "GPIO",
+          "kind": "vsource",
+          "x": 2,
+          "y": 10,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "GPIO 3,3 V",
+          "locked": true
+        },
+        {
+          "id": "G2",
+          "kind": "ground",
+          "x": 2,
+          "y": 16,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 2,
+              "y": 14
+            },
+            {
+              "x": 2,
+              "y": 16
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 7,
+          "y": -1.5,
+          "text": "+24 V hattı"
+        }
+      ]
+    },
+    "palette": [
+      "resistor",
+      "nmos",
+      "schottky",
+      "ground"
+    ],
+    "scenarios": [
+      {
+        "name": "GPIO 3,3 V: çıkış açık",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: bütün parçalar bağlı mı, GND’ye dönüş yolu var mı?"
+          },
+          {
+            "type": "count",
+            "kind": "nmos",
+            "min": 1,
+            "max": 1,
+            "message": "Devrede bir N-kanal MOSFET (Q1) olmalı."
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 2,
+            "message": "Gate için iki direnç gerekli: seri R1 ve pull-down R2."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "nmos"
+              },
+              "pin": 2
+            },
+            "b": {
+              "target": {
+                "id": "G1"
+              },
+              "pin": 0
+            },
+            "expect": true,
+            "message": "MOSFET’in source ucu GND’ye bağlı olmalı (low-side anahtar)."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "nmos"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "LOAD1"
+              },
+              "pin": 1
+            },
+            "expect": true,
+            "message": "MOSFET’in drain ucu yükün alt ucuna bağlı olmalı: yük, besleme ile drain arasında durur."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "label": "D1"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "V24"
+              },
+              "pin": 0
+            },
+            "expect": true,
+            "message": "D1’in katodu (çizgili uç) +24 V hattına bağlı olmalı. Diyotun etiketi D1 mi?"
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "label": "D1"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "LOAD1"
+              },
+              "pin": 1
+            },
+            "expect": true,
+            "message": "D1’in anodu drain’e (yükün alt ucuna) bağlı olmalı: diyot yüke paralel."
+          },
+          {
+            "type": "voltage",
+            "a": {
+              "target": {
+                "kind": "nmos"
+              },
+              "pin": 0
+            },
+            "min": 2.9,
+            "max": 3.29,
+            "message": "Gate gerilimi R1–R2 bölücüsünün çıkışı olmalı (Slayt 55: 3,27 V). Gate’e seri R1, gate’ten GND’ye R2 bağlı mı?"
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "LOAD1"
+            },
+            "field": "i",
+            "abs": true,
+            "min": 0.105,
+            "max": 0.113,
+            "message": "Yükten yaklaşık 109 mA (24 V / 220 Ω) geçmeli: MOSFET açık mı, yük besleme ile drain arasında mı?"
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var: diyotun yönünü kontrol et."
+          }
+        ]
+      },
+      {
+        "name": "GPIO 0 V: çıkış kapalı",
+        "overrides": [
+          {
+            "target": {
+              "id": "GPIO"
+            },
+            "param": "V",
+            "value": 0
+          }
+        ],
+        "checks": [
+          {
+            "type": "element",
+            "target": {
+              "id": "LOAD1"
+            },
+            "field": "i",
+            "abs": true,
+            "max": 0.0001,
+            "message": "GPIO 0 V iken yük kapalı olmalı."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var."
+          }
+        ]
+      }
+    ],
+    "explanation": "Ana akım yolu +24 V → yük → Q1 (drain → source) → GND. GPIO 3,3 V iken R1 (100 Ω) ve R2 (10 kΩ) bölücüsü gate’e 3,3 × 10 / 10,1 = 3,27 V verir; MOSFET açılır ve yükten 24 V / 220 Ω ≈ 109 mA geçer. MOSFET’teki kayıp 0,109² × 0,05 ≈ 0,6 mW. D1’in katodu +24 V’ta olduğu için normal çalışmada ters yönde kalır; yük kapanırken (endüktif yükte) akıma yol verir. Laboratuvar kâğıttaki yerleşimi denetleyemez: güç yukarıda, sinyal soldan sağa ve etiket kurallarını sen uygula."
+  },
+  {
+    "id": "a1-d6-kur-olcum-girisi",
+    "lessonId": "a1-d6",
+    "type": "build",
+    "title": "24 V ölçüm girişini kur",
+    "brief": "Slayt 84’teki ikinci devre: 24 V’u ADC’ye indiren bölücü, çıkışında 3,3 V Zener ve 100 nF filtre kondansatörü. Değerler Ders 1 ve Ders 3’ten.",
+    "requirements": [
+      "R1 = 100 kΩ üstte, R2 = 10 kΩ altta (Slayt 17: 30 V’ta bile çıkış 3 V’un altında)",
+      "3,3 V Zener (BZX84-C3V3) bölücü çıkışı ile GND arasında; katodu çıkışta",
+      "100 nF kondansatör bölücü çıkışı ile GND arasında",
+      "ADC (voltmetre) bölücü çıkışında: 24 V’ta 2,18 V, 30 V’ta 2,73 V"
+    ],
+    "hints": [
+      "Bölücü: +24 V → R1 → ADC_24V hattı → R2 → GND.",
+      "Zener ters yönde bağlanır: çizgili uç (katot) ADC hattında, anot GND’de (Slayt 39). Zener’in Vz değerini 3,3 V yap.",
+      "Kondansatörün yönü yoktur; ADC hattı ile GND arasına koy ve değerini 100 nF yap.",
+      "DC çalışma noktasında kondansatörden akım geçmez; filtre etkisi değişen sinyalde görülür (Ders 2)."
+    ],
+    "source": "Slayt 84, Slayt 17, Slayt 39",
+    "reference": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "+24 V giriş",
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 16,
+          "y": 8,
+          "rot": 90,
+          "params": {},
+          "label": "ADC",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 3,
+          "y": 14,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 6,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "R": 100000
+          },
+          "label": "R1",
+          "pkg": "0805"
+        },
+        {
+          "id": "R2",
+          "kind": "resistor",
+          "x": 6,
+          "y": 8,
+          "rot": 90,
+          "params": {
+            "R": 10000
+          },
+          "label": "R2",
+          "pkg": "0805"
+        },
+        {
+          "id": "DZ1",
+          "kind": "zener",
+          "x": 10,
+          "y": 12,
+          "rot": 270,
+          "params": {
+            "Vz": 3.3,
+            "Vf": 0.7
+          },
+          "label": "D1"
+        },
+        {
+          "id": "C1",
+          "kind": "capacitor",
+          "x": 13,
+          "y": 8,
+          "rot": 90,
+          "params": {
+            "C": 1e-7
+          },
+          "label": "C1"
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 14
+            },
+            {
+              "x": 16,
+              "y": 14
+            },
+            {
+              "x": 16,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 6,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w5",
+          "points": [
+            {
+              "x": 10,
+              "y": 6
+            },
+            {
+              "x": 10,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w6",
+          "points": [
+            {
+              "x": 13,
+              "y": 6
+            },
+            {
+              "x": 13,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w7",
+          "points": [
+            {
+              "x": 6,
+              "y": 12
+            },
+            {
+              "x": 6,
+              "y": 14
+            }
+          ]
+        },
+        {
+          "id": "w8",
+          "points": [
+            {
+              "x": 10,
+              "y": 12
+            },
+            {
+              "x": 10,
+              "y": 14
+            }
+          ]
+        },
+        {
+          "id": "w9",
+          "points": [
+            {
+              "x": 13,
+              "y": 12
+            },
+            {
+              "x": 13,
+              "y": 14
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 7.5,
+          "y": 5,
+          "text": "ADC_24V",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": -2,
+          "y": 6,
+          "text": "Vin"
+        }
+      ]
+    },
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "+24 V giriş",
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 16,
+          "y": 8,
+          "rot": 90,
+          "params": {},
+          "label": "ADC",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 3,
+          "y": 14,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 14
+            },
+            {
+              "x": 16,
+              "y": 14
+            },
+            {
+              "x": 16,
+              "y": 12
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 7.5,
+          "y": 5,
+          "text": "ADC_24V",
+          "probe": {
+            "component": "VM1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": -2,
+          "y": 6,
+          "text": "Vin"
+        }
+      ]
+    },
+    "palette": [
+      "resistor",
+      "zener",
+      "capacitor",
+      "ground"
+    ],
+    "scenarios": [
+      {
+        "name": "Normal: 24 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: bütün parçalar bağlı mı?"
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 2,
+            "max": 2,
+            "message": "Bölücüde iki direnç olmalı."
+          },
+          {
+            "type": "count",
+            "kind": "zener",
+            "min": 1,
+            "max": 1,
+            "message": "Çıkışta bir Zener olmalı."
+          },
+          {
+            "type": "count",
+            "kind": "capacitor",
+            "min": 1,
+            "max": 1,
+            "message": "Çıkışta bir filtre kondansatörü olmalı."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "zener"
+            },
+            "param": "Vz",
+            "min": 3.2,
+            "max": 3.4,
+            "message": "Zener 3,3 V’luk olmalı (BZX84-C3V3)."
+          },
+          {
+            "type": "param",
+            "target": {
+              "kind": "capacitor"
+            },
+            "param": "C",
+            "min": 9.9e-8,
+            "max": 1.01e-7,
+            "message": "Filtre kondansatörü 100 nF olmalı."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "zener"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "VM1"
+              },
+              "pin": 0
+            },
+            "expect": true,
+            "message": "Zener’in katodu (çizgili uç) ADC hattına bağlı olmalı."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "zener"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "G1"
+              },
+              "pin": 0
+            },
+            "expect": true,
+            "message": "Zener’in anodu GND’ye bağlı olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 2.116,
+            "max": 2.247,
+            "message": "ADC 24 V’ta 2,18 V (±%3) okumalı: R1 = 100 kΩ üstte, R2 = 10 kΩ altta mı?"
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "zener"
+            },
+            "field": "i",
+            "abs": true,
+            "max": 0.00001,
+            "message": "Normal çalışmada Zener iletime girmemeli; girerse ölçüm bozulur. Zener’in yönünü ve değerini kontrol et."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var."
+          }
+        ]
+      },
+      {
+        "name": "En kötü durum: 30 V",
+        "overrides": [
+          {
+            "target": {
+              "id": "V1"
+            },
+            "param": "V",
+            "value": 30
+          }
+        ],
+        "checks": [
+          {
+            "type": "element",
+            "target": {
+              "id": "VM1"
+            },
+            "field": "v",
+            "min": 2.645,
+            "max": 2.81,
+            "message": "Giriş 30 V’ta ADC 2,73 V (±%3) okumalı (Slayt 17)."
+          },
+          {
+            "type": "voltage",
+            "a": {
+              "target": {
+                "id": "VM1"
+              },
+              "pin": 0
+            },
+            "max": 3.3,
+            "message": "ADC hattı 3,3 V’u geçmemeli."
+          }
+        ]
+      }
+    ],
+    "explanation": "Bölücü 24 V’ta 24 × 10 / 110 = 2,18 V, 30 V’ta 2,73 V verir; ikisi de 3,3 V’un altında. Zener normal çalışmada iletime girmez, ölçümü bozmaz; bölücü ya da giriş arızalanırsa ADC pinini 3,3 V civarında tutar (Slayt 39). 100 nF kondansatör R1 ile birlikte hızlı gürültüyü süzer. Not: laboratuvar DC çalışma noktasını çözdüğü için kondansatörün yerini elektriksel olarak denetleyemez; yalnızca sayısını ve değerini kontrol eder. ADC hattı ile GND arasına koyduğundan emin ol."
+  },
+  {
+    "id": "a1-d6-tasarla-led-gosterge",
+    "lessonId": "a1-d6",
+    "type": "design",
+    "title": "LED göstergesi: direnci sen seç",
+    "brief": "Slayt 84’teki birinci devre: işlemci pininin (3,3 V) sürdüğü bir kırmızı LED. Direnç değerini hesapla, seç ve kılıfını belirle.",
+    "requirements": [
+      "LED akımı 1–2 mA arasında olsun (en fazla 2,06 mA)",
+      "LED’in katodu GND’de olsun (akım pinden LED’e, oradan GND’ye)",
+      "Direncin kılıfı seçili olsun (0603, 0805 ya da 1206); güç kılıf sınırının yarısını geçmesin",
+      "Yanan parça olmasın"
+    ],
+    "hints": [
+      "Kırmızı LED yaklaşık 2,0 V; dirence 3,3 − 2,0 = 1,3 V kalır (Slayt 15).",
+      "R = 1,3 V / I. 2 mA için 650 Ω (standart 680 Ω); Kart 1’deki 1 kΩ ile akım 1,3 mA olur (Slayt 78).",
+      "LED’i dikey koy: anot (üst) dirence, katot (alt, çizgili) GND’ye."
+    ],
+    "source": "Slayt 84, Slayt 15, Slayt 78",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "GPIO",
+          "kind": "vsource",
+          "x": 0,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "GPIO 3,3 V",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 0,
+          "y": 8,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 8
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 5,
+          "y": -1.5,
+          "text": "LED_ERR"
+        }
+      ]
+    },
+    "palette": [
+      "resistor",
+      "led",
+      "ground"
+    ],
+    "scenarios": [
+      {
+        "name": "GPIO çıkışı: 3,3 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: GPIO → direnç → LED → GND yolunu tamamla."
+          },
+          {
+            "type": "count",
+            "kind": "led",
+            "min": 1,
+            "max": 1,
+            "message": "Devrede bir LED olmalı."
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 1,
+            "message": "LED’in akımını sınırlayan bir direnç gerekli."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "led"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "G1"
+              },
+              "pin": 0
+            },
+            "expect": true,
+            "message": "LED’in katodu GND’ye bağlı olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "led"
+            },
+            "field": "i",
+            "min": 0.001,
+            "max": 0.00206,
+            "message": "LED akımı 1–2 mA arasında olmalı."
+          },
+          {
+            "type": "pkg",
+            "target": {
+              "kind": "resistor"
+            },
+            "oneOf": [
+              "0603",
+              "0805",
+              "1206"
+            ],
+            "message": "Direnç için bir SMD kılıf seç (0603, 0805 ya da 1206)."
+          },
+          {
+            "type": "status",
+            "target": {
+              "kind": "resistor"
+            },
+            "allowed": [
+              "ok"
+            ],
+            "message": "Direnç gücü kılıf sınırının yarısını aşıyor (Slayt 8)."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var."
+          }
+        ]
+      }
+    ],
+    "explanation": "Dirence 3,3 − 2,0 = 1,3 V kalır. 680 Ω ile 1,9 mA (Slayt 15), 1 kΩ ile 1,3 mA (Kart 1, Slayt 78) geçer; ikisinde de güç 3 mW’ın altında, her kılıf yeter. Şemada direncin yanına değerini (R1 1 kΩ) yaz ve hatta anlamlı bir ad ver (ör. LED_ERR)."
+  },
+  {
+    "id": "a1-d6-tasarla-role-surucu",
+    "lessonId": "a1-d6",
+    "type": "design",
+    "title": "Röle sürücü tasarla",
+    "brief": "Slayt 84’teki üçüncü devre: 24 V’luk röleyi (bobin 24 V, 50 mA) işlemci pininden süren low-side MOSFET devresi. Gate dirençlerini ve serbest geçiş diyodunu sen seç.",
+    "requirements": [
+      "GPIO 3,3 V iken röle bobininden yaklaşık 50 mA geçsin; GPIO 0 V iken akım kesilsin",
+      "Gate’e seri bir direnç ve gate’ten GND’ye bir pull-down direnci olsun (gate gerilimi 2,9–3,29 V)",
+      "Serbest geçiş diyodu bobine paralel, katodu +24 V’ta; diyotun etiketi D1",
+      "Diyot seçimi: IF en az 50 mA (pay ile 100 mA), VRRM en az 40 V (Slayt 46)",
+      "Yanan parça olmasın"
+    ],
+    "hints": [
+      "Slayt 82’deki low-side devresi aynen geçerli; yük yerine röle bobini var.",
+      "Gate dirençleri için Kart 1 değerleri: 100 Ω seri, 10 kΩ pull-down (Slayt 78).",
+      "Diyot: SS34 (Schottky) ya da küçük röle bobini için 1N4148 sinyal diyodu (Slayt 77). Katot (çizgili uç) +24 V’ta.",
+      "Bobin direnci varsayımı: 24 V / 50 mA = 480 Ω."
+    ],
+    "source": "Slayt 84, Slayt 46, Slayt 55",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V24",
+          "kind": "vsource",
+          "x": 0,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "+24 V",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 0,
+          "y": 6,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "LOAD1",
+          "kind": "load",
+          "x": 14,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "R": 480
+          },
+          "label": "K1 röle bobini",
+          "locked": true
+        },
+        {
+          "id": "GPIO",
+          "kind": "vsource",
+          "x": 2,
+          "y": 10,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "GPIO 3,3 V",
+          "locked": true
+        },
+        {
+          "id": "G2",
+          "kind": "ground",
+          "x": 2,
+          "y": 16,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 2,
+              "y": 14
+            },
+            {
+              "x": 2,
+              "y": 16
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 7,
+          "y": -1.5,
+          "text": "+24 V hattı"
+        }
+      ]
+    },
+    "palette": [
+      "resistor",
+      "nmos",
+      "schottky",
+      "diode",
+      "ground"
+    ],
+    "scenarios": [
+      {
+        "name": "GPIO 3,3 V: röle çeker",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: bütün parçalar bağlı mı, GND’ye dönüş yolu var mı?"
+          },
+          {
+            "type": "count",
+            "kind": "nmos",
+            "min": 1,
+            "max": 1,
+            "message": "Devrede bir N-kanal MOSFET (Q1) olmalı."
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 2,
+            "message": "Gate için iki direnç gerekli: seri R1 ve pull-down R2."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "nmos"
+              },
+              "pin": 2
+            },
+            "b": {
+              "target": {
+                "id": "G1"
+              },
+              "pin": 0
+            },
+            "expect": true,
+            "message": "MOSFET’in source ucu GND’ye bağlı olmalı (low-side anahtar)."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "nmos"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "LOAD1"
+              },
+              "pin": 1
+            },
+            "expect": true,
+            "message": "MOSFET’in drain ucu yükün alt ucuna bağlı olmalı: yük, besleme ile drain arasında durur."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "label": "D1"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "V24"
+              },
+              "pin": 0
+            },
+            "expect": true,
+            "message": "D1’in katodu (çizgili uç) +24 V hattına bağlı olmalı. Diyotun etiketi D1 mi?"
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "label": "D1"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "LOAD1"
+              },
+              "pin": 1
+            },
+            "expect": true,
+            "message": "D1’in anodu drain’e (yükün alt ucuna) bağlı olmalı: diyot yüke paralel."
+          },
+          {
+            "type": "voltage",
+            "a": {
+              "target": {
+                "kind": "nmos"
+              },
+              "pin": 0
+            },
+            "min": 2.9,
+            "max": 3.29,
+            "message": "Gate gerilimi R1–R2 bölücüsünün çıkışı olmalı (Slayt 55: 3,27 V). Gate’e seri R1, gate’ten GND’ye R2 bağlı mı?"
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "LOAD1"
+            },
+            "field": "i",
+            "abs": true,
+            "min": 0.0485,
+            "max": 0.0505,
+            "message": "Röle bobininden yaklaşık 50 mA (24 V / 480 Ω) geçmeli: MOSFET açık mı, bobin besleme ile drain arasında mı?"
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var: diyotun yönünü kontrol et."
+          }
+        ]
+      },
+      {
+        "name": "GPIO 0 V: röle bırakır",
+        "overrides": [
+          {
+            "target": {
+              "id": "GPIO"
+            },
+            "param": "V",
+            "value": 0
+          }
+        ],
+        "checks": [
+          {
+            "type": "element",
+            "target": {
+              "id": "LOAD1"
+            },
+            "field": "i",
+            "abs": true,
+            "max": 0.0001,
+            "message": "GPIO 0 V iken yük kapalı olmalı."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var."
+          }
+        ]
+      }
+    ],
+    "explanation": "Bobin akımı 24 V / 480 Ω = 50 mA; MOSFET’te kayıp 0,05² × 0,05 = 0,125 mW, önemsiz. Gate dirençleri 100 Ω ve 10 kΩ ile gate 3,27 V. Serbest geçiş diyodu bobine paralel ve katodu +24 V’ta: normalde ters yönde kalır; MOSFET kapanınca bobin akımı diyot üzerinden döner ve söner (Slayt 38). Diyot en az 50 mA (pay ile 100 mA) ve 40 V olmalı (Slayt 46): SS34 (3 A, 40 V) bunu karşılar; Slayt 77 küçük röle bobinleri için 1N4148 sinyal diyodunu da örnek verir, onun değerlerini datasheet’ten doğrula. Laboratuvar DC çözdüğü için kapanma darbesini göstermez; diyotun yönü bağlantı kontrolüyle denetlenir. Not: bobini 480 Ω’luk bir yükle gösterdik (varsayım: Slayt 46’daki 24 V, 50 mA)."
+  },
+  {
+    "id": "a1-d6-hata-diyot-ters",
+    "lessonId": "a1-d6",
+    "type": "fix",
+    "title": "Ters takılmış koruma diyodu",
+    "brief": "Bu low-side devrede MOSFET açılınca bir şeyler yanıyor. D1’in yönünü kontrol et ve düzelt.",
+    "requirements": [
+      "D1’in katodu +24 V hattında, anodu drain’de olsun",
+      "GPIO 3,3 V iken yük çalışsın, yanan parça olmasın",
+      "GPIO 0 V iken yük dursun"
+    ],
+    "hints": [
+      "Şu an D1’in katodu drain tarafında (GND tarafında), anodu +24 V’ta. MOSFET açılınca diyot doğru yönde iletime girer.",
+      "O anda +24 V, D1 ve MOSFET üzerinden doğrudan GND’ye bağlanır: kısa devre.",
+      "D1’i 180° döndür ve uçlarını yeniden bağla: çizgili uç yukarıda (Slayt 38, Slayt 82)."
+    ],
+    "source": "Slayt 82, Slayt 38, Slayt 45",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V24",
+          "kind": "vsource",
+          "x": 0,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "+24 V",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 0,
+          "y": 6,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "LOAD1",
+          "kind": "load",
+          "x": 14,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "R": 220
+          },
+          "label": "YÜK 220 Ω",
+          "locked": true
+        },
+        {
+          "id": "GPIO",
+          "kind": "vsource",
+          "x": 2,
+          "y": 10,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "GPIO 3,3 V",
+          "locked": true
+        },
+        {
+          "id": "G2",
+          "kind": "ground",
+          "x": 2,
+          "y": 16,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "Q1",
+          "kind": "nmos",
+          "x": 12,
+          "y": 10,
+          "rot": 0,
+          "params": {
+            "Vth": 2,
+            "Rdson": 0.05,
+            "RthJA": 250,
+            "Tamb": 45
+          },
+          "label": "Q1",
+          "pkg": "SOT-23",
+          "locked": true
+        },
+        {
+          "id": "G4",
+          "kind": "ground",
+          "x": 14,
+          "y": 14,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 6,
+          "y": 10,
+          "rot": 0,
+          "params": {
+            "R": 100
+          },
+          "label": "R1",
+          "pkg": "0805",
+          "locked": true
+        },
+        {
+          "id": "R2",
+          "kind": "resistor",
+          "x": 11,
+          "y": 12,
+          "rot": 90,
+          "params": {
+            "R": 10000
+          },
+          "label": "R2",
+          "pkg": "0805",
+          "locked": true
+        },
+        {
+          "id": "G3",
+          "kind": "ground",
+          "x": 11,
+          "y": 18,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "D1",
+          "kind": "schottky",
+          "x": 18,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "Vf": 0.4,
+            "Imax": 3,
+            "Vrrm": 40
+          },
+          "label": "D1"
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 2,
+              "y": 14
+            },
+            {
+              "x": 2,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 14,
+              "y": 6
+            },
+            {
+              "x": 14,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w5",
+          "points": [
+            {
+              "x": 14,
+              "y": 12
+            },
+            {
+              "x": 14,
+              "y": 14
+            }
+          ]
+        },
+        {
+          "id": "w6",
+          "points": [
+            {
+              "x": 2,
+              "y": 10
+            },
+            {
+              "x": 6,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "id": "w7",
+          "points": [
+            {
+              "x": 10,
+              "y": 10
+            },
+            {
+              "x": 12,
+              "y": 10
+            }
+          ]
+        },
+        {
+          "id": "w8",
+          "points": [
+            {
+              "x": 11,
+              "y": 10
+            },
+            {
+              "x": 11,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "id": "w9",
+          "points": [
+            {
+              "x": 11,
+              "y": 16
+            },
+            {
+              "x": 11,
+              "y": 18
+            }
+          ]
+        },
+        {
+          "id": "w10",
+          "points": [
+            {
+              "x": 18,
+              "y": 2
+            },
+            {
+              "x": 18,
+              "y": 0
+            },
+            {
+              "x": 14,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w11",
+          "points": [
+            {
+              "x": 18,
+              "y": 6
+            },
+            {
+              "x": 18,
+              "y": 7
+            },
+            {
+              "x": 14,
+              "y": 7
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a2",
+          "x": 4,
+          "y": 8.5,
+          "text": "OUT1"
+        },
+        {
+          "id": "a3",
+          "x": 11,
+          "y": 8.5,
+          "text": "Gate",
+          "probe": {
+            "component": "Q1",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a4",
+          "x": 7,
+          "y": -1.5,
+          "text": "+24 V hattı"
+        },
+        {
+          "id": "a5",
+          "x": 16.5,
+          "y": 9,
+          "text": "Drain",
+          "probe": {
+            "component": "Q1",
+            "pin": 1
+          }
+        }
+      ]
+    },
+    "palette": [
+      "schottky"
+    ],
+    "scenarios": [
+      {
+        "name": "GPIO 3,3 V: çıkış açık",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: bütün parçalar bağlı mı, GND’ye dönüş yolu var mı?"
+          },
+          {
+            "type": "count",
+            "kind": "nmos",
+            "min": 1,
+            "max": 1,
+            "message": "Devrede bir N-kanal MOSFET (Q1) olmalı."
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 2,
+            "message": "Gate için iki direnç gerekli: seri R1 ve pull-down R2."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "nmos"
+              },
+              "pin": 2
+            },
+            "b": {
+              "target": {
+                "id": "G1"
+              },
+              "pin": 0
+            },
+            "expect": true,
+            "message": "MOSFET’in source ucu GND’ye bağlı olmalı (low-side anahtar)."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "kind": "nmos"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "LOAD1"
+              },
+              "pin": 1
+            },
+            "expect": true,
+            "message": "MOSFET’in drain ucu yükün alt ucuna bağlı olmalı: yük, besleme ile drain arasında durur."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "label": "D1"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "V24"
+              },
+              "pin": 0
+            },
+            "expect": true,
+            "message": "D1’in katodu (çizgili uç) +24 V hattına bağlı olmalı. Diyotun etiketi D1 mi?"
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "label": "D1"
+              },
+              "pin": 0
+            },
+            "b": {
+              "target": {
+                "id": "LOAD1"
+              },
+              "pin": 1
+            },
+            "expect": true,
+            "message": "D1’in anodu drain’e (yükün alt ucuna) bağlı olmalı: diyot yüke paralel."
+          },
+          {
+            "type": "voltage",
+            "a": {
+              "target": {
+                "kind": "nmos"
+              },
+              "pin": 0
+            },
+            "min": 2.9,
+            "max": 3.29,
+            "message": "Gate gerilimi R1–R2 bölücüsünün çıkışı olmalı (Slayt 55: 3,27 V). Gate’e seri R1, gate’ten GND’ye R2 bağlı mı?"
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "LOAD1"
+            },
+            "field": "i",
+            "abs": true,
+            "min": 0.105,
+            "max": 0.113,
+            "message": "Yükten yaklaşık 109 mA geçmeli."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var: diyotun yönünü kontrol et."
+          }
+        ]
+      },
+      {
+        "name": "GPIO 0 V: çıkış kapalı",
+        "overrides": [
+          {
+            "target": {
+              "id": "GPIO"
+            },
+            "param": "V",
+            "value": 0
+          }
+        ],
+        "checks": [
+          {
+            "type": "element",
+            "target": {
+              "id": "LOAD1"
+            },
+            "field": "i",
+            "abs": true,
+            "max": 0.0001,
+            "message": "GPIO 0 V iken yük kapalı olmalı."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var."
+          }
+        ]
+      }
+    ],
+    "explanation": "Ters takılan diyot, MOSFET açıldığı anda +24 V’u doğrudan GND’ye kısa devre eder: diyot ve MOSFET yanar, gerçek kartta sigorta atar. Doğru bağlantıda katot +24 V’ta olduğu için diyot normal çalışmada ters yönde kalır ve yalnızca yük kapanırken bobin akımına yol verir (Slayt 38). Kural (Slayt 73): şemadaki katot çizgisi, parçanın üstündeki çizgi ve serigrafideki işaret aynı yöne bakmalı."
+  }
+]

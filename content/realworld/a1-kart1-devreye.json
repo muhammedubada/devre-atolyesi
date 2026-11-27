@@ -1,0 +1,101 @@
+{
+  "id": "a1-kart1-devreye",
+  "lessonId": "a1-kart1",
+  "stageId": "asama-1",
+  "title": "Kart 1’i devreye al: ilk enerji ve besleme ölçümleri",
+  "summary": "Lehimlenmiş kartı akım sınırıyla ilk kez çalıştır ve besleme gerilimlerini ölç. 3,3 V doğrulanmadan programlayıcı bağlanmaz.",
+  "goalIds": [
+    "a1-h16"
+  ],
+  "materials": [
+    "Lehimlenmiş Kart 1",
+    "Akım sınırlı ayarlı güç kaynağı (24 V)",
+    "Multimetre",
+    "Büyüteç"
+  ],
+  "safety": [
+    "İlk enerjide akım sınırını 50 mA’e ayarla (Slayt 63: kart 3,3 V’ta 300 mA çekse bile 24 V’tan yalnızca 47 mA çeker).",
+    "Kaynak akım sınırına giriyorsa enerjiyi hemen kes. Önce ısınan parçayı, sonra regülatör çevresini ve diyot yönlerini kontrol et.",
+    "3,3 V hattı doğrulanmadan programlayıcıyı bağlama: yanlış gerilim hem modülü hem dönüştürücüyü bozabilir."
+  ],
+  "steps": [
+    {
+      "text": "Gözle kontrol: lehim köprüsü, ters parça, eksik lehim."
+    },
+    {
+      "text": "Enerjisizken +24 V ile GND arasını ölç: kısa devre olmamalı.",
+      "measurementId": "r-24"
+    },
+    {
+      "text": "Enerjisizken +3V3 ile GND arasını ölç: kısa devre olmamalı.",
+      "measurementId": "r-33"
+    },
+    {
+      "text": "Kaynağı 24 V’a, akım sınırını 50 mA’e ayarla ve enerji ver. Kaynağın gösterdiği akımı gir.",
+      "measurementId": "i-24"
+    },
+    {
+      "text": "Ters polarite diyodundan (SS34) sonraki gerilimi ölç: 24 − 0,4 ≈ 23,6 V beklenir.",
+      "measurementId": "v-koruma"
+    },
+    {
+      "text": "3,3 V hattını ölç: 3,2–3,4 V arasında olmalı.",
+      "measurementId": "v-33"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "r-24",
+      "label": "+24 V – GND direnci (enerjisiz)",
+      "unit": "Ω"
+    },
+    {
+      "id": "r-33",
+      "label": "+3V3 – GND direnci (enerjisiz)",
+      "unit": "Ω"
+    },
+    {
+      "id": "i-24",
+      "label": "24 V’tan çekilen akım (ilk enerji)",
+      "unit": "mA",
+      "range": [
+        0,
+        50
+      ]
+    },
+    {
+      "id": "v-koruma",
+      "label": "Koruma sonrası gerilim (SS34 katodu)",
+      "unit": "V",
+      "expected": 23.6,
+      "range": [
+        23.5,
+        23.7
+      ]
+    },
+    {
+      "id": "v-33",
+      "label": "3,3 V hattı",
+      "unit": "V",
+      "expected": 3.3,
+      "range": [
+        3.2,
+        3.4
+      ]
+    }
+  ],
+  "causes": [
+    "Enerjisiz ölçümde sıfıra yakın değer (süreklilik kademesinde bip): kısa devre. Lehim köprüsü ya da ters takılmış TVS/diyot ara; enerji verme.",
+    "Kaynak 50 mA sınırına giriyor: bir yerde kısa devre ya da ters parça var. Isınan parçayı bul (Slayt 97).",
+    "3,3 V hattı aralık dışında: geri besleme dirençlerinin değeri ya da yeri yanlış (Vout = VFB × (1 + R1 / R2)), ya da buck çevresinde lehim hatası.",
+    "Koruma sonrası gerilim beklenenden düşük: diyot akıma ve sıcaklığa göre farklı VF gösterebilir (Schottky 0,3–0,5 V) ya da sigorta/diyot lehimi zayıf.",
+    "Enerjisiz direnç ölçümü kondansatörler dolarken birkaç saniye değişebilir; değer yükseliyorsa bu normaldir."
+  ],
+  "checklist": [
+    "Gözle kontrol yapıldı",
+    "Enerjisiz kısa devre ölçümü yapıldı",
+    "İlk enerji 50 mA akım sınırıyla verildi",
+    "3,3 V hattı 3,2–3,4 V arasında"
+  ],
+  "source": "Slayt 97, Slayt 63, Slayt 37"
+}

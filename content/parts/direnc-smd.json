@@ -1,0 +1,59 @@
+{
+  "id": "direnc-smd",
+  "name": "Direnç (SMD)",
+  "kind": "resistor",
+  "category": "pasif",
+  "symbolNote": "Dikdörtgen (IEC). Referans harfi R; yanına değeri yazılır: “R1 10 kΩ”.",
+  "realLook": "Siyah yüz, gümüş uçlar. Üstünde kod yazar: 103 = 10 kΩ.",
+  "orientation": "Yönü yoktur.",
+  "uses": [
+    {
+      "task": "Akım sınırlama",
+      "detail": "LED ya da girişten geçen akımı belirler",
+      "typical": "330 Ω – 10 kΩ",
+      "example": "Gösterge LED’i (Kart 1: 1 kΩ)"
+    },
+    {
+      "task": "Pull-up / pull-down",
+      "detail": "Boşta kalan hattı belirli bir seviyede tutar",
+      "typical": "10 kΩ",
+      "example": "EN pini, MOSFET gate’i"
+    },
+    {
+      "task": "Gerilim bölücü",
+      "detail": "Gerilimi ölçülebilir seviyeye indirir",
+      "typical": "10 – 100 kΩ",
+      "example": "24 V’u ADC ile ölçme"
+    },
+    {
+      "task": "Seri sönümleme",
+      "detail": "Hızlı sinyalde çınlamayı azaltır",
+      "typical": "22 – 100 Ω",
+      "example": "Gate direnci, SPI saat hattı"
+    },
+    {
+      "task": "Akım ölçme (şönt)",
+      "detail": "Üzerindeki küçük gerilimden akım hesaplanır",
+      "typical": "10 – 100 mΩ",
+      "example": "Yük akımı ölçümü"
+    },
+    {
+      "task": "Geri besleme",
+      "detail": "Regülatörün çıkış gerilimini ayarlar",
+      "typical": "10 – 200 kΩ, %1",
+      "example": "Buck’ın FB bölücüsü (100 kΩ ve 22,1 kΩ)"
+    }
+  ],
+  "typicalValues": [
+    "0603: 1,6 × 0,8 mm, 100 mW",
+    "0805: 2,0 × 1,25 mm, 125 mW",
+    "1206: 3,2 × 1,6 mm, 250 mW"
+  ],
+  "notes": [
+    "SMD kodu: ilk iki rakam değer, üçüncü rakam sıfır sayısı. 103 = 10 kΩ, 472 = 4,7 kΩ.",
+    "Şönt ve geri besleme dirençlerinde %1 tolerans; LED ve pull-up dirençlerinde %5 yeter.",
+    "Değeri görevini ele verir: 10 kΩ çoğunlukla pull-up, 100 Ω’un altı sönümleme, miliohm’lar akım ölçümü.",
+    "İlk kartında elle lehim için 0805 ve üstünü seç."
+  ],
+  "source": "Slayt 8, Slayt 72, Slayt 74, Slayt 75, Slayt 78"
+}

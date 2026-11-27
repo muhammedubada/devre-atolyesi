@@ -1,0 +1,71 @@
+{
+  "id": "a1-kart1-cikis",
+  "lessonId": "a1-kart1",
+  "stageId": "asama-1",
+  "title": "Kart 1: yazılım ve MOSFET çıkışı",
+  "summary": "3,3 V hattı doğrulandıktan sonra programlayıcıyı bağla, LED yakıp söndüren kodu yükle ve MOSFET çıkışıyla bir yük sür.",
+  "goalIds": [
+    "a1-h17"
+  ],
+  "materials": [
+    "Devreye alınmış Kart 1",
+    "Harici USB–seri dönüştürücü (3,3 V)",
+    "Akım sınırlı ayarlı güç kaynağı",
+    "Multimetre",
+    "Çıkış için 24 V’luk bir yük (küçük lamba ya da röle)"
+  ],
+  "safety": [
+    "Programlayıcıyı yalnızca 3,3 V hattı 3,2–3,4 V ölçüldükten sonra bağla.",
+    "WiFi açıldığında akım artar; o aşamada akım sınırını 200 mA’e çıkar.",
+    "Çıkışa yük bağlamadan önce kaynağı kapat; yükle birlikte akım sınırını yükün akımına göre yükselt."
+  ],
+  "steps": [
+    {
+      "text": "Programlayıcıyı başlığa bağla (3V3, GND, TX, RX, EN, IO0) ve LED yakıp söndüren kodu yükle."
+    },
+    {
+      "text": "WiFi kullanan bir kod yüklediysen akım sınırını 200 mA’e çıkar ve 24 V akımını gir.",
+      "measurementId": "i-wifi"
+    },
+    {
+      "text": "Kaynağı kapat, çıkışa yükü bağla, akım sınırını yükselt."
+    },
+    {
+      "text": "Çıkışı açan kodu çalıştır: yük çalışmalı. Çıkış açıkken drain–source gerilimini ölç ve I × RDS(on) hesabınla karşılaştır.",
+      "measurementId": "vds"
+    },
+    {
+      "text": "Çıkışı kapat: yük durmalı."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "i-wifi",
+      "label": "24 V’tan çekilen akım (WiFi açık)",
+      "unit": "mA",
+      "range": [
+        0,
+        200
+      ]
+    },
+    {
+      "id": "vds",
+      "label": "MOSFET drain–source gerilimi (çıkış açık)",
+      "unit": "V"
+    }
+  ],
+  "causes": [
+    "Kod yüklenmiyor: EN ve IO0 bağlantılarını, TX–RX’in çapraz bağlandığını kontrol et (Slayt 98).",
+    "Modül başlamıyor: açılış pinlerinden (IO0, IO2, IO12) birine yük bağlı olabilir.",
+    "Yük çalışmıyor: gate gerilimini ölç (yaklaşık 3,27 V olmalı), MOSFET’in logic-level olduğunu ve footprint pin sırasını kontrol et.",
+    "Drain–source gerilimi beklenenden büyük: MOSFET tam açılmıyor (RDS(on) VGS = 2,5 V ya da 4,5 V için verilmemiş olabilir, Slayt 51).",
+    "Yük kapanmıyor: R2 (gate pull-down) eksik ya da MOSFET drain–source kısa devre."
+  ],
+  "checklist": [
+    "3,3 V doğrulandıktan sonra programlayıcı bağlandı",
+    "LED yakıp söndüren kod çalıştı",
+    "MOSFET çıkışı yükü açıp kapattı",
+    "Serbest geçiş diyodunun yönü (katot +24 V) kontrol edildi"
+  ],
+  "source": "Slayt 97, Slayt 98"
+}

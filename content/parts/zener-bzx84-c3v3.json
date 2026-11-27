@@ -1,0 +1,30 @@
+{
+  "id": "zener-bzx84-c3v3",
+  "name": "Zener diyot (BZX84-C3V3)",
+  "kind": "zener",
+  "category": "yariiletken",
+  "symbolNote": "Zener sembolü; çizgili uç katot. Ters yönde bağlanır. Referans harfi D.",
+  "realLook": "Kaynakta görünüşü verilmemiş.",
+  "orientation": "Ters yönde bağlanır: katot korunan hatta, anot GND’de.",
+  "uses": [
+    {
+      "task": "Giriş pinini sınırlama",
+      "detail": "Bölücü ya da seri direnç çıkışına paralel; pini 3,3 V civarında tutar",
+      "example": "ADC girişinde 3,3 V Zener"
+    },
+    {
+      "task": "Basit gerilim referansı",
+      "detail": "Ters yönde gerilimi sabit bir değerde tutar"
+    }
+  ],
+  "typicalValues": [
+    "3,3 V (BZX84-C3V3)",
+    "Zener akımı ≈ 2 mA (Slayt 40 örneği)"
+  ],
+  "notes": [
+    "Önünde akımı sınırlayan bir seri direnç olmalı; yoksa yanar.",
+    "Küçük akımlarda nominal değerinin biraz altında kırpar; hassas referans değildir, koruma için yeterlidir.",
+    "Sürekli ve küçük güçler için; kısa ve büyük darbeler için TVS kullanılır."
+  ],
+  "source": "Slayt 39, Slayt 40, Slayt 42, Slayt 77"
+}

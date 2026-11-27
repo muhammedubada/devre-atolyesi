@@ -1,0 +1,55 @@
+{
+  "id": "a1-kicad-pcb",
+  "lessonId": "a1-kicad",
+  "stageId": "asama-1",
+  "title": "Footprint ve iki katmanlı PCB",
+  "summary": "Şematikteki her sembole footprint ata ve iki katmanlı bir PCB çiz: önce yerleşim, sonra yol.",
+  "goalIds": [
+    "a1-h11"
+  ],
+  "materials": [
+    "KiCad",
+    "ERC’si temiz şematik",
+    "Parçaların datasheet’leri (footprint ve önerilen yerleşim için)"
+  ],
+  "safety": [
+    "Bu iş masada enerji gerektirmez. Projeyi sık kaydet ve şematik ile PCB’yi her değişiklikten sonra eşitle."
+  ],
+  "steps": [
+    {
+      "text": "Her sembolün footprint’ini datasheet’teki paket adıyla karşılaştır. İlk kartta 0805 ve üstü pasifler, SOT-23 ve SOIC seç."
+    },
+    {
+      "text": "Şematikten PCB’yi güncelle. Önce konnektörleri ve büyük parçaları yerleştir, sonra sinyal akışına göre diğerlerini."
+    },
+    {
+      "text": "Dekuplaj kondansatörlerini beslediği pinin hemen yanına koy."
+    },
+    {
+      "text": "Alt katmanı kesintisiz GND dökme alanı yap, yolları üst katmanda çiz."
+    },
+    {
+      "text": "Yol genişliklerini akıma göre seç: sinyal 0,25 mm, 1 A 0,3 mm, 2 A 0,8 mm, 3 A 1,4 mm. En geniş yolu gir.",
+      "measurementId": "yol"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "yol",
+      "label": "Karttaki en geniş güç yolu",
+      "unit": "mm"
+    }
+  ],
+  "causes": [
+    "Yol genişliği tablodakinden darsa: akımı yeniden kontrol et ve KiCad hesaplayıcısıyla (Calculator Tools) doğrula; yer varsa daha geniş çiz."
+  ],
+  "checklist": [
+    "Bütün footprint’ler datasheet ile karşılaştırıldı",
+    "Önce konnektörler ve büyük parçalar yerleştirildi",
+    "Dekuplaj kondansatörleri pinlerin hemen yanında",
+    "Alt katman kesintisiz GND",
+    "Buck çevresi datasheet’teki yerleşime göre dizildi (varsa)",
+    "Yol genişlikleri akıma göre seçildi"
+  ],
+  "source": "Slayt 90, Slayt 92"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "a1-kart1-sematik",
+  "lessonId": "a1-kart1",
+  "stageId": "asama-1",
+  "title": "Kart 1 şematiği: altı hata kontrolü",
+  "summary": "Kart 1’in şematiğini beş blok halinde tamamla ve siparişten önce en sık yapılan altı hatayı tek tek kontrol et.",
+  "goalIds": [
+    "a1-h14"
+  ],
+  "materials": [
+    "KiCad",
+    "Kart 1 blok diyagramı (kâğıtta)",
+    "Buck entegresinin ve ESP32-WROOM-32E modülünün datasheet’leri"
+  ],
+  "safety": [
+    "Bu iş masada enerji gerektirmez."
+  ],
+  "steps": [
+    {
+      "text": "Blok diyagramı kâğıda çiz: 24 V giriş, koruma, buck, ESP32 modülü, çıkışlar. Her bloğun girişini ve çıkışını yaz."
+    },
+    {
+      "text": "Şematiği blok blok çiz; parça listesini Slayt 96’dan, buck çevresini kendi datasheet’indeki örnek devreden al."
+    },
+    {
+      "text": "Programlama başlığını ekle: 3V3, GND, TX, RX, EN, IO0."
+    },
+    {
+      "text": "ERC’yi sıfır hataya indir.",
+      "measurementId": "erc"
+    },
+    {
+      "text": "Aşağıdaki altı hata listesini tek tek kontrol et."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "erc",
+      "label": "ERC hata sayısı",
+      "unit": "adet",
+      "expected": 0,
+      "range": [
+        0,
+        0
+      ]
+    }
+  ],
+  "causes": [
+    "Listede işaretleyemediğin madde varsa siparişten önce düzelt: her biri modülün başlamamasına ya da programlanamamasına yol açabilir (Slayt 98)."
+  ],
+  "checklist": [
+    "Footprint’ler datasheet ile karşılaştırıldı (paket adı ve pin sırası); PCB 1:1 yazdırılıp parçalar üstüne konacak",
+    "EN pininde 10 kΩ pull-up ve 1 µF, IO0 başlık pinine bağlı",
+    "IO0, IO2 ve IO12’ye yük bağlanmadı (güncel liste datasheet’ten doğrulandı)",
+    "Modülün 3V3 pininde 100 nF ve 10 µF dekuplaj, pinin hemen yanında",
+    "3V3, GND, TX ve RX için test noktaları var",
+    "Anten altında bakır ve parça yok; anten kart kenarından dışarı bakacak",
+    "Koruma sırası: sigorta, ters polarite diyodu, TVS, kondansatör",
+    "MOSFET çıkışında gate dirençleri (100 Ω, 10 kΩ) ve katodu +24 V’ta serbest geçiş diyodu var"
+  ],
+  "source": "Slayt 95, Slayt 96, Slayt 98"
+}

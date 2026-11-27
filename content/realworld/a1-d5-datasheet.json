@@ -1,0 +1,106 @@
+{
+  "id": "a1-d5-datasheet",
+  "lessonId": "a1-d5",
+  "stageId": "asama-1",
+  "title": "Bir regülatör datasheet’ini baştan sona oku",
+  "summary": "Kart 1 için seçtiğin (36 V sınıfı) buck entegresinin datasheet’ini altı bölümüyle oku ve devreyi çıkarmak için gereken altı değeri kaydet. Ölçüm yok; değerleri datasheet’ten yazıyorsun. Bitirdiğinde “Bir regülatör datasheet’ini baştan sona okudum” hedefini işaretle.",
+  "goalIds": [
+    "a1-h5"
+  ],
+  "materials": [
+    "Seçtiğin buck regülatörün datasheet’i (PDF)",
+    "Kâğıt ve kalem",
+    "Hesap makinesi"
+  ],
+  "safety": [
+    "Absolute Maximum değerleri tasarım değeri değildir: tasarımı “Recommended Operating” aralığına göre yap.",
+    "Her değerin yanındaki test koşuluna bak (hangi akımda, hangi sıcaklıkta ölçülmüş).",
+    "Takıldığın bölümü bana gönder; Türkçe açıklayayım."
+  ],
+  "steps": [
+    {
+      "text": "İlk sayfa: parça ne işe yarar, temel sınırları nedir? Aradığın parça mı?"
+    },
+    {
+      "text": "Absolute Maximum: aşılırsa parça bozulur. Giriş geriliminin mutlak sınırını not et; bu sınıra yaklaşma."
+    },
+    {
+      "text": "Recommended Operating: VIN aralığı en az 30 V’u kapsıyor mu? En yüksek önerilen giriş gerilimini yaz.",
+      "measurementId": "vin"
+    },
+    {
+      "text": "Çıkış akımı: entegrenin verebileceği sürekli akımı yaz (ihtiyacın 0,3–0,5 A; 1–2 A’lik bir parça rahat karşılar).",
+      "measurementId": "iout"
+    },
+    {
+      "text": "Electrical Characteristics: geri besleme gerilimini (VFB) ve test koşulunu bul.",
+      "measurementId": "vfb"
+    },
+    {
+      "text": "Typical Application: 3,3 V çıkış için önerilen geri besleme dirençlerini yaz. Tabloda yoksa R2’yi önerilen aralıkta seç ve R1 = R2 × (Vout / VFB − 1) ile hesapla.",
+      "measurementId": "r1"
+    },
+    {
+      "text": "R2 değerini yaz.",
+      "measurementId": "r2"
+    },
+    {
+      "text": "Aynı tablodan 3,3 V satırındaki bobin değerini yaz; giriş ve çıkış kondansatörlerini de kâğıda not et.",
+      "measurementId": "l"
+    },
+    {
+      "text": "Layout ve paket: önerilen yerleşim çizimini ve footprint ölçülerini bul; PCB çizerken açık tutmak için sayfa numarasını not et."
+    },
+    {
+      "text": "Sağlama: Vout = VFB × (1 + R1 / R2) ile yazdığın dirençlerin 3,3 V verdiğini kontrol et."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "vin",
+      "label": "Giriş aralığı: en yüksek önerilen VIN",
+      "unit": "V"
+    },
+    {
+      "id": "iout",
+      "label": "Çıkış akımı",
+      "unit": "A"
+    },
+    {
+      "id": "vfb",
+      "label": "Geri besleme gerilimi VFB",
+      "unit": "V"
+    },
+    {
+      "id": "r1",
+      "label": "R1 (çıkış–FB)",
+      "unit": "kΩ"
+    },
+    {
+      "id": "r2",
+      "label": "R2 (FB–GND)",
+      "unit": "kΩ"
+    },
+    {
+      "id": "l",
+      "label": "Bobin",
+      "unit": "µH"
+    }
+  ],
+  "causes": [
+    "Giriş aralığı 30 V’un altındaysa parça 24 V’luk pano için uygun değil: 36 V sınıfı bir parça seç.",
+    "VFB bulunamıyorsa “Electrical Characteristics” tablosunda “Feedback voltage” ya da “Reference voltage” satırına bak.",
+    "Dirençlerle hesaplanan çıkış 3,3 V’tan farklıysa VFB’yi doğru aldığını ve R1 ile R2’yi karıştırmadığını kontrol et (R1 çıkış–FB, R2 FB–GND).",
+    "Typical Application tablosunda 3,3 V satırı yoksa, en yakın satırı ve tablo altındaki bobin seçim formülünü kullan."
+  ],
+  "checklist": [
+    "1 · İlk sayfayı okudum: parçanın ne işe yaradığını ve temel sınırlarını biliyorum.",
+    "2 · Absolute Maximum tablosunu okudum ve tasarım değeri olmadığını biliyorum.",
+    "3 · Recommended Operating aralığını okudum: VIN en az 30 V’u kapsıyor.",
+    "4 · Electrical Characteristics’te VFB’yi test koşuluyla birlikte buldum.",
+    "5 · Typical Application devresini ve 3,3 V satırını (bobin, kondansatörler, dirençler) çıkardım.",
+    "6 · Layout bölümünü ve footprint ölçülerini buldum.",
+    "Altı değeri (giriş aralığı, çıkış akımı, VFB, R1, R2, bobin) kâğıda yazdım."
+  ],
+  "source": "Slayt 65, 66"
+}

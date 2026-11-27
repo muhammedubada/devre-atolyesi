@@ -1,0 +1,1837 @@
+{
+  "id": "a1-d6",
+  "stageId": "asama-1",
+  "order": 6,
+  "kind": "lesson",
+  "title": "Şema çizimi",
+  "subtitle": "Devreyi başkasının okuyabileceği biçimde anlatmak",
+  "goal": "Bu dersin sonunda temel sembolleri tanıyacak, bir devreyi kurallarına göre kâğıda çizebilecek ve hazır bir şemayı okuyabileceksin.",
+  "duration": "yaklaşık 45 dakika",
+  "needs": "Kâğıt ve kalem. KiCad’e geçmeden önce elle çizmek kuralları oturtur.",
+  "goalIds": [],
+  "sections": [
+    {
+      "type": "concept",
+      "title": "Şema bir dildir",
+      "body": "Şema, devreyi başkasının (ve üç ay sonraki kendinin) okuyabileceği biçimde anlatır. Bu derste önce sembolleri ve parçaların kart üzerindeki gerçek görünüşünü, sonra her parçanın hangi görevde kullanıldığını, en son da çizim kurallarını ve adım adım bir örneği göreceksin.",
+      "note": "Süre: yaklaşık 45 dakika. Kâğıt ve kalemle çiz; KiCad’e geçmeden önce elle çizmek kuralları oturtur.",
+      "source": "Slayt 70"
+    },
+    {
+      "type": "animation",
+      "title": "Dokuz sembol, bu aşamadaki bütün devreleri çizmeye yeter",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 0,
+            "y": 6,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "D1",
+            "kind": "diode",
+            "x": 2,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "Vf": 0.7
+            },
+            "label": "D1"
+          },
+          {
+            "id": "C1",
+            "kind": "capacitor",
+            "x": 8,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "C": 0.000047
+            },
+            "label": "C1"
+          },
+          {
+            "id": "G2",
+            "kind": "ground",
+            "x": 8,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 12,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "R": 100000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 12,
+            "y": 8,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G3",
+            "kind": "ground",
+            "x": 12,
+            "y": 15,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "DZ1",
+            "kind": "zener",
+            "x": 15,
+            "y": 12,
+            "rot": 270,
+            "params": {
+              "Vz": 3.3,
+              "Vf": 0.7
+            },
+            "label": "D2"
+          },
+          {
+            "id": "R3",
+            "kind": "resistor",
+            "x": 24,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "R": 4700
+            },
+            "label": "R3",
+            "pkg": "1206"
+          },
+          {
+            "id": "LED1",
+            "kind": "led",
+            "x": 24,
+            "y": 6,
+            "rot": 90,
+            "params": {
+              "Vf": 2,
+              "Imax": 0.02,
+              "color": 1
+            },
+            "label": "LED1"
+          },
+          {
+            "id": "Q1",
+            "kind": "nmos",
+            "x": 22,
+            "y": 14,
+            "rot": 0,
+            "params": {
+              "Vth": 2,
+              "Rdson": 0.05,
+              "RthJA": 250,
+              "Tamb": 45
+            },
+            "label": "Q1",
+            "pkg": "SOT-23"
+          },
+          {
+            "id": "G4",
+            "kind": "ground",
+            "x": 24,
+            "y": 18,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "GPIO",
+            "kind": "vsource",
+            "x": 18,
+            "y": 14,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "GPIO 3,3 V"
+          },
+          {
+            "id": "G5",
+            "kind": "ground",
+            "x": 18,
+            "y": 20,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 2,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 6,
+                "y": 0
+              },
+              {
+                "x": 24,
+                "y": 0
+              },
+              {
+                "x": 24,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 8,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 8,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w6",
+            "points": [
+              {
+                "x": 12,
+                "y": 0
+              },
+              {
+                "x": 12,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w7",
+            "points": [
+              {
+                "x": 12,
+                "y": 6
+              },
+              {
+                "x": 12,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w8",
+            "points": [
+              {
+                "x": 12,
+                "y": 12
+              },
+              {
+                "x": 12,
+                "y": 15
+              }
+            ]
+          },
+          {
+            "id": "w9",
+            "points": [
+              {
+                "x": 12,
+                "y": 7
+              },
+              {
+                "x": 15,
+                "y": 7
+              },
+              {
+                "x": 15,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w10",
+            "points": [
+              {
+                "x": 15,
+                "y": 12
+              },
+              {
+                "x": 15,
+                "y": 13
+              },
+              {
+                "x": 12,
+                "y": 13
+              }
+            ]
+          },
+          {
+            "id": "w11",
+            "points": [
+              {
+                "x": 24,
+                "y": 10
+              },
+              {
+                "x": 24,
+                "y": 12
+              }
+            ]
+          },
+          {
+            "id": "w12",
+            "points": [
+              {
+                "x": 24,
+                "y": 16
+              },
+              {
+                "x": 24,
+                "y": 18
+              }
+            ]
+          },
+          {
+            "id": "w13",
+            "points": [
+              {
+                "x": 18,
+                "y": 14
+              },
+              {
+                "x": 22,
+                "y": 14
+              }
+            ]
+          },
+          {
+            "id": "w14",
+            "points": [
+              {
+                "x": 18,
+                "y": 18
+              },
+              {
+                "x": 18,
+                "y": 20
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": -2,
+            "y": -1.5,
+            "text": "Besleme"
+          },
+          {
+            "id": "a2",
+            "x": 8,
+            "y": -1.5,
+            "text": "Bağlantı noktası"
+          },
+          {
+            "id": "a3",
+            "x": 16,
+            "y": 5.5,
+            "text": "ADC",
+            "probe": {
+              "component": "R2",
+              "pin": 0
+            }
+          }
+        ]
+      },
+      "caption": "Dokuz sembolün hepsi tek bir çalışan devrede: besleme (+24 V), diyot (D1), kondansatör (C1), direnç (R1, R2, R3), Zener (D2), LED (LED1), MOSFET (Q1), GND ve bağlantı noktası. Akım noktaları hangi yollardan akım geçtiğini gösteriyor.",
+      "bullets": [
+        "**Referans harfleri:** her parçaya bir harf ve numara verilir: R1, C3, D2, Q1, U1 (entegre), J1 (konnektör). Yanına değeri yazılır: “R1 10 kΩ”.",
+        "**Yön önemli olan semboller:** diyot, LED ve Zener’de çizgili uç katottur; MOSFET’te gate soldaki ayrı uçtur.",
+        "**Yönsüz semboller:** direnç ve seramik kondansatörde yön yoktur.",
+        "**Bağlantı:** iki telin birleştiği yerdeki nokta “bunlar bağlı” demektir.",
+        "**GND ve besleme:** uzun tel çekmek yerine her yere ayrı GND sembolü konabilir; hepsi aynı düğümdür."
+      ],
+      "ariaLabel": "Dokuz sembolü içeren örnek devre. Solda +24 voltluk besleme ve GND sembolü. Besleme D1 diyodundan geçerek bir hatta çıkar; hatta 47 mikrofaradlık C1 kondansatörü GND’ye bağlı. R1 100 kiloohm ve R2 10 kiloohm bölücü, çıkışında GND’ye bağlı 3,3 voltluk Zener D2. Sağda R3 4,7 kiloohm, LED1 ve Q1 MOSFET seri; MOSFET’in gate’i 3,3 voltluk GPIO kaynağına bağlı, source’u GND’de. Hattın dallandığı yerlerde bağlantı noktaları var.",
+      "note": "Bu sunumdaki direnç sembolü dikdörtgendir (Avrupa/IEC gösterimi). Zikzak çizgi (ABD gösterimi) ile aynı anlama gelir; KiCad’de ikisi de bulunur. Devredeki değerler önceki derslerden alındı (Slayt 14, 17, 37, 39, 76).",
+      "source": "Slayt 71"
+    },
+    {
+      "type": "concept",
+      "title": "Gerçek görünüş: pasif elemanlar",
+      "body": "Pasif elemanlar kart üzerinde böyle görünür. **SMD kodu:** ilk iki rakam değer, üçüncü rakam sıfır sayısıdır. 103 = 10 ve üç sıfır = 10 000 Ω. 472 = 4,7 kΩ. Seramik kondansatörlerde yazı olmadığı için şeritten çıkarınca karıştırma.",
+      "cards": [
+        {
+          "title": "Delikli direnç",
+          "body": "Bej gövde, renk bantları değeri verir. Breadboard’da bunu kullanırsın."
+        },
+        {
+          "title": "SMD direnç",
+          "body": "Siyah yüz, gümüş uçlar. Üstünde kod yazar: 103 = 10 kΩ."
+        },
+        {
+          "title": "Seramik kondansatör",
+          "body": "Kahverengi ya da bej, üstü yazısız. Yönü yoktur."
+        },
+        {
+          "title": "Elektrolitik kondansatör",
+          "body": "Silindir. Şeritli taraf ve kısa bacak eksidir."
+        },
+        {
+          "title": "Güç bobini",
+          "body": "Koyu kare blok. Buck regülatörün yanında durur."
+        }
+      ],
+      "note": "Çizimler ölçekli değildir: 0805 direnç 2 × 1,25 mm, elektrolitik kondansatör ise 5–10 mm çapındadır.",
+      "source": "Slayt 72"
+    },
+    {
+      "type": "concept",
+      "title": "Gerçek görünüş: yarı iletkenlerde yön işareti",
+      "body": "**Kural:** şemadaki sembolün katot çizgisi, parçanın üzerindeki çizgiye ve PCB serigrafisindeki işarete karşılık gelir. Üçü aynı yöne bakmıyorsa parça ters takılmıştır.",
+      "cards": [
+        {
+          "title": "Diyot (SMA)",
+          "body": "Siyah gövde. Açık renkli çizgi katodu gösterir."
+        },
+        {
+          "title": "TVS (SMB)",
+          "body": "Diyota benzer, daha iridir. Çizgili uç yine katottur."
+        },
+        {
+          "title": "LED",
+          "body": "Uzun bacak anot (artı), kısa bacak ve düz kenar katottur."
+        },
+        {
+          "title": "MOSFET (SOT-23)",
+          "body": "Üç bacaklı küçük kılıf. Bacak sırası datasheet’ten okunur."
+        },
+        {
+          "title": "Entegre (SOIC-8)",
+          "body": "Nokta ya da çentik 1 numaralı bacağı gösterir."
+        }
+      ],
+      "note": "SMD LED’lerde katot genellikle alt yüzdeki yeşil işaret ya da köşedeki kesikle gösterilir; üreticiye göre değişir, datasheet’e bak.",
+      "source": "Slayt 73"
+    },
+    {
+      "type": "concept",
+      "title": "Gerçek görünüş: Kart 1’deki büyük parçalar",
+      "body": "**Kılıf boyutları:** 0603 = 1,6 × 0,8 mm, 0805 = 2,0 × 1,25 mm, 1206 = 3,2 × 1,6 mm. İlk kartında elle lehim için 0805 ve üstünü seç.",
+      "cards": [
+        {
+          "title": "Vidalı klemens",
+          "body": "Kablo alttan girer, vida üstten sıkılır. 5,08 mm aralık."
+        },
+        {
+          "title": "SMD sigorta",
+          "body": "Beyaz seramik gövde, gümüş uçlar. Yönü yoktur."
+        },
+        {
+          "title": "ESP32 modülü",
+          "body": "Metal kapak altında işlemci, üstte anten izi, kenarlarda lehim pedleri."
+        },
+        {
+          "title": "Pin başlık",
+          "body": "2,54 mm aralıklı pinler. Programlayıcı ve ölçüm için."
+        }
+      ],
+      "note": "Parçaları sipariş ettiğinde her birini bu slaytlarla karşılaştır ve yön işaretini bul; lehimden önce yapılacak en ucuz kontrol budur. Ayrıntılar parça kütüphanesinde.",
+      "source": "Slayt 74"
+    },
+    {
+      "type": "formula",
+      "title": "Direnç: tek parça, altı farklı görev",
+      "formulas": [
+        {
+          "expr": "I = V / R",
+          "label": "Akım ölçme (şönt)",
+          "desc": "Şönt direncin üzerindeki küçük gerilimden akım hesaplanır."
+        },
+        {
+          "expr": "Vout = VFB × (1 + R1 / R2)",
+          "label": "Geri besleme",
+          "desc": "Regülatörün çıkış gerilimini iki dirençli bölücü ayarlar (Slayt 66)."
+        }
+      ],
+      "table": {
+        "caption": "Direncin görevleri",
+        "headers": [
+          "Görev",
+          "Ne yapar",
+          "Tipik değer",
+          "Karttaki örnek"
+        ],
+        "rows": [
+          [
+            "Akım sınırlama",
+            "LED ya da girişten geçen akımı belirler",
+            "330 Ω – 10 kΩ",
+            "Gösterge LED’i"
+          ],
+          [
+            "Pull-up / pull-down",
+            "Boşta kalan hattı belirli bir seviyede tutar",
+            "10 kΩ",
+            "EN pini, MOSFET gate’i"
+          ],
+          [
+            "Gerilim bölücü",
+            "Gerilimi ölçülebilir seviyeye indirir",
+            "10 – 100 kΩ",
+            "24 V’u ADC ile ölçme"
+          ],
+          [
+            "Seri sönümleme",
+            "Hızlı sinyalde çınlamayı azaltır",
+            "22 – 100 Ω",
+            "Gate direnci, SPI saat hattı"
+          ],
+          [
+            "Akım ölçme (şönt)",
+            "Üzerindeki küçük gerilimden akım hesaplanır",
+            "10 – 100 mΩ",
+            "Yük akımı ölçümü"
+          ],
+          [
+            "Geri besleme",
+            "Regülatörün çıkış gerilimini ayarlar",
+            "10 – 200 kΩ, %1",
+            "Buck’ın FB bölücüsü"
+          ]
+        ]
+      },
+      "body": "Şemada bir direnç gördüğünde önce görevini sor. **Değeri görevini ele verir:** 10 kΩ çoğunlukla pull-up, 100 Ω’un altı sönümleme, miliohm’lar akım ölçümüdür.",
+      "note": "Şönt ve geri besleme dirençlerinde tolerans önemlidir (%1); LED ve pull-up dirençlerinde %5 yeter.",
+      "source": "Slayt 75"
+    },
+    {
+      "type": "formula",
+      "title": "Kondansatörün türü, kullanılacağı yeri belirler",
+      "formulas": [
+        {
+          "expr": "τ = R × C",
+          "label": "Zamanlama",
+          "desc": "Kondansatör bir dirençle birlikte gecikme ya da filtre oluşturur (Ders 2). EN pinindeki 10 kΩ ve 1 µF açılışı geciktirir."
+        }
+      ],
+      "table": {
+        "caption": "Kondansatör türleri",
+        "headers": [
+          "Tür",
+          "Tipik değer",
+          "Nerede kullanılır",
+          "Dikkat"
+        ],
+        "rows": [
+          [
+            "Seramik, küçük",
+            "100 nF",
+            "Dekuplaj: her entegrenin her güç pininin hemen yanında",
+            "Pine ne kadar yakınsa o kadar etkili"
+          ],
+          [
+            "Seramik, büyük",
+            "1 – 22 µF",
+            "Regülatör giriş ve çıkışı, modül beslemesi",
+            "Gerilim arttıkça gerçek kapasitesi düşer"
+          ],
+          [
+            "Seramik, hassas (C0G)",
+            "10 – 33 pF",
+            "Kristal yük kondansatörü, zamanlama",
+            "Değeri sıcaklıkla değişmez"
+          ],
+          [
+            "Elektrolitik",
+            "47 – 1000 µF",
+            "Besleme girişinde enerji deposu, kısa kesintileri köprüleme",
+            "Kutupludur; sıcakta ömrü kısalır"
+          ],
+          [
+            "Polimer / tantal",
+            "10 – 220 µF",
+            "Az yerde büyük kapasite, regülatör çıkışı",
+            "Ters ve aşırı gerilime dayanıksız"
+          ],
+          [
+            "Film",
+            "1 nF – 1 µF",
+            "Şebeke gerilimi, hassas zamanlama, ses",
+            "Büyük ve pahalı"
+          ]
+        ]
+      },
+      "body": "**Özet:** seramik hızlıdır ve entegrelerin ani akımını karşılar; elektrolitik yavaştır ama çok enerji depolar. Besleme girişinde ikisi yan yana durur.",
+      "note": "Kart 1’de dört tür görevin hepsi var: 100 nF dekuplaj, 10–22 µF regülatör çıkışı, 47 µF giriş deposu ve EN pinindeki 1 µF zamanlama.",
+      "source": "Slayt 76"
+    },
+    {
+      "type": "formula",
+      "title": "Diyotlar, MOSFET ve bobin nerede kullanılır",
+      "formulas": [
+        {
+          "expr": "P = VF × I",
+          "label": "Diyot kaybı",
+          "desc": "Ters polarite diyodunda harcanan güç (Slayt 36). SS34’te 0,3 A için 0,4 × 0,3 = 0,12 W."
+        },
+        {
+          "expr": "P = I² × RDS(on)",
+          "label": "MOSFET kaybı",
+          "desc": "Açık MOSFET’in ısıya çevirdiği güç (Slayt 51)."
+        }
+      ],
+      "table": {
+        "caption": "Yarı iletkenler ve bobin",
+        "headers": [
+          "Parça",
+          "Nerede kullanılır",
+          "Karttaki örnek"
+        ],
+        "rows": [
+          [
+            "Schottky diyot",
+            "Ters polarite koruması, serbest geçiş, buck regülatör",
+            "Girişteki SS34"
+          ],
+          [
+            "Sinyal diyodu",
+            "Küçük akımlı kırpma, küçük röle bobini",
+            "1N4148"
+          ],
+          [
+            "Zener",
+            "Giriş pinini sınırlama, basit gerilim referansı",
+            "ADC girişinde 3,3 V Zener"
+          ],
+          [
+            "TVS",
+            "Besleme ve haberleşme hatlarında darbe koruması",
+            "24 V girişte SMBJ33A"
+          ],
+          [
+            "LED",
+            "Durum göstergesi, optokuplörün içinde ışık kaynağı",
+            "PWR ve ERR LED’leri"
+          ],
+          [
+            "N-kanal MOSFET",
+            "Yük anahtarlama, kayıpsız ters polarite koruması",
+            "Çıkış anahtarı"
+          ],
+          [
+            "Güç bobini",
+            "Buck regülatörde enerji depolama",
+            "L1, 10 µH"
+          ],
+          [
+            "Ferrit boncuk",
+            "Yüksek frekanslı gürültüyü besleme hattından süzme",
+            "Analog besleme girişi"
+          ]
+        ]
+      },
+      "note": "Ferrit boncuk şemada bobin gibi çizilir ama görevi farklıdır: enerji depolamaz, gürültüyü ısıya çevirir.",
+      "source": "Slayt 77"
+    },
+    {
+      "type": "formula",
+      "title": "Kart 1’de aynı tür parça farklı işler yapar",
+      "formulas": [
+        {
+          "expr": "Vout = VFB × (1 + R1 / R2)",
+          "label": "FB dirençleri",
+          "desc": "VFB = 0,6 V, R1 = 100 kΩ, R2 = 22,1 kΩ için 0,6 × (1 + 4,52) = 3,31 V (Slayt 66)."
+        }
+      ],
+      "table": {
+        "caption": "Kart 1 parçaları ve görevleri",
+        "headers": [
+          "Parça",
+          "Değer",
+          "Görevi"
+        ],
+        "rows": [
+          [
+            "Giriş kondansatörü",
+            "47 µF elektrolitik",
+            "Enerji deposu: darbeleri ve kısa kesintileri yumuşatır"
+          ],
+          [
+            "Buck çıkış kondansatörü",
+            "22 µF seramik",
+            "Anahtarlama dalgalanmasını süzer"
+          ],
+          [
+            "ESP32 yanındaki kondansatör",
+            "100 nF + 10 µF",
+            "Dekuplaj: WiFi anındaki ani akımı karşılar"
+          ],
+          [
+            "EN pini kondansatörü",
+            "1 µF seramik",
+            "Zamanlama: açılışı geciktirir"
+          ],
+          [
+            "EN pini direnci",
+            "10 kΩ",
+            "Pull-up: pini 3,3 V’ta tutar"
+          ],
+          [
+            "Gate dirençleri",
+            "100 Ω ve 10 kΩ",
+            "Sönümleme ve pull-down"
+          ],
+          [
+            "LED dirençleri",
+            "1 kΩ",
+            "Akım sınırlama"
+          ],
+          [
+            "FB dirençleri",
+            "100 kΩ ve 22,1 kΩ",
+            "Geri besleme: çıkışı 3,3 V’a ayarlar"
+          ]
+        ]
+      },
+      "note": "Kart 1’in şemasını çizerken her parçanın yanına görevini de yazabiliyorsan bu dersin amacına ulaştın.",
+      "source": "Slayt 78"
+    },
+    {
+      "type": "questions",
+      "title": "Kendin çöz: bu parça burada ne iş yapıyor?",
+      "questions": [
+        {
+          "id": "a1-d6-s79-1",
+          "type": "choice",
+          "prompt": "Bir entegrenin güç pininin hemen yanında 100 nF seramik kondansatör var. Görevi nedir?",
+          "options": [
+            "Enerji deposu: kısa kesintileri köprüler",
+            "Dekuplaj: entegrenin ani akım ihtiyacını karşılar, besleme gürültüsünü azaltır",
+            "Zamanlama: açılışı geciktirir",
+            "Kristal yük kondansatörü"
+          ],
+          "correct": 1,
+          "solution": "Dekuplaj: entegrenin ani akım ihtiyacını karşılar, besleme gürültüsünü azaltır.",
+          "hints": [
+            {
+              "text": "Değere ve yerine bak: 100 nF küçük bir seramik ve pinin hemen yanında (Slayt 76, ilk satır)."
+            },
+            {
+              "whenOption": 0,
+              "text": "Enerji deposu büyük kapasite ister (47–1000 µF elektrolitik). 100 nF bunun için çok küçük."
+            },
+            {
+              "whenOption": 2,
+              "text": "Zamanlama kondansatörü bir dirençle birlikte bir pine (EN gibi) bağlanır; burada güç pininin yanında tek başına duruyor."
+            },
+            {
+              "whenOption": 3,
+              "text": "Kristal yük kondansatörleri 10–33 pF’tır (C0G) ve kristalin yanında durur."
+            }
+          ],
+          "source": "Slayt 79"
+        },
+        {
+          "id": "a1-d6-s79-2",
+          "type": "choice",
+          "prompt": "24 V girişinde TVS’den sonra 470 µF elektrolitik kondansatör var. Neden seramik değil?",
+          "options": [
+            "Seramik 24 V’a dayanamaz",
+            "Enerji deposu gerekir; bu kapasite seramikte çok yer tutar ve pahalıdır",
+            "Elektrolitik daha hızlıdır",
+            "Elektrolitik kutupsuz olduğu için ters bağlantıya dayanır"
+          ],
+          "correct": 1,
+          "solution": "Enerji deposu gerekir; bu kapasite seramikte çok yer tutar ve pahalıdır. Yanına 100 nF seramik de konur.",
+          "hints": [
+            {
+              "text": "Görevi düşün: girişte darbeleri ve kısa kesintileri yumuşatan bir enerji deposu (Slayt 76 özet)."
+            },
+            {
+              "whenOption": 0,
+              "text": "Gerilim sınıfı uygun seçilmiş seramikler 24 V’ta kullanılır. Asıl sorun bu kadar büyük kapasitenin seramikte kapladığı yer ve fiyattır."
+            },
+            {
+              "whenOption": 2,
+              "text": "Tersi doğru: seramik hızlıdır, elektrolitik yavaştır ama çok enerji depolar."
+            },
+            {
+              "whenOption": 3,
+              "text": "Elektrolitik kondansatör kutupludur; ters bağlanmaya dayanıksızdır."
+            }
+          ],
+          "source": "Slayt 79"
+        },
+        {
+          "id": "a1-d6-s79-3",
+          "type": "choice",
+          "prompt": "Buton pininden 3,3 V’a 10 kΩ, GND’ye 100 nF bağlı. İkisinin görevi nedir?",
+          "options": [
+            "Direnç akım sınırlama, kondansatör dekuplaj",
+            "Direnç pull-up, kondansatör titreşim filtresi",
+            "Direnç pull-down, kondansatör enerji deposu",
+            "İkisi birlikte gerilim bölücü"
+          ],
+          "correct": 1,
+          "solution": "Direnç pull-up, kondansatör titreşim filtresi (τ = 1 ms).",
+          "hints": [
+            {
+              "text": "Direnç 3,3 V’a bağlı ve 10 kΩ: Slayt 75’e göre bu değer çoğunlukla hangi görevdir? Kondansatör bir pine dirençle birlikte bağlıysa RC oluşturur."
+            },
+            {
+              "whenOption": 0,
+              "text": "Direnç pini 3,3 V’a çekiyor, pinden akım sınırlamıyor; 10 kΩ çoğunlukla pull-up’tır. Kondansatör de bir güç pininde değil, sinyal pininde."
+            },
+            {
+              "whenOption": 2,
+              "text": "Direnç GND’ye değil 3,3 V’a bağlı: pull-down değil pull-up. 100 nF enerji deposu için çok küçük."
+            },
+            {
+              "whenOption": 3,
+              "text": "Bölücü iki direnç ister. Burada direnç ve kondansatör birlikte bir RC filtre oluşturur."
+            }
+          ],
+          "source": "Slayt 79"
+        },
+        {
+          "id": "a1-d6-s79-4",
+          "type": "numeric",
+          "prompt": "Aynı buton devresinde (10 kΩ pull-up, 100 nF) titreşim filtresinin zaman sabiti τ kaç ms’dir?",
+          "answers": [
+            {
+              "label": "τ",
+              "value": 1,
+              "unit": "ms"
+            }
+          ],
+          "solution": "τ = R × C = 10 kΩ × 100 nF = 1 ms.",
+          "hints": [
+            {
+              "text": "τ = R × C. Birim kısayolu: kΩ × µF = ms; 100 nF = 0,1 µF."
+            },
+            {
+              "whenValue": 1000,
+              "text": "Bu µs cinsinden. Cevabı ms olarak gir."
+            },
+            {
+              "whenValue": 0.001,
+              "text": "Bu saniye cinsinden. Cevabı ms olarak gir."
+            },
+            {
+              "whenValue": 10,
+              "text": "100 nF = 0,1 µF; 1 µF değil. 10 × 0,1 = 1."
+            }
+          ],
+          "source": "Slayt 79"
+        }
+      ]
+    },
+    {
+      "type": "concept",
+      "title": "Altı kural şemayı okunur kılar",
+      "body": "Bu kurallar zorunluluk değil, alışkanlıktır; ama herkes bunlara uyduğu için uymayan şema zor okunur. Görevlerde ve ödevde bu altı kuralı uygula.",
+      "cards": [
+        {
+          "title": "1 · Güç yukarıda, GND aşağıda",
+          "body": "Besleme sembolleri yukarıya, GND sembolleri aşağıya bakar. Akım sayfada yukarıdan aşağıya akar."
+        },
+        {
+          "title": "2 · Sinyal soldan sağa",
+          "body": "Girişler solda, çıkışlar sağda. Okuyan kişi devreyi yazı gibi soldan sağa izler."
+        },
+        {
+          "title": "3 · Nokta varsa bağlı",
+          "body": "İki tel bir noktayla birleşiyorsa bağlıdır; noktasız kesişen teller bağlı değildir. Dörtlü kesişim çizme, T biçiminde bağla."
+        },
+        {
+          "title": "4 · Referans ve değer",
+          "body": "Her parçanın yanında adı ve değeri yazar: R1 10 kΩ, C2 100 nF. Değersiz parça bırakma."
+        },
+        {
+          "title": "5 · Uzun tel yerine etiket",
+          "body": "Besleme ve GND için sembol, uzak bağlantılar için hat adı kullan. Sayfayı boydan boya geçen tel çizme."
+        },
+        {
+          "title": "6 · Blok blok çiz",
+          "body": "Besleme, işlemci, çıkış ayrı gruplar olsun ve her grubun üstünde başlığı yazsın."
+        }
+      ],
+      "note": "Laboratuvar da kural 3’e uyar: uçsuz kesişen teller bağlı sayılmaz, bir telin ucu diğerinin üstüne değerse (T) bağlıdır.",
+      "source": "Slayt 80"
+    },
+    {
+      "type": "animation",
+      "title": "Adım 1–2: önce anahtar, sonra ana akım yolu",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V24",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 0,
+            "y": 6,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "LOAD1",
+            "kind": "load",
+            "x": 14,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "R": 220
+            },
+            "label": "YÜK 220 Ω"
+          },
+          {
+            "id": "Q1",
+            "kind": "nmos",
+            "x": 12,
+            "y": 10,
+            "rot": 0,
+            "params": {
+              "Vth": 2,
+              "Rdson": 0.05,
+              "RthJA": 250,
+              "Tamb": 45
+            },
+            "label": "Q1",
+            "pkg": "SOT-23"
+          },
+          {
+            "id": "G4",
+            "kind": "ground",
+            "x": 14,
+            "y": 14,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 14,
+                "y": 6
+              },
+              {
+                "x": 14,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 14,
+                "y": 12
+              },
+              {
+                "x": 14,
+                "y": 14
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a4",
+            "x": 7,
+            "y": -1.5,
+            "text": "+24 V hattı"
+          },
+          {
+            "id": "a5",
+            "x": 16.5,
+            "y": 9,
+            "text": "Drain",
+            "probe": {
+              "component": "Q1",
+              "pin": 1
+            }
+          }
+        ]
+      },
+      "caption": "Q1 sayfanın ortasında, source aşağıda GND’de. Besleme yukarıda, yük drain ile besleme arasında; yol yukarıdan aşağıya düz iner. Kontrol tarafı henüz çizilmedi: gate havada, yük çalışmıyor.",
+      "bullets": [
+        "**Adım 1:** devrenin merkezindeki parçayı (Q1) sayfanın ortasına koy. Source’u aşağıya, GND’ye bağla.",
+        "**Adım 2:** ana akım yolunu çiz: besleme yukarıda, yük drain ile besleme arasında.",
+        "Gate’in havada kalması gerçek devrede tehlikelidir (Slayt 55); bir sonraki adımda R2 bunu çözer."
+      ],
+      "ariaLabel": "Low-side anahtar devresinin ilk iki adımı. Üstte +24 volt hattı, hattan aşağı inen 220 ohmluk yük, yükün altında Q1 MOSFET’in drain ucu, MOSFET’in source ucu aşağıda GND’ye bağlı. Gate ucu henüz bağlı değil; yükten akım geçmiyor.",
+      "note": "Her zaman önce ana akım yolunu (büyük akımın geçtiği yolu) çiz; kontrol tarafı ondan sonra gelir. Yük değeri (220 Ω) Slayt 86’daki deneyden alındı.",
+      "source": "Slayt 81"
+    },
+    {
+      "type": "worked-example",
+      "title": "Low-side anahtar devresini kurallara göre çizmek",
+      "steps": [
+        {
+          "text": "Adım 1: devrenin merkezindeki parçayı (Q1 MOSFET) sayfanın ortasına koy. Source’u aşağıya, GND’ye bağla."
+        },
+        {
+          "text": "Adım 2: ana akım yolunu çiz: besleme (+24 V) yukarıda, yük drain ile besleme arasında. Yol yukarıdan aşağıya düz insin."
+        },
+        {
+          "text": "Adım 3: kontrol sinyali soldan gelir. Gate’e seri R1 (100 Ω), gate’ten GND’ye R2 (10 kΩ). Bağlantı noktasına nokta koy. R1 ile R2 bölücü oluşturur: gate’e kaç volt ulaşır?",
+          "predict": {
+            "label": "Gate gerilimi",
+            "value": 3.27,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Gate gerilimi: 3,3 × 10 / 10,1 = 3,27 V (Slayt 55). Kayıp önemsizdir."
+        },
+        {
+          "text": "Adım 4: koruma diyodunu (D1 SS34) yüke paralel ekle, katot yukarıda (+24 V tarafında). Her parçaya referans ve değer yaz, sinyale anlamlı bir ad ver (OUT1)."
+        },
+        {
+          "text": "Kontrol: her parçanın referansı ve değeri var mı, her bağlantı noktasında nokta var mı, havada kalan uç var mı?"
+        }
+      ],
+      "takeaway": {
+        "title": "Sıra",
+        "body": "Önce ana akım yolu, sonra kontrol tarafı, en son koruma ve etiketler. Bitince üç soruyu sor: referans ve değer, noktalar, havada uç."
+      },
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V24",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 0,
+            "y": 6,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "LOAD1",
+            "kind": "load",
+            "x": 14,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "R": 220
+            },
+            "label": "YÜK 220 Ω"
+          },
+          {
+            "id": "GPIO",
+            "kind": "vsource",
+            "x": 2,
+            "y": 10,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "GPIO 3,3 V"
+          },
+          {
+            "id": "G2",
+            "kind": "ground",
+            "x": 2,
+            "y": 16,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "Q1",
+            "kind": "nmos",
+            "x": 12,
+            "y": 10,
+            "rot": 0,
+            "params": {
+              "Vth": 2,
+              "Rdson": 0.05,
+              "RthJA": 250,
+              "Tamb": 45
+            },
+            "label": "Q1",
+            "pkg": "SOT-23"
+          },
+          {
+            "id": "G4",
+            "kind": "ground",
+            "x": 14,
+            "y": 14,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 10,
+            "rot": 0,
+            "params": {
+              "R": 100
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 11,
+            "y": 12,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G3",
+            "kind": "ground",
+            "x": 11,
+            "y": 18,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "D1",
+            "kind": "schottky",
+            "x": 18,
+            "y": 6,
+            "rot": 270,
+            "params": {
+              "Vf": 0.4,
+              "Imax": 3,
+              "Vrrm": 40
+            },
+            "label": "D1"
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 2,
+                "y": 14
+              },
+              {
+                "x": 2,
+                "y": 16
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 14,
+                "y": 6
+              },
+              {
+                "x": 14,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 14,
+                "y": 12
+              },
+              {
+                "x": 14,
+                "y": 14
+              }
+            ]
+          },
+          {
+            "id": "w6",
+            "points": [
+              {
+                "x": 2,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "w7",
+            "points": [
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 12,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "w8",
+            "points": [
+              {
+                "x": 11,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 12
+              }
+            ]
+          },
+          {
+            "id": "w9",
+            "points": [
+              {
+                "x": 11,
+                "y": 16
+              },
+              {
+                "x": 11,
+                "y": 18
+              }
+            ]
+          },
+          {
+            "id": "w10",
+            "points": [
+              {
+                "x": 18,
+                "y": 2
+              },
+              {
+                "x": 18,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w11",
+            "points": [
+              {
+                "x": 18,
+                "y": 6
+              },
+              {
+                "x": 18,
+                "y": 7
+              },
+              {
+                "x": 14,
+                "y": 7
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a2",
+            "x": 4,
+            "y": 8.5,
+            "text": "OUT1"
+          },
+          {
+            "id": "a3",
+            "x": 11,
+            "y": 8.5,
+            "text": "Gate",
+            "probe": {
+              "component": "Q1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a4",
+            "x": 7,
+            "y": -1.5,
+            "text": "+24 V hattı"
+          },
+          {
+            "id": "a5",
+            "x": 16.5,
+            "y": 9,
+            "text": "Drain",
+            "probe": {
+              "component": "Q1",
+              "pin": 1
+            }
+          }
+        ]
+      },
+      "note": "Devre çizimi Slayt 82’nin son halidir. MOSFET değerleri (RDS(on) 50 mΩ, SOT-23) Ders 4’ten (Slayt 52) alındı.",
+      "source": "Slayt 81–82"
+    },
+    {
+      "type": "animation",
+      "title": "Adım 3–4 sonucu: işlemci pini yükü açıp kapatıyor",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V24",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "+24 V"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 0,
+            "y": 6,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "LOAD1",
+            "kind": "load",
+            "x": 14,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "R": 220
+            },
+            "label": "YÜK 220 Ω"
+          },
+          {
+            "id": "GPIO",
+            "kind": "vsource",
+            "x": -2,
+            "y": 10,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "GPIO 3,3 V"
+          },
+          {
+            "id": "G2",
+            "kind": "ground",
+            "x": -2,
+            "y": 16,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "Q1",
+            "kind": "nmos",
+            "x": 12,
+            "y": 10,
+            "rot": 0,
+            "params": {
+              "Vth": 2,
+              "Rdson": 0.05,
+              "RthJA": 250,
+              "Tamb": 45
+            },
+            "label": "Q1",
+            "pkg": "SOT-23"
+          },
+          {
+            "id": "G4",
+            "kind": "ground",
+            "x": 14,
+            "y": 14,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 10,
+            "rot": 0,
+            "params": {
+              "R": 100
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 11,
+            "y": 12,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G3",
+            "kind": "ground",
+            "x": 11,
+            "y": 18,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "D1",
+            "kind": "schottky",
+            "x": 18,
+            "y": 6,
+            "rot": 270,
+            "params": {
+              "Vf": 0.4,
+              "Imax": 3,
+              "Vrrm": 40
+            },
+            "label": "D1"
+          },
+          {
+            "id": "S1",
+            "kind": "switch",
+            "x": 1,
+            "y": 10,
+            "rot": 0,
+            "params": {
+              "closed": 1
+            },
+            "label": "S1"
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 14,
+                "y": 6
+              },
+              {
+                "x": 14,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 14,
+                "y": 12
+              },
+              {
+                "x": 14,
+                "y": 14
+              }
+            ]
+          },
+          {
+            "id": "w7",
+            "points": [
+              {
+                "x": 10,
+                "y": 10
+              },
+              {
+                "x": 12,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "w8",
+            "points": [
+              {
+                "x": 11,
+                "y": 10
+              },
+              {
+                "x": 11,
+                "y": 12
+              }
+            ]
+          },
+          {
+            "id": "w9",
+            "points": [
+              {
+                "x": 11,
+                "y": 16
+              },
+              {
+                "x": 11,
+                "y": 18
+              }
+            ]
+          },
+          {
+            "id": "w10",
+            "points": [
+              {
+                "x": 18,
+                "y": 2
+              },
+              {
+                "x": 18,
+                "y": 0
+              },
+              {
+                "x": 14,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w11",
+            "points": [
+              {
+                "x": 18,
+                "y": 6
+              },
+              {
+                "x": 18,
+                "y": 7
+              },
+              {
+                "x": 14,
+                "y": 7
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": -2,
+                "y": 14
+              },
+              {
+                "x": -2,
+                "y": 16
+              }
+            ]
+          },
+          {
+            "id": "w6",
+            "points": [
+              {
+                "x": -2,
+                "y": 10
+              },
+              {
+                "x": 1,
+                "y": 10
+              }
+            ]
+          },
+          {
+            "id": "w6b",
+            "points": [
+              {
+                "x": 5,
+                "y": 10
+              },
+              {
+                "x": 6,
+                "y": 10
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a3",
+            "x": 11,
+            "y": 8.5,
+            "text": "Gate",
+            "probe": {
+              "component": "Q1",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a4",
+            "x": 7,
+            "y": -1.5,
+            "text": "+24 V hattı"
+          },
+          {
+            "id": "a5",
+            "x": 16.5,
+            "y": 9,
+            "text": "Drain",
+            "probe": {
+              "component": "Q1",
+              "pin": 1
+            }
+          },
+          {
+            "id": "a2",
+            "x": 3,
+            "y": 8.5,
+            "text": "İşlemci pini"
+          }
+        ]
+      },
+      "caption": "S1 işlemci pinini temsil ediyor. S1’e tıkla: kapalıyken gate 3,27 V’ta, MOSFET açık ve yükten akım geçer; açıkken R2 gate’i GND’ye çeker ve yük kapanır. D1 normal çalışmada ters yönde kalır, akım geçirmez.",
+      "bullets": [
+        "R1 (100 Ω): gate’e seri; çınlamayı ve pinden çekilen ani akımı sınırlar.",
+        "R2 (10 kΩ): gate’i GND’ye çeker; pin havadayken yük kapalı kalır.",
+        "D1 (SS34): yüke paralel, katodu +24 V’ta. Endüktif yük kapanırken akıma yol verir (Ders 3)."
+      ],
+      "interactive": [
+        "S1"
+      ],
+      "ariaLabel": "Tamamlanmış low-side anahtar devresi. İşlemci pini 3,3 volt kaynak ve S1 anahtarıyla gösterilmiş; S1’den sonra 100 ohm R1 gate’e gider, gate ile GND arasında 10 kiloohm R2 var. Q1’in drain’i ile +24 volt hattı arasında 220 ohmluk yük ve ona paralel, katodu +24 voltta olan D1 SS34 diyodu var. S1 kapalıyken yükten akım geçer, açıkken geçmez.",
+      "source": "Slayt 82"
+    },
+    {
+      "type": "concept",
+      "title": "Hazır bir şemayı dört soruyla oku",
+      "body": "**Alıştırma:** bir ESP32 geliştirme kartının şemasını indir ve bu dört soruyu sor. Görevini açıklayamadığın her parçayı işaretle.",
+      "cards": [
+        {
+          "title": "1 · Besleme nereden giriyor?",
+          "body": "Giriş konnektörünü ve besleme sembollerini bul. Kaç farklı gerilim var: 24 V, 5 V, 3,3 V?"
+        },
+        {
+          "title": "2 · GND’ler nerede?",
+          "body": "Her bloğun GND’ye nasıl döndüğünü izle. Birden fazla GND sembolü varsa (güç, analog) nedenini sor."
+        },
+        {
+          "title": "3 · Sinyal hangi yoldan gidiyor?",
+          "body": "Bir girişten başla, hat adlarını takip ederek çıkışa kadar git."
+        },
+        {
+          "title": "4 · Bu parça ne işe yarıyor?",
+          "body": "Her direnç ve kondansatör için sor: akım mı sınırlıyor, pull-up mı, filtre mi, dekuplaj mı?"
+        }
+      ],
+      "note": "İyi şemalar okuyarak çizmeyi öğrenmenin en hızlı yoludur. Üreticilerin geliştirme kartı şemaları ücretsiz ve güvenilir örneklerdir.",
+      "source": "Slayt 83"
+    },
+    {
+      "type": "concept",
+      "title": "Kendin çiz: üç devre",
+      "body": "Üç devreyi kâğıda çiz, sonra laboratuvarda kur. Altı kuralı uygula: güç yukarıda, sinyal soldan sağa, noktalar, referans ve değerler.",
+      "cards": [
+        {
+          "title": "1 · LED göstergesi",
+          "body": "3,3 V’tan beslenen, işlemci pininin sürdüğü bir LED. Direnç değerini hesapla ve yanına yaz."
+        },
+        {
+          "title": "2 · 24 V ölçüm girişi",
+          "body": "24 V’u ADC’ye indiren bölücü, çıkışında 3,3 V Zener ve 100 nF filtre kondansatörü."
+        },
+        {
+          "title": "3 · Röle sürücü",
+          "body": "24 V’luk röleyi süren low-side MOSFET devresi: gate dirençleri, serbest geçiş diyodu ve hat adlarıyla."
+        }
+      ],
+      "note": "Bu üç devre Kart 1’in ve mosfet kartının yapı taşlarıdır; KiCad’de aynılarını çizeceksin.",
+      "source": "Slayt 84"
+    },
+    {
+      "type": "circuit-task",
+      "title": "Devre görevleri",
+      "taskIds": [
+        "a1-d6-kur-low-side",
+        "a1-d6-kur-olcum-girisi",
+        "a1-d6-tasarla-led-gosterge",
+        "a1-d6-tasarla-role-surucu",
+        "a1-d6-hata-diyot-ters"
+      ]
+    },
+    {
+      "type": "realworld",
+      "title": "Kâğıtta: çiz ve oku",
+      "experimentIds": [
+        "a1-d6-odev",
+        "a1-d6-sema-okuma"
+      ]
+    }
+  ]
+}

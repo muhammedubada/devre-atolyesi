@@ -1,0 +1,23 @@
+{
+  "id": "vidali-klemens",
+  "name": "Vidalı klemens",
+  "category": "baglanti",
+  "symbolNote": "Konnektör sembolü. Referans harfi J.",
+  "realLook": "Kablo alttan girer, vida üstten sıkılır.",
+  "uses": [
+    {
+      "task": "Güç girişi ve çıkış",
+      "detail": "Pano kablosu doğrudan girer",
+      "typical": "2’li, 5,08 mm",
+      "example": "Kart 1 giriş ve çıkış klemensleri"
+    }
+  ],
+  "typicalValues": [
+    "5,08 mm aralık"
+  ],
+  "notes": [
+    "Serigrafide artı ve eksi işaretli olsun.",
+    "Giriş klemensi bir kenarda, çıkış klemensi karşı kenarda."
+  ],
+  "source": "Slayt 74, Slayt 93, Slayt 95, Slayt 96"
+}

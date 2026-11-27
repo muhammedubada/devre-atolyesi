@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import s from './screens.module.css';
-import { Card, ProgressBar, Button, Eyebrow, Badge } from '@/ui';
+import { Card, ProgressBar, LinkButton, Eyebrow, Badge } from '@/ui';
 import { useProgress } from '@/store/progress';
 import { goalStats, nextLesson, lessonStatus } from '@/store/selectors';
 import { roadmap, lessonsOfStage } from '@/content';
@@ -41,8 +41,8 @@ export function HomeScreen() {
             <p>Aşama 1'in bütün dersleri bitti. Pratik ve Kart 1 sırada.</p>
           )}
           <div className={s.row}>
-            {p.last && <Link to={p.last.path}><Button variant="primary">Devam et</Button></Link>}
-            {next && (!p.last || !p.last.path.endsWith(next.id)) && <Link to={`/ders/${next.id}`}><Button variant={p.last ? 'default' : 'primary'}>{p.last ? `Sıradaki: ${next.title}` : 'Başla'}</Button></Link>}
+            {p.last && <LinkButton to={p.last.path} variant="primary">Devam et</LinkButton>}
+            {next && (!p.last || !p.last.path.endsWith(next.id)) && <LinkButton to={`/ders/${next.id}`} variant={p.last ? 'default' : 'primary'}>{p.last ? `Sıradaki: ${next.title}` : 'Başla'}</LinkButton>}
           </div>
         </Card>
         <Card eyebrow="Genel ilerleme" title={<span className={s.stat}>{stats.done}<span className={s.muted}> / {stats.total} hedef</span></span>}>

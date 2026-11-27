@@ -1,5 +1,6 @@
 /** Ortak arayüz bileşenleri. Bütün modüller bunları kullanır; yeni temel bileşen gerekirse orkestratöre bildirin. */
 import { useId, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { Link, type LinkProps } from 'react-router-dom';
 import s from './ui.module.css';
 import { parseNum, fmtNum } from '@/i18n';
 
@@ -7,6 +8,11 @@ const cx = (...c: (string | false | undefined | null)[]) => c.filter(Boolean).jo
 
 export function Button({ variant = 'default', size, className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'default' | 'primary' | 'ghost' | 'danger'; size?: 'sm' }) {
   return <button type="button" {...rest} className={cx(s.btn, variant !== 'default' && s[variant], size === 'sm' && s.sm, className)} />;
+}
+
+/** Bağlantı görünümlü düğme yerine düğme görünümlü bağlantı (Link içinde Button kullanmayın) */
+export function LinkButton({ variant = 'default', size, className, ...rest }: LinkProps & { variant?: 'default' | 'primary' | 'ghost' | 'danger'; size?: 'sm' }) {
+  return <Link {...rest} className={cx(s.btn, variant !== 'default' && s[variant], size === 'sm' && s.sm, className)} />;
 }
 
 export function Card({ title, eyebrow, actions, children, className, as: As = 'section' }: { title?: ReactNode; eyebrow?: ReactNode; actions?: ReactNode; children?: ReactNode; className?: string; as?: 'section' | 'div' | 'article' }) {

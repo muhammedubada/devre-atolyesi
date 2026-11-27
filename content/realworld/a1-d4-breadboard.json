@@ -5,6 +5,7 @@
   "title": "Breadboard’da MOSFET ile 24 V’luk yük sür",
   "summary": "Low-side anahtarı masada kur, yükü 3,3 V’luk gate sinyaliyle aç ve kapat. Yük çalışırken drain–source gerilimini ölç ve I × RDS(on) hesabınla karşılaştır. Devre çalışıp ölçüm hesapla uyuşuyorsa Pratik bölümündeki “Breadboard’da MOSFET ile 24 V’luk bir yükü sürdüm” hedefini işaretle.",
   "goalIds": [
+    "a1-h4",
     "a1-h6"
   ],
   "materials": [

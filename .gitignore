@@ -5,3 +5,4 @@ test-results
 playwright-report
 *.local
 demo-artifact
+*.tsbuildinfo

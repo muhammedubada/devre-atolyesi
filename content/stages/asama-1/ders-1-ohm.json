@@ -2362,6 +2362,7 @@
             {
               "label": "Toplam akım",
               "value": 141,
+              "tolerance": 0.01,
               "unit": "mA"
             }
           ],

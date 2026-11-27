@@ -1,7 +1,7 @@
 /** Türetilmiş ilerleme hesapları. Ders "bitti" kuralı burada tek yerde tanımlıdır. */
 import type { Lesson } from '@/schema/content';
 import type { ProgressData } from './progress';
-import { allGoals, roadmap, lessons } from '@/content';
+import { allGoals, roadmap, lessons, experimentById } from '@/content';
 
 export interface LessonStatus {
   questionsTotal: number;
@@ -16,6 +16,20 @@ export interface LessonStatus {
   ratio: number;
 }
 
+/**
+ * Deney tamam sayılır: en az bir ölçüm değeri girilmiş bir kayıt varsa.
+ * Ölçüm alanı olmayan deneylerde (ör. Gerber yükleme) kontrol listesinin tamamı işaretlenmiş bir kayıt yeterlidir.
+ * Yalnızca not ya da fotoğraf içeren kayıt deneyi bitirmez.
+ */
+export function experimentDone(id: string, measurements: ProgressData['measurements']): boolean {
+  const exp = experimentById(id);
+  const recs = measurements.filter((m) => m.experimentId === id);
+  if (!exp) return recs.length > 0;
+  if (exp.measurements.length > 0) return recs.some((m) => Object.values(m.values).some((v) => typeof v === 'number' && Number.isFinite(v)));
+  const n = exp.checklist?.length ?? 0;
+  return recs.some((m) => n === 0 || exp.checklist!.every((c) => m.checklist?.[c] === true));
+}
+
 export function lessonStatus(lesson: Lesson, p: Pick<ProgressData, 'lessons' | 'tasks' | 'measurements'>): LessonStatus {
   const ls = p.lessons[lesson.id];
   const qs = lesson.sections.flatMap((s) => (s.type === 'questions' ? s.questions : []));
@@ -23,7 +37,7 @@ export function lessonStatus(lesson: Lesson, p: Pick<ProgressData, 'lessons' | '
   const expIds = lesson.sections.flatMap((s) => (s.type === 'realworld' ? s.experimentIds : []));
   const questionsCorrect = qs.filter((q) => ls?.questions[q.id]?.correct).length;
   const tasksDone = taskIds.filter((id) => p.tasks[id]?.done).length;
-  const experimentsDone = expIds.filter((id) => p.measurements.some((m) => m.experimentId === id)).length;
+  const experimentsDone = expIds.filter((id) => experimentDone(id, p.measurements)).length;
   const total = qs.length + taskIds.length + expIds.length;
   const done = questionsCorrect + tasksDone + experimentsDone;
   return {

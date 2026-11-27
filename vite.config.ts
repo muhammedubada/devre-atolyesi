@@ -16,7 +16,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Devre Atölyesi',
         short_name: 'Devre Atölyesi',
@@ -26,9 +26,14 @@ export default defineConfig({
         background_color: '#14171a',
         display: 'standalone',
         start_url: './',
-        icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+        ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,woff,woff2,json}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,json}', 'assets/*-latin-*.woff2', 'assets/*-latin-ext-*.woff2'] },
     }),
   ],
   test: {

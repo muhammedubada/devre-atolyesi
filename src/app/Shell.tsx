@@ -34,7 +34,7 @@ export function Shell() {
   const [open, setOpen] = useState(false);
   return (
     <div className={s.app}>
-      <a href="#main" className="visually-hidden">İçeriğe geç</a>
+      <a href="#main" className="skip-link" onClick={(e) => { e.preventDefault(); const m = document.getElementById('main'); m?.focus(); m?.scrollIntoView(); }}>İçeriğe geç</a>
       <aside className={s.side}>
         <Link to="/" className={s.brand}><Logo /> {t('app.name')}</Link>
         <NavItems />
@@ -46,7 +46,7 @@ export function Shell() {
           <Link to="/" className={s.brand} style={{ padding: 0 }}><Logo /> {t('app.name')}</Link>
           <Button variant="ghost" aria-label="Menüyü aç" onClick={() => setOpen(true)}><span style={{ width: 22, display: 'inline-flex' }}><IconMenu /></span></Button>
         </header>
-        <main id="main" className={s.content}>
+        <main id="main" tabIndex={-1} className={s.content}>
           <Outlet />
         </main>
         <nav className={s.tabbar} aria-label="Alt menü">

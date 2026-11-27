@@ -326,6 +326,9 @@ function ExperimentPage({ exp }: { exp: Experiment }) {
                   <span className="num">{summary.filled}/{exp.measurements.length}</span> ölçüm girildi
                   {summary.filled > 0 && (summary.out === 0 ? ' · hepsi aralık içinde' : ` · ${summary.out} tanesi aralık dışında`)}
                 </span>
+                {exp.measurements.length > 0 && summary.filled === 0 && canSave && (
+                  <span className={s.muted}>Not olarak kaydedilir; deneyin tamamlanması için en az bir ölçüm gir.</span>
+                )}
               </div>
             </div>
           </Card>

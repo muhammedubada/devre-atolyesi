@@ -107,3 +107,5 @@
   .drawerPanel .active::before { inset-inline-start: calc(-1 * var(--space-3)); }
 }
 @media (min-width: 821px) { .tabbar, .drawer { display: none; } }
+.navGroup { margin-block: var(--space-3) var(--space-1); padding-inline: var(--space-3); font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.topActions { display: flex; align-items: center; gap: var(--space-1); }

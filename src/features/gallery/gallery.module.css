@@ -1,0 +1,17 @@
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-4); }
+.grid > li { min-width: 0; display: flex; }
+.card { flex: 1; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-3); overflow: hidden; box-shadow: var(--shadow); min-width: 0; }
+.preview { border-bottom: 1px solid var(--border); background: var(--surface-2); height: 180px; overflow: hidden; }
+/* Önizlemede yalnızca şema: simülasyon notları (SimNotes) kartı uzatmasın; uyarı rozetleri şemada kalır */
+.preview figure { margin: 0; }
+.placeholder { height: 180px; }
+.body { padding: var(--space-3) var(--space-4) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); flex: 1; min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; justify-content: space-between; }
+.kind { font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); }
+.title { font-size: var(--fs-md); margin: 0; overflow-wrap: anywhere; }
+.lesson { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.caption {
+  margin: 0; font-size: var(--fs-sm); color: var(--ink-3);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.actions { margin-top: auto; padding-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }

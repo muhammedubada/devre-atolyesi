@@ -6,6 +6,7 @@ import { IconHome, IconMap, IconBook, IconLab, IconTask, IconBench, IconParts, I
 import { Button } from '@/ui';
 import { useProgress } from '@/store/progress';
 import { goalStats } from '@/store/selectors';
+import { featureNav, FeatureGlobals, OpenPaletteButton } from '@/features';
 
 const NAV = [
   { to: '/', key: 'nav.home', Icon: IconHome, end: true },
@@ -28,6 +29,12 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
       {NAV.map(({ to, key, Icon, end }) => (
         <NavLink key={to} to={to} end={end} onClick={onNavigate} className={linkCls}>
           <span className={s.linkIcon}><Icon /></span> {t(key)}
+        </NavLink>
+      ))}
+      <div className={s.navGroup} aria-hidden="true">Çalışma araçları</div>
+      {featureNav.map(({ to, label, icon }) => (
+        <NavLink key={to} to={to} onClick={onNavigate} className={linkCls}>
+          <span className={s.linkIcon}>{icon}</span> {label}
         </NavLink>
       ))}
     </nav>
@@ -71,6 +78,7 @@ export function Shell() {
       <div className={s.backdrop} aria-hidden="true" />
       <aside className={s.side}>
         <Brand />
+        <OpenPaletteButton />
         <NavItems />
         <div className={s.spacer} />
         <SideMeter />
@@ -79,7 +87,10 @@ export function Shell() {
       <div className={s.main}>
         <header className={s.topbar}>
           <Brand compact />
-          <Button variant="ghost" aria-label="Menüyü aç" className={s.menuBtn} onClick={() => setOpen(true)}><span className={s.menuIcon}><IconMenu /></span></Button>
+          <div className={s.topActions}>
+            <OpenPaletteButton compact />
+            <Button variant="ghost" aria-label="Menüyü aç" className={s.menuBtn} onClick={() => setOpen(true)}><span className={s.menuIcon}><IconMenu /></span></Button>
+          </div>
         </header>
         <main id="main" tabIndex={-1} className={s.content}>
           <Outlet />
@@ -92,6 +103,7 @@ export function Shell() {
           ))}
         </nav>
       </div>
+      <FeatureGlobals />
       {open && (
         <div className={s.drawer} onClick={() => setOpen(false)}>
           <div className={s.drawerPanel} role="dialog" aria-modal="true" aria-label="Menü" onClick={(e) => e.stopPropagation()}>

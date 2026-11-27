@@ -1,0 +1,74 @@
+.backdrop {
+  position: fixed; inset: 0; z-index: 50;
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: min(12vh, 96px) var(--space-4) var(--space-4);
+}
+.dialog {
+  width: min(640px, 100%); max-height: min(560px, 80vh);
+  display: flex; flex-direction: column;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-3);
+  box-shadow: var(--shadow); overflow: hidden;
+  animation: pop var(--dur) var(--ease);
+}
+@keyframes pop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.searchRow { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+.searchIcon { display: inline-flex; color: var(--ink-3); flex: none; }
+.input {
+  flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink);
+  font: inherit; font-size: var(--fs-lg); padding: var(--space-2) 0;
+}
+.input:focus { outline: none; }
+.input::placeholder { color: var(--ink-3); }
+.searchRow:focus-within { box-shadow: inset 0 -2px 0 var(--focus); }
+.close { flex: none; border: 0; background: transparent; padding: var(--space-1); cursor: pointer; color: var(--ink-3); border-radius: var(--radius-1); min-height: 32px; }
+.close:hover { color: var(--ink); }
+
+kbd, .trigKbd {
+  font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1;
+  padding: 3px 5px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: var(--radius-1);
+  background: var(--surface-2); color: var(--ink-2);
+}
+
+.groupLabel { padding: var(--space-2) var(--space-4) 0; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 600; }
+
+.list { list-style: none; margin: 0; padding: var(--space-1) var(--space-2) var(--space-2); overflow-y: auto; overscroll-behavior: contain; flex: 1; }
+.option {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-2); cursor: pointer;
+  border-inline-start: 3px solid transparent;
+}
+.optionActive { background: var(--accent-soft); border-inline-start-color: var(--accent); }
+.optMain { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.optTitle { font-weight: 500; overflow-wrap: anywhere; }
+.optSub { font-size: var(--fs-sm); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kind { flex: none; font-size: var(--fs-xs); color: var(--ink-2); border: 1px solid var(--border); border-radius: 999px; padding: 1px var(--space-2); background: var(--surface); }
+.none { padding: var(--space-4); margin: 0; color: var(--ink-2); }
+
+.foot { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-top: 1px solid var(--border); background: var(--surface-2); font-size: var(--fs-xs); color: var(--ink-3); }
+.footRight { margin-inline-start: auto; }
+@media (max-width: 520px) {
+  .backdrop { padding: var(--space-2); align-items: stretch; }
+  .dialog { max-height: none; height: 100%; }
+  .foot span:not(.footRight) { display: none; }
+  .footRight { margin-inline-start: 0; }
+}
+
+/* Açma düğmesi */
+.trig {
+  display: inline-flex; align-items: center; gap: var(--space-2); width: 100%;
+  padding: var(--space-2) var(--space-3); min-height: 38px;
+  background: var(--surface-2); color: var(--ink-2);
+  border: 1px solid var(--border); border-radius: var(--radius-2);
+  font: inherit; font-size: var(--fs-sm); cursor: pointer; text-align: start;
+}
+.trig:hover { color: var(--ink); border-color: var(--border-strong); }
+.trigText { flex: 1; }
+.trigCompact {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  background: transparent; color: var(--ink); border: 0; border-radius: var(--radius-2); cursor: pointer;
+}
+.trigCompact:hover { background: var(--surface-2); }
+.trig svg, .trigCompact svg { width: 18px; height: 18px; flex: none; }

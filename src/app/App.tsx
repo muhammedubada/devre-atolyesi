@@ -14,6 +14,7 @@ import { PartsScreen } from '@/parts/PartsScreen';
 import { ToolsScreen } from '@/tools/ToolsScreen';
 import { JournalScreen } from '@/journal/JournalScreen';
 import { useProgress } from '@/store/progress';
+import { featureRoutes } from '@/features';
 
 function ThemeSync() {
   const { theme, reducedMotion } = useProgress((s) => s.settings);
@@ -52,6 +53,7 @@ export function App() {
           <Route path="araclar" element={<ToolsScreen />} />
           <Route path="gunluk" element={<JournalScreen />} />
           <Route path="ayarlar" element={<SettingsScreen />} />
+          {featureRoutes.map((r) => <Route key={r.path} path={r.path} element={r.element} />)}
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -90,6 +90,7 @@ const Slider = z.object({
   component: z.string(),         // devredeki parça id
   param: z.string(),             // "R", "V", "C" ...
   label: z.string(),
+  /** min, max, step, snap: SI değil, `unit` ile verilen gösterim biriminde */
   min: z.number(),
   max: z.number(),
   step: z.number().optional(),
@@ -108,7 +109,7 @@ const Readout = z.object({
     z.object({ type: z.literal('element'), component: z.string(), field: z.enum(['i', 'v', 'p']) }),
   ]),
   unit: z.string(),
-  /** Sınır aşılınca uyarı (ör. ADC 3,3 V) */
+  /** Sınır aşılınca uyarı (ör. ADC 3,3 V); gösterim biriminde */
   warnAbove: z.number().optional(),
   warnText: z.string().optional(),
 });
@@ -259,6 +260,20 @@ export const Check = z.discriminatedUnion('type', [
     b: z.object({ target: Selector, pin: z.number().int() }).optional(),
     min: z.number().optional(),
     max: z.number().optional(),
+    message: z.string(),
+  }),
+  /** Eleman durumu: ör. allowed ['ok'] → "sınırda" uyarısı da kabul edilmez (Slayt 8: güç ≤ kılıf sınırının yarısı) */
+  z.object({
+    type: z.literal('status'),
+    target: Selector,
+    allowed: z.array(z.enum(['ok', 'warning', 'burnt'])).min(1),
+    message: z.string(),
+  }),
+  /** Kılıf kontrolü (PlacedComponent.pkg) */
+  z.object({
+    type: z.literal('pkg'),
+    target: Selector,
+    oneOf: z.array(z.string()).min(1),
     message: z.string(),
   }),
   /** İki parçanın belirtilen pinleri aynı düğümde mi */

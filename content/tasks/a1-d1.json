@@ -1,0 +1,956 @@
+[
+  {
+    "id": "a1-d1-kur-cevre",
+    "lessonId": "a1-d1",
+    "type": "build",
+    "title": "İlk çevre: 24 V ve 10 kΩ",
+    "brief": "Slayt 6’daki kapalı çevreyi kur: kaynağın artı ucundan dirence, dirençten GND üzerinden eksi uca.",
+    "requirements": [
+      "R1 = 10 kΩ direnç, 0805 kılıf",
+      "Akım kaynağın artı ucundan çıkıp dirençten geçsin",
+      "Kaynağın eksi ucu GND’ye bağlı olsun (dönüş yolu)",
+      "Devreden 2,4 mA geçsin"
+    ],
+    "hints": [
+      "Direnci dikey koy: üst ucu kaynağın artı ucuna, alt ucu GND hattına.",
+      "Kaynağın eksi ucunu da GND’ye bağlamayı unutma; dönüş yolu olmadan akım akmaz.",
+      "Değer: 10 kΩ = 10 000 Ω."
+    ],
+    "source": "Slayt 6",
+    "reference": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "V1"
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 8,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "R": 10000
+          },
+          "label": "R1",
+          "pkg": "0805"
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 4,
+          "y": 6,
+          "rot": 0,
+          "params": {}
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 8,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 8,
+              "y": 6
+            },
+            {
+              "x": 8,
+              "y": 4
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 4,
+          "y": -1,
+          "text": "I = 2,4 mA"
+        },
+        {
+          "id": "a2",
+          "x": 4,
+          "y": 7.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "V1",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 4,
+          "y": 6,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [],
+      "annotations": [
+        {
+          "id": "a2",
+          "x": 4,
+          "y": 7.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "palette": [
+      "resistor"
+    ],
+    "scenarios": [
+      {
+        "name": "Normal: 24 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: kapalı bir çevre var mı, GND bağlı mı?"
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 1,
+            "max": 1,
+            "message": "Devrede tek bir direnç olmalı."
+          },
+          {
+            "type": "connected",
+            "a": {
+              "target": {
+                "id": "V1"
+              },
+              "pin": 1
+            },
+            "b": {
+              "target": {
+                "id": "G1"
+              },
+              "pin": 0
+            },
+            "expect": true,
+            "message": "Kaynağın eksi ucu GND’ye bağlı değil: dönüş yolu eksik."
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "resistor"
+            },
+            "field": "i",
+            "abs": true,
+            "min": 0.002328,
+            "max": 0.002472,
+            "message": "Dirençten geçen akım 2,4 mA (±%3) olmalı. Direnç değerini ve bağlantıları kontrol et."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var."
+          }
+        ]
+      }
+    ],
+    "explanation": "I = V / R = 24 V / 10 kΩ = 2,4 mA. Kaynaktan çıkan akım dirençten geçip GND üzerinden eksi uca döner; seri devrede her noktadan aynı 2,4 mA geçer. Dirençteki güç 57,6 mW, 0805’in sınırının (125 mW) yarısından az."
+  },
+  {
+    "id": "a1-d1-kur-bolucu",
+    "lessonId": "a1-d1",
+    "type": "build",
+    "title": "Bölücü: 24 V’u ADC’ye indir",
+    "brief": "Slayt 16’daki bölücüyü kur ve çıkışını ADC girişine (voltmetre) bağla.",
+    "requirements": [
+      "R1 = 68 kΩ üstte, kaynağın artı ucuna",
+      "R2 = 10 kΩ altta, GND’ye",
+      "R1 ile R2’nin birleştiği nokta (Vout) ADC’nin artı ucuna",
+      "Vout = 3,08 V"
+    ],
+    "hints": [
+      "İki direnç seri: kaynak artı → R1 → Vout → R2 → GND.",
+      "ADC’nin (voltmetrenin) eksi ucu da GND’ye bağlanmalı.",
+      "Büyük direnç üstte: çıkış, alttaki direncin payıdır."
+    ],
+    "source": "Slayt 16",
+    "reference": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "V1"
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 6,
+          "y": 0,
+          "rot": 90,
+          "params": {
+            "R": 68000
+          },
+          "label": "R1",
+          "pkg": "0805"
+        },
+        {
+          "id": "R2",
+          "kind": "resistor",
+          "x": 6,
+          "y": 8,
+          "rot": 90,
+          "params": {
+            "R": 10000
+          },
+          "label": "R2",
+          "pkg": "0805"
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 3,
+          "y": 14,
+          "rot": 0,
+          "params": {}
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 16,
+          "y": 8,
+          "rot": 90,
+          "params": {},
+          "label": "ADC (Vout)"
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 6,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 6,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "points": [
+            {
+              "x": 6,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 6
+            },
+            {
+              "x": 16,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "id": "w6",
+          "points": [
+            {
+              "x": 16,
+              "y": 12
+            },
+            {
+              "x": 16,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 7.5,
+          "y": 5.5,
+          "text": "Vout",
+          "probe": {
+            "component": "R2",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": -1.5,
+          "y": 6,
+          "text": "Vin = 24 V"
+        },
+        {
+          "id": "a3",
+          "x": 3,
+          "y": 15.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "V1",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 3,
+          "y": 14,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        },
+        {
+          "id": "VM1",
+          "kind": "voltmeter",
+          "x": 16,
+          "y": 8,
+          "rot": 90,
+          "params": {},
+          "label": "ADC (Vout)",
+          "locked": true
+        }
+      ],
+      "wires": [],
+      "annotations": [
+        {
+          "id": "a2",
+          "x": -1.5,
+          "y": 6,
+          "text": "Vin = 24 V"
+        },
+        {
+          "id": "a3",
+          "x": 3,
+          "y": 15.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "palette": [
+      "resistor"
+    ],
+    "scenarios": [
+      {
+        "name": "Normal: 24 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: bağlantıları ve GND’yi kontrol et."
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 2,
+            "max": 2,
+            "message": "Bölücüde iki direnç olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "resistor"
+            },
+            "field": "i",
+            "abs": true,
+            "min": 0.000299,
+            "max": 0.000317,
+            "message": "İki dirençten de 0,308 mA (±%3) geçmeli: dirençler seri mi, değerler 68 kΩ ve 10 kΩ mi?"
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "voltmeter"
+            },
+            "field": "v",
+            "min": 2.988,
+            "max": 3.172,
+            "message": "ADC’nin okuduğu Vout 3,08 V (±%3) olmalı. Voltmetre R1–R2 birleşim noktasına ve GND’ye bağlı mı?"
+          }
+        ]
+      }
+    ],
+    "explanation": "I = 24 V / (68 + 10) kΩ = 0,308 mA; Vout = 0,308 mA × 10 kΩ = 3,08 V. Çıkış 3,3 V’un altında kaldığı için ADC pini güvende. Voltmetre ideal (sonsuz dirençli) olduğu için bölücüyü yüklemez; gerçek ADC de çok yüksek dirençlidir."
+  },
+  {
+    "id": "a1-d1-tasarla-bolucu-30v",
+    "lessonId": "a1-d1",
+    "type": "design",
+    "title": "En kötü duruma göre bölücü",
+    "brief": "Pano beslemesi 24 V ama 30 V’a çıkabilir. R2 = 10 kΩ hazır; R1’i seç ve bağla.",
+    "requirements": [
+      "Giriş 30 V’ta bile Vout 3 V’u geçmesin",
+      "24 V’ta Vout 2 V’un altına düşmesin (ölçüm aralığı boşa gitmesin)",
+      "R2 = 10 kΩ değişmez"
+    ],
+    "hints": [
+      "Hesabı 30 V’a göre yap: Vout = 30 × 10 / (R1 + 10) ≤ 3.",
+      "Bulduğun en küçük R1’in üstündeki ilk standart değeri seç.",
+      "Slayt 16’daki 68 kΩ 30 V’ta 3,85 V verir; yetmez."
+    ],
+    "source": "Slayt 19",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 4,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "V1",
+          "locked": true
+        },
+        {
+          "id": "R2",
+          "kind": "resistor",
+          "x": 6,
+          "y": 8,
+          "rot": 90,
+          "params": {
+            "R": 10000
+          },
+          "label": "R2",
+          "pkg": "0805",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 3,
+          "y": 14,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 0,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 14
+            },
+            {
+              "x": 6,
+              "y": 12
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a1",
+          "x": 7.5,
+          "y": 5.5,
+          "text": "Vout",
+          "probe": {
+            "component": "R2",
+            "pin": 0
+          }
+        },
+        {
+          "id": "a2",
+          "x": -1.5,
+          "y": 6,
+          "text": "Vin = 24 V"
+        },
+        {
+          "id": "a3",
+          "x": 3,
+          "y": 15.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "palette": [
+      "resistor"
+    ],
+    "scenarios": [
+      {
+        "name": "En kötü durum: 30 V",
+        "overrides": [
+          {
+            "target": {
+              "id": "V1"
+            },
+            "param": "V",
+            "value": 30
+          }
+        ],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: R1’i kaynağın artı ucu ile R2’nin üst ucu arasına bağla."
+          },
+          {
+            "type": "voltage",
+            "a": {
+              "target": {
+                "id": "R2"
+              },
+              "pin": 0
+            },
+            "max": 3,
+            "message": "30 V girişte Vout 3 V’u geçiyor: R1’i büyüt."
+          }
+        ]
+      },
+      {
+        "name": "Normal: 24 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "voltage",
+            "a": {
+              "target": {
+                "id": "R2"
+              },
+              "pin": 0
+            },
+            "min": 2,
+            "max": 3,
+            "message": "24 V’ta Vout 2–3 V aralığında olmalı: R1 çok büyükse çıkış gereksiz küçülür."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var."
+          }
+        ]
+      }
+    ],
+    "explanation": "30 V’ta Vout = 3 V için R1 + R2 = 30 × 10 / 3 = 100 kΩ, yani R1 en az 90 kΩ. Standart 100 kΩ seçilirse 30 V’ta çıkış 2,73 V, 24 V’ta 2,18 V olur. Hesap normal değere değil, en kötü duruma göre yapılır."
+  },
+  {
+    "id": "a1-d1-tasarla-gpio-led",
+    "lessonId": "a1-d1",
+    "type": "design",
+    "title": "GPIO pininden LED",
+    "brief": "İşlemcinin 3,3 V’luk çıkış pininden kırmızı bir LED’i yaklaşık 2 mA ile yak.",
+    "requirements": [
+      "LED akımı yaklaşık 2 mA (1,84–2,06 mA)",
+      "Direnç 0603 kılıf; gücü 0603 sınırının yarısını (50 mW) geçmesin",
+      "Yanan parça olmasın"
+    ],
+    "hints": [
+      "Direncin üzerinde kalan gerilim: 3,3 V − LED gerilimi.",
+      "R = V / I; sonra en yakın standart değeri seç.",
+      "Gücü kontrol et: P = V × I. 3,3 V’ta direnç gücü çok küçüktür."
+    ],
+    "source": "Slayt 15",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "V": 3.3
+          },
+          "label": "GPIO 3,3 V",
+          "locked": true
+        },
+        {
+          "id": "LED1",
+          "kind": "led",
+          "x": 10,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "Vf": 2,
+            "Imax": 0.02
+          },
+          "label": "LED1",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 5,
+          "y": 8,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 6
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a3",
+          "x": 5,
+          "y": 9.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "palette": [
+      "resistor"
+    ],
+    "scenarios": [
+      {
+        "name": "GPIO çıkışı: 3,3 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor: direnci GPIO ile LED’in anodu arasına bağla."
+          },
+          {
+            "type": "count",
+            "kind": "resistor",
+            "min": 1,
+            "message": "LED’in akımını sınırlayan bir direnç gerekli."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "LED1"
+            },
+            "field": "i",
+            "min": 0.00184,
+            "max": 0.00206,
+            "message": "LED akımı yaklaşık 2 mA (1,84–2,06 mA) olmalı."
+          },
+          {
+            "type": "element",
+            "target": {
+              "kind": "resistor"
+            },
+            "field": "p",
+            "abs": true,
+            "max": 0.05,
+            "message": "Direnç gücü 0603 sınırının yarısını (50 mW) geçmemeli."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Yanan parça var."
+          }
+        ]
+      }
+    ],
+    "explanation": "Direnç gerilimi 3,3 − 2,0 = 1,3 V; R = 1,3 V / 2 mA = 650 Ω, standart 680 Ω. Gerçek akım 1,9 mA, güç 2,5 mW: 0603 rahatça yeter. Aynı LED 24 V’ta 103 mW harcayan bir direnç istiyordu."
+  },
+  {
+    "id": "a1-d1-hata-led-direnci",
+    "lessonId": "a1-d1",
+    "type": "fix",
+    "title": "Yanan LED direnci",
+    "brief": "24 V’taki gösterge LED’inin 4,7 kΩ direnci 0603 kılıfta ve yanıyor. Kılıfı ya da değeri düzelt.",
+    "requirements": [
+      "Yanan parça kalmasın",
+      "Direnç gücü kılıf sınırının en fazla yarısı olsun",
+      "LED akımı 2–5 mA arasında kalsın"
+    ],
+    "hints": [
+      "Dirençteki güç: 22 V × 4,7 mA = 103 mW. 0603’ün sınırı 100 mW.",
+      "İki yol var: daha büyük kılıf (1206, 250 mW) ya da daha büyük direnç (akımı 2 mA’e düşür).",
+      "“Güç payı” senaryosu dirençteki gücü iki katına çıkarır; o durumda da yanmıyorsa güç, sınırın yarısının altındadır."
+    ],
+    "source": "Slayt 14",
+    "start": {
+      "version": 1,
+      "components": [
+        {
+          "id": "V1",
+          "kind": "vsource",
+          "x": 0,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "V": 24
+          },
+          "label": "V1",
+          "locked": true
+        },
+        {
+          "id": "R1",
+          "kind": "resistor",
+          "x": 3,
+          "y": 0,
+          "rot": 0,
+          "params": {
+            "R": 4700
+          },
+          "label": "R1",
+          "pkg": "0603"
+        },
+        {
+          "id": "LED1",
+          "kind": "led",
+          "x": 10,
+          "y": 2,
+          "rot": 90,
+          "params": {
+            "Vf": 2,
+            "Imax": 0.02
+          },
+          "label": "LED1",
+          "locked": true
+        },
+        {
+          "id": "G1",
+          "kind": "ground",
+          "x": 5,
+          "y": 8,
+          "rot": 0,
+          "params": {},
+          "locked": true
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "points": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 3,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "points": [
+            {
+              "x": 7,
+              "y": 0
+            },
+            {
+              "x": 10,
+              "y": 0
+            },
+            {
+              "x": 10,
+              "y": 2
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "points": [
+            {
+              "x": 0,
+              "y": 6
+            },
+            {
+              "x": 0,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 8
+            },
+            {
+              "x": 10,
+              "y": 6
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "a3",
+          "x": 5,
+          "y": 9.5,
+          "text": "Dönüş yolu (GND)"
+        }
+      ]
+    },
+    "palette": [
+      "resistor"
+    ],
+    "scenarios": [
+      {
+        "name": "Normal: 24 V",
+        "overrides": [],
+        "checks": [
+          {
+            "type": "solves",
+            "message": "Devre çözülemiyor."
+          },
+          {
+            "type": "no-burnt",
+            "message": "Direnç hâlâ yanıyor: kılıf sınırı hesaplanan güçten küçük."
+          },
+          {
+            "type": "element",
+            "target": {
+              "id": "LED1"
+            },
+            "field": "i",
+            "min": 0.002,
+            "max": 0.005,
+            "message": "LED akımı 2–5 mA arasında olmalı."
+          }
+        ]
+      },
+      {
+        "name": "Güç payı: dirençteki güç iki katı",
+        "overrides": [
+          {
+            "target": {
+              "id": "V1"
+            },
+            "param": "V",
+            "value": 33.1
+          }
+        ],
+        "checks": [
+          {
+            "type": "no-burnt",
+            "message": "Güç payı yetersiz: direnç gücü kılıf sınırının yarısını aşıyor. Daha büyük kılıf seç ya da direnci büyüt."
+          }
+        ]
+      }
+    ],
+    "explanation": "4,7 kΩ ile dirençteki güç 103 mW; 0603 (100 mW) yetmez, 0805 (125 mW) sınırda. İki doğru çözüm: 4,7 kΩ’u 1206 kılıfa (250 mW) almak ya da direnci 10 kΩ yapıp akımı 2 mA’e düşürmek (48 mW, 0603’ün yarısının altında). “Güç payı” senaryosu kaynağı 33,1 V’a çıkararak dirençteki gerilimi √2 katına, gücü iki katına çıkarır; direnç orada da yanmıyorsa normal güç sınırın yarısının altındadır."
+  }
+]

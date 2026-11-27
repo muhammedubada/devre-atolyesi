@@ -1,0 +1,90 @@
+{
+  "id": "a1-d1-deney",
+  "lessonId": "a1-d1",
+  "stageId": "asama-1",
+  "title": "Hesapladığın iki devreyi kur ve ölç",
+  "summary": "LED devresinde direnç gerilimini, bölücünün çıkışını ve yük bağlanınca çıkışın düşüşünü ölç. Üç ölçüm de hesapla uyuşuyorsa “Ohm ve Kirchhoff ile hesap” hedefini işaretle.",
+  "goalIds": [
+    "a1-h1"
+  ],
+  "materials": [
+    "Akım sınırlı ayarlı güç kaynağı (24 V)",
+    "Multimetre",
+    "Breadboard ve jumper kablolar",
+    "4,7 kΩ direnç, 1/4 W bacaklı",
+    "LED (kırmızı, yaklaşık 2 V)",
+    "68 kΩ direnç",
+    "10 kΩ direnç (2 adet: biri bölücünün R2’si, biri yük)"
+  ],
+  "safety": [
+    "Güç kaynağının akım sınırını 50 mA’e ayarla.",
+    "Devreyi kurarken ya da değiştirirken kaynağın çıkışını kapat.",
+    "LED’in yönüne dikkat et: uzun bacak (anot) dirence ve artıya, kısa bacak (katot) GND’ye.",
+    "Gerilim ölçerken multimetreyi gerilim konumunda kullan; akım konumunda iki noktaya dokundurmak kısa devre yapar."
+  ],
+  "steps": [
+    {
+      "text": "Kaynağı 24 V’a, akım sınırını 50 mA’e ayarla; çıkışı kapalıyken devreleri kur."
+    },
+    {
+      "text": "LED devresi: 24 V → 4,7 kΩ (1/4 W) → LED → GND. Kaynağı aç."
+    },
+    {
+      "text": "Direncin uçlarındaki gerilimi ölç: 22 V civarı olmalı.",
+      "measurementId": "led-vr"
+    },
+    {
+      "text": "Akımı I = V / R ile hesapla: ölçtüğün gerilimi 4,7 kΩ’a böl ve sonucu gir.",
+      "measurementId": "led-i"
+    },
+    {
+      "text": "Bölücü: 24 V → 68 kΩ → Vout → 10 kΩ → GND. Çıkışı (Vout ile GND arası) ölç: 3,08 V beklenir. Dirençler %5 toleranslıysa 2,9–3,3 V arası normaldir.",
+      "measurementId": "div-vout"
+    },
+    {
+      "text": "Yükleme: bölücü çıkışına ikinci 10 kΩ’u (Vout ile GND arasına) bağla ve yeniden ölç: 1,64 V civarına düşmeli. Tuzağı kendi gözünle gör.",
+      "measurementId": "div-loaded"
+    },
+    {
+      "text": "Üç ölçüm de hesapla uyuşuyorsa hedef listesinde “Ohm ve Kirchhoff ile hesap” kutusunu işaretle."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "led-vr",
+      "label": "LED devresi: direnç gerilimi",
+      "unit": "V",
+      "expected": 22
+    },
+    {
+      "id": "led-i",
+      "label": "LED devresi: akım (I = V / R)",
+      "unit": "mA",
+      "expected": 4.7
+    },
+    {
+      "id": "div-vout",
+      "label": "Bölücü çıkışı (yüksüz)",
+      "unit": "V",
+      "expected": 3.08,
+      "range": [
+        2.9,
+        3.3
+      ]
+    },
+    {
+      "id": "div-loaded",
+      "label": "Bölücü çıkışı (10 kΩ yükle)",
+      "unit": "V",
+      "expected": 1.64
+    }
+  ],
+  "causes": [
+    "Direnç toleransı: %5 toleranslı dirençlerle bölücü çıkışı 2,9–3,3 V arasında değişebilir.",
+    "LED ileri gerilimi farkı: LED’in gerilimi tam 2 V değilse dirence kalan gerilim ve akım biraz değişir.",
+    "Kaynak ayarı: kaynak tam 24 V’a ayarlı değilse bütün ölçümler aynı oranda kayar; kaynağın çıkışını multimetreyle ölç.",
+    "Multimetre yüklemesi: multimetrenin iç direnci (genellikle 10 MΩ) 68 kΩ’luk bölücüde ölçümü %1’den az etkiler; ihmal edilebilir.",
+    "Akım sınırı devreye girmiş olabilir: kaynağın akım sınırı göstergesi yanıyorsa bir yerde kısa devre ya da yanlış bağlantı var."
+  ],
+  "source": "Slayt 21"
+}

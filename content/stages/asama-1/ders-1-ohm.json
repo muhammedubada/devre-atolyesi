@@ -1,0 +1,2416 @@
+{
+  "id": "a1-d1",
+  "stageId": "asama-1",
+  "order": 1,
+  "kind": "lesson",
+  "title": "Ohm ve Kirchhoff",
+  "subtitle": "Her hesabın başlangıcı",
+  "goal": "Bu dersin sonunda bir LED’in direncini ve bir gerilim bölücüyü, güçleriyle birlikte hesaplayabileceksin.",
+  "duration": "yaklaşık 60 dakika",
+  "needs": "Kâğıt, kalem, hesap makinesi.",
+  "goalIds": [
+    "a1-h1"
+  ],
+  "sections": [
+    {
+      "type": "concept",
+      "title": "Üç büyüklük: iten, akan ve zorlaştıran",
+      "body": "Elektronikte çoğu zaman küçük birimlerle çalışılır: **mA** (binde bir amper), **kΩ** (bin ohm), **mW** (binde bir watt).",
+      "cards": [
+        {
+          "title": "Gerilim (V, volt)",
+          "body": "Elektronları iten kuvvettir. Su benzetmesinde basınç. Her zaman iki nokta arasında ölçülür; “24 V” demek, GND’ye göre 24 V demektir."
+        },
+        {
+          "title": "Akım (I, amper)",
+          "body": "Bir noktadan saniyede geçen yük miktarıdır. Su benzetmesinde debi. Devre kapalı bir yol oluşturmazsa akım akmaz."
+        },
+        {
+          "title": "Direnç (R, ohm)",
+          "body": "Akıma karşı zorluktur. Su benzetmesinde borunun darlığı. Aynı gerilimde direnç büyüdükçe akım azalır."
+        }
+      ],
+      "note": "Su benzetmesi yalnızca sezgi içindir; kondansatör ve bobinde sınırına ulaşır, ama bu derste yeterlidir.",
+      "source": "Slayt 5"
+    },
+    {
+      "type": "animation",
+      "title": "Akım kapalı bir çevrede dolaşır",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 8,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 4,
+            "y": 6,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 4,
+            "y": -1,
+            "text": "I = 2,4 mA"
+          },
+          {
+            "id": "a2",
+            "x": 4,
+            "y": 7.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "caption": "Kaynak akımı artı ucundan iter, akım dirençten geçer ve eksi uca geri döner. Hareketli noktalar akımın yönünü gösteriyor.",
+      "bullets": [
+        "Çevrenin herhangi bir yeri koparsa akım her yerde durur.",
+        "Seri bağlı elemanların hepsinden aynı akım geçer: bu devrede kaynaktan çıkan 2,4 mA, dirençten geçen 2,4 mA’dir.",
+        "PCB’de bunun anlamı: her sinyalin ve her beslemenin bir dönüş yolu vardır. GND bu yüzden en önemli hattır."
+      ],
+      "ariaLabel": "24 voltluk kaynak, 10 kiloohmluk direnç ve GND dönüş yolundan oluşan kapalı çevre. Akım kaynağın artı ucundan çıkıp dirençten geçerek GND üzerinden eksi uca döner; değeri 2,4 mA.",
+      "note": "Akımın değeri bir sonraki slayttaki formülle bulunuyor: 24 V / 10 kΩ = 2,4 mA.",
+      "source": "Slayt 6"
+    },
+    {
+      "type": "formula",
+      "title": "Ohm kanunu: ikisini bilirsen üçüncüyü bulursun",
+      "formulas": [
+        {
+          "expr": "V = I × R",
+          "label": "Gerilimi bul",
+          "desc": "Dirençten geçen akım biliniyorsa, uçlarındaki gerilim."
+        },
+        {
+          "expr": "I = V / R",
+          "label": "Akımı bul",
+          "desc": "En çok kullanılan biçim: bu gerilimde bu dirençten ne kadar akım geçer?"
+        },
+        {
+          "expr": "R = V / I",
+          "label": "Direnci bul",
+          "desc": "Tasarımda kullanılır: istediğim akım için hangi direnç gerekir?"
+        }
+      ],
+      "shortcut": "Birim kısayolu: direnci kΩ, akımı mA alırsan sonuç doğrudan volt çıkar. 10 kΩ × 2,4 mA = 24 V.",
+      "note": "Üç formül aynı eşitliğin farklı yazılışıdır; ezberlemek yerine V = I × R’den türet.",
+      "source": "Slayt 7"
+    },
+    {
+      "type": "formula",
+      "title": "Güç: parçanın ısıya çevirdiği enerji",
+      "formulas": [
+        {
+          "expr": "P = V × I",
+          "label": "Temel biçim"
+        },
+        {
+          "expr": "P = I² × R",
+          "label": "Akım biliniyorsa",
+          "desc": "MOSFET ve yol kayıplarında kullanılır."
+        },
+        {
+          "expr": "P = V² / R",
+          "label": "Gerilim biliniyorsa",
+          "desc": "Dirençlerde kullanılır."
+        }
+      ],
+      "table": {
+        "caption": "SMD direnç kılıfı ve güç sınırı",
+        "headers": [
+          "SMD direnç kılıfı",
+          "Güç sınırı"
+        ],
+        "rows": [
+          [
+            "0603",
+            "100 mW"
+          ],
+          [
+            "0805",
+            "125 mW"
+          ],
+          [
+            "1206",
+            "250 mW"
+          ]
+        ]
+      },
+      "body": "Ohm kanunuyla birleştirince iki kullanışlı biçim daha çıkar. **Hesapladığın güç, kılıf sınırının en fazla yarısı olmalı.** Sınırda çalışan direnç çok ısınır ve ömrü kısalır.",
+      "note": "Güç sınırları yaygın tipik değerlerdir; üreticiye göre biraz değişir.",
+      "source": "Slayt 8"
+    },
+    {
+      "type": "worked-example",
+      "title": "24 V hatta 10 kΩ direnç: akım ve güç",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 8,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 4,
+            "y": 6,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 8,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 6
+              },
+              {
+                "x": 8,
+                "y": 4
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 4,
+            "y": -1,
+            "text": "I = 2,4 mA"
+          },
+          {
+            "id": "a2",
+            "x": 4,
+            "y": 7.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Verilenler: V = 24 V, R = 10 kΩ. İstenen: akım ve güç."
+        },
+        {
+          "text": "Akım: I = V / R = 24 / 10 = 2,4 mA (kΩ ile böldüğümüz için sonuç mA).",
+          "predict": {
+            "label": "Akım",
+            "value": 2.4,
+            "unit": "mA"
+          }
+        },
+        {
+          "text": "Güç: P = V × I = 24 V × 2,4 mA = 57,6 mW.",
+          "predict": {
+            "label": "Güç",
+            "value": 57.6,
+            "unit": "mW"
+          }
+        },
+        {
+          "text": "Sağlama: P = V² / R = 576 / 10 000 = 0,0576 W. Aynı sonuç.",
+          "predict": {
+            "label": "Güç (W olarak)",
+            "value": 0.0576,
+            "unit": "W"
+          }
+        },
+        {
+          "text": "Kılıf: 57,6 mW, 0805’in sınırının (125 mW) yarısından az. 0805 uygundur."
+        }
+      ],
+      "takeaway": {
+        "title": "Alışkanlık",
+        "body": "Her hesabı beş adımda yaz: verilenler, formül, sonuç, sağlama, karar. Kararı yazmadan hesap bitmiş sayılmaz."
+      },
+      "note": "Her tıklama bir adımı açar. Adımı açmadan önce sonucu kendin söyle.",
+      "source": "Slayt 9"
+    },
+    {
+      "type": "worked-example",
+      "title": "Paralel iki yük: toplam akım ve hangi direnç ısınır?",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 1000
+            },
+            "label": "R1",
+            "pkg": "THT-1W"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 10,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 2200
+            },
+            "label": "R2",
+            "pkg": "THT-0.5W"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 3,
+            "y": 6,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 10,
+                "y": 6
+              },
+              {
+                "x": 10,
+                "y": 4
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 3,
+            "y": -1,
+            "text": "Toplam 34,9 mA"
+          },
+          {
+            "id": "a2",
+            "x": 5,
+            "y": 7.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Verilenler: 24 V hatta paralel bağlı 1 kΩ ve 2,2 kΩ."
+        },
+        {
+          "text": "Kol akımları: paralelde gerilim aynıdır. I1 = 24 / 1 = 24 mA, I2 = 24 / 2,2 = 10,9 mA.",
+          "predict": {
+            "label": "I2 (2,2 kΩ kolu)",
+            "value": 10.9,
+            "unit": "mA"
+          }
+        },
+        {
+          "text": "Toplam (akım kanunu): 24 + 10,9 = 34,9 mA.",
+          "predict": {
+            "label": "Toplam akım",
+            "value": 34.9,
+            "unit": "mA"
+          }
+        },
+        {
+          "text": "Eşdeğer direnç: 24 V / 34,9 mA = 687 Ω. Sağlama: (1 × 2,2) / (1 + 2,2) = 0,687 kΩ.",
+          "predict": {
+            "label": "Eşdeğer direnç",
+            "value": 687,
+            "unit": "Ω"
+          }
+        },
+        {
+          "text": "Güçler: P1 = 24 V × 24 mA = 576 mW, P2 = 24 V × 10,9 mA = 262 mW.",
+          "predict": {
+            "label": "P1 (1 kΩ)",
+            "value": 576,
+            "unit": "mW"
+          }
+        },
+        {
+          "text": "Karar: 1 kΩ için en az 1 W’lık, 2,2 kΩ için 0,5 W’lık direnç gerekir."
+        }
+      ],
+      "takeaway": {
+        "title": "Çıkarım",
+        "body": "Paralel bağlamada küçük direnç daha çok akım çeker ve daha çok ısınır. Eşdeğer direnç her zaman en küçük dirençten de küçüktür."
+      },
+      "note": "Seri bağlamada tersi olur: büyük direncin üzerinde daha çok gerilim kalır ve o daha çok ısınır.",
+      "source": "Slayt 10"
+    },
+    {
+      "type": "worked-example",
+      "title": "Kabloda gerilim düşümü: yüke gerçekte kaç volt ulaşır?",
+      "steps": [
+        {
+          "text": "Verilenler: 24 V kaynak, 2 A çeken yük, 5 m uzaklık, 0,5 mm² bakır kablo."
+        },
+        {
+          "text": "Kablo direnci: R = 0,0175 × uzunluk / kesit. Akım gidip döndüğü için uzunluk 10 m: 0,0175 × 10 / 0,5 = 0,35 Ω.",
+          "predict": {
+            "label": "Kablo direnci",
+            "value": 0.35,
+            "unit": "Ω"
+          }
+        },
+        {
+          "text": "Düşüm: V = I × R = 2 A × 0,35 Ω = 0,7 V.",
+          "predict": {
+            "label": "Gerilim düşümü",
+            "value": 0.7,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Yüke ulaşan gerilim: 24 − 0,7 = 23,3 V.",
+          "predict": {
+            "label": "Yükteki gerilim",
+            "value": 23.3,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Kabloda harcanan güç: P = I² × R = 4 × 0,35 = 1,4 W.",
+          "predict": {
+            "label": "Kablo kaybı",
+            "value": 1.4,
+            "unit": "W"
+          }
+        },
+        {
+          "text": "Karar: %3’lük düşüm kabul edilebilir. Akım 5 A olsaydı düşüm 1,75 V olurdu; kesit büyütülmeliydi."
+        }
+      ],
+      "takeaway": {
+        "title": "PCB’de de aynı",
+        "body": "Bakır yollar da dirençtir. Mosfet kartında 9 A taşıyan ince bir yol hem gerilim düşürür hem ısınır; yol genişliği hesabı bu formüle dayanır."
+      },
+      "note": "0,0175 Ω·mm²/m bakırın özdirencidir. Formülü ezberlemek yerine ‘uzun ve ince kablo = büyük direnç’ mantığını tut.",
+      "source": "Slayt 11"
+    },
+    {
+      "type": "concept",
+      "title": "Kirchhoff akım kanunu: düğüme giren akım, çıkan akıma eşittir",
+      "body": "**I giren = I çıkan**\n\nAkım bir düğümde birikmez ve kaybolmaz. Soldan gelen 3 A, iki kola 1 A ve 2 A olarak bölünür.",
+      "cards": [
+        {
+          "title": "Nerede işe yarar?",
+          "body": "Bir besleme hattından kaç parçanın beslendiğini toplarken: regülatörün vermesi gereken akım, bütün kolların akımlarının toplamıdır."
+        },
+        {
+          "title": "Örnek",
+          "body": "ESP32 80 mA, iki LED 5’er mA, sensör 10 mA çekiyorsa 3,3 V hattı 100 mA taşır."
+        }
+      ],
+      "note": "Paralel kollarda akım, direnci küçük olan koldan daha çok akar; ama toplam her zaman girene eşittir.",
+      "source": "Slayt 12"
+    },
+    {
+      "type": "animation",
+      "title": "Kirchhoff gerilim kanunu: kaynak gerilimi elemanlara paylaştırılır",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 4700
+            },
+            "label": "R1",
+            "pkg": "1206"
+          },
+          {
+            "id": "LED1",
+            "kind": "led",
+            "x": 10,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "Vf": 2,
+              "Imax": 0.02
+            },
+            "label": "LED1"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 5,
+            "y": -1.5,
+            "text": "Direnç üzerinde 22 V"
+          },
+          {
+            "id": "a2",
+            "x": 12,
+            "y": 4,
+            "text": "LED üzerinde 2 V"
+          },
+          {
+            "id": "a3",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "caption": "V kaynak = V1 + V2 + … Seri bağlı elemanların üzerindeki gerilimlerin toplamı kaynak gerilimine eşittir: 24 V = 22 V + 2 V.",
+      "bullets": [
+        "Nerede işe yarar? LED 2 V’ta çalışır; geriye kalan 22 V’u bir elemanın “yemesi” gerekir. O eleman dirençtir ve değeri bu 22 V’a göre hesaplanır.",
+        "Özet kural: seri elemanlarda akım aynı, paralel elemanlarda gerilim aynı."
+      ],
+      "ariaLabel": "24 voltluk kaynak, seri bir direnç ve LED, ardından GND. Direnç üzerinde 22 V, LED üzerinde 2 V kalır; toplamları kaynak gerilimine, 24 V’a eşittir.",
+      "note": "Bir sonraki slaytta bu devrenin direncini hesaplıyoruz.",
+      "source": "Slayt 13"
+    },
+    {
+      "type": "worked-example",
+      "title": "LED direnci: 24 V’ta akım kadar güce de bakılır",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 4700
+            },
+            "label": "R1",
+            "pkg": "1206"
+          },
+          {
+            "id": "LED1",
+            "kind": "led",
+            "x": 10,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "Vf": 2,
+              "Imax": 0.02
+            },
+            "label": "LED1"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a3",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Verilenler: +24 V, LED: 2 V, 5 mA. Direncin üzerinde kalan gerilim: 24 − 2 = 22 V.",
+          "predict": {
+            "label": "Direnç gerilimi",
+            "value": 22,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Gereken direnç: R = 22 V / 5 mA = 4,4 kΩ. En yakın standart değer 4,7 kΩ.",
+          "predict": {
+            "label": "Gereken direnç",
+            "value": 4.4,
+            "unit": "kΩ",
+            "accept": [
+              4.7
+            ]
+          }
+        },
+        {
+          "text": "Gerçek akım: 22 / 4,7 = 4,7 mA.",
+          "predict": {
+            "label": "Gerçek akım",
+            "value": 4.7,
+            "unit": "mA"
+          }
+        },
+        {
+          "text": "Dirençteki güç: 22 V × 4,7 mA = 103 mW.",
+          "predict": {
+            "label": "Direnç gücü",
+            "value": 103,
+            "unit": "mW"
+          }
+        },
+        {
+          "text": "Karar: 0603 (100 mW) yetmez, 0805 (125 mW) sınırda. 1206 kullan ya da akımı 2 mA’e düşür (10 kΩ, 48 mW)."
+        }
+      ],
+      "note": "5 V’luk devrelerde hiç düşünülmeyen direnç gücü, 24 V’ta ilk yanan parça olur.",
+      "source": "Slayt 14"
+    },
+    {
+      "type": "worked-example",
+      "title": "İşlemci pininden LED sürmek: 3,3 V’ta hesap",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 3.3
+            },
+            "label": "GPIO 3,3 V"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 680
+            },
+            "label": "R1",
+            "pkg": "0603"
+          },
+          {
+            "id": "LED1",
+            "kind": "led",
+            "x": 10,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "Vf": 2,
+              "Imax": 0.02
+            },
+            "label": "LED1"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a3",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Verilenler: GPIO çıkışı 3,3 V, kırmızı LED 2,0 V, istenen akım 2 mA."
+        },
+        {
+          "text": "Direncin üzerindeki gerilim: 3,3 − 2,0 = 1,3 V.",
+          "predict": {
+            "label": "Direnç gerilimi",
+            "value": 1.3,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Direnç: 1,3 V / 2 mA = 650 Ω. Standart değer 680 Ω.",
+          "predict": {
+            "label": "Direnç",
+            "value": 650,
+            "unit": "Ω",
+            "accept": [
+              680
+            ]
+          }
+        },
+        {
+          "text": "Gerçek akım: 1,3 / 0,68 = 1,9 mA.",
+          "predict": {
+            "label": "Gerçek akım",
+            "value": 1.9,
+            "unit": "mA"
+          }
+        },
+        {
+          "text": "Güç: 1,3 V × 1,9 mA = 2,5 mW. Her kılıf yeter; 0603 kullanılabilir.",
+          "predict": {
+            "label": "Direnç gücü",
+            "value": 2.5,
+            "unit": "mW"
+          }
+        },
+        {
+          "text": "Karar: 680 Ω, 0603. Pin akımı işlemcinin sınırının çok altında."
+        }
+      ],
+      "takeaway": {
+        "title": "24 V ile farkı",
+        "body": "Aynı LED 24 V’ta 103 mW harcayan bir direnç istiyordu; 3,3 V’ta 2,5 mW yetiyor. Gösterge LED’lerini mümkünse 3,3 V hattından besle."
+      },
+      "note": "Mavi ve beyaz LED’lerin ileri gerilimi yaklaşık 3 V’tur; 3,3 V’tan sürmek için direnç çok küçülür ve parlaklık tutarsız olur.",
+      "source": "Slayt 15"
+    },
+    {
+      "type": "animation",
+      "title": "Gerilim bölücü: iki seri direnç, gerilimi oranlarına göre paylaşır",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 4,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 68000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 6,
+            "y": 8,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 3,
+            "y": 14,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 0,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 12
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 7.5,
+            "y": 5.5,
+            "text": "Vout",
+            "probe": {
+              "component": "R2",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": -1.5,
+            "y": 6,
+            "text": "Vin = 24 V"
+          },
+          {
+            "id": "a3",
+            "x": 3,
+            "y": 15.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "caption": "Vout = Vin × R2 / (R1 + R2). İki dirençten aynı akım geçer. Büyük direncin üzerinde büyük gerilim, küçüğün üzerinde küçük gerilim kalır. Çıkış, alttaki direncin payıdır.",
+      "bullets": [
+        "Vin = 24 V, R1 = 68 kΩ, R2 = 10 kΩ.",
+        "Kullanım: 24 V’luk bir hattı 3,3 V’luk ADC ile ölçmek."
+      ],
+      "ariaLabel": "24 voltluk kaynak, üstte 68 kiloohmluk R1 ve altta 10 kiloohmluk R2’den oluşan seri bölücü. İki direncin birleştiği nokta Vout çıkışıdır; R2’nin alt ucu GND’ye bağlı.",
+      "note": "Kullanım: 24 V’luk bir hattı 3,3 V’luk ADC ile ölçmek. Çıkış 3,3 V’un altında kaldığı için pin güvende.",
+      "source": "Slayt 16"
+    },
+    {
+      "type": "worked-example",
+      "title": "Bölücü hesabı: 24 V, 68 kΩ / 10 kΩ",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 4,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 68000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 6,
+            "y": 8,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 3,
+            "y": 14,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 0,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 12
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 7.5,
+            "y": 5.5,
+            "text": "Vout",
+            "probe": {
+              "component": "R2",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": -1.5,
+            "y": 6,
+            "text": "Vin = 24 V"
+          },
+          {
+            "id": "a3",
+            "x": 3,
+            "y": 15.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Akım: I = 24 V / (68 + 10) kΩ = 0,308 mA.",
+          "predict": {
+            "label": "Bölücü akımı",
+            "value": 0.308,
+            "unit": "mA"
+          }
+        },
+        {
+          "text": "Çıkış: Vout = 0,308 mA × 10 kΩ = 3,08 V.",
+          "predict": {
+            "label": "Vout",
+            "value": 3.08,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Formülle sağlama: 24 × 10 / 78 = 3,08 V."
+        }
+      ],
+      "note": "Kullanım: 24 V’luk bir hattı 3,3 V’luk ADC ile ölçmek. Çıkış 3,3 V’un altında kaldığı için pin güvende.",
+      "source": "Slayt 16"
+    },
+    {
+      "type": "worked-example",
+      "title": "Bölücünün iki tuzağı: yükleme ve aşırı gerilim",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 4,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 68000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 6,
+            "y": 8,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 3,
+            "y": 14,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "RL",
+            "kind": "resistor",
+            "x": 16,
+            "y": 8,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "Yük 10 kΩ",
+            "pkg": "0805"
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 0,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 12
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 16,
+                "y": 6
+              },
+              {
+                "x": 16,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w6",
+            "points": [
+              {
+                "x": 16,
+                "y": 12
+              },
+              {
+                "x": 16,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 14
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 7.5,
+            "y": 5.5,
+            "text": "Vout",
+            "probe": {
+              "component": "R2",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": -1.5,
+            "y": 6,
+            "text": "Vin = 24 V"
+          },
+          {
+            "id": "a3",
+            "x": 3,
+            "y": 15.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "Tuzak 1, yükleme: çıkışa 10 kΩ’luk bir yük bağlanırsa R2 ile paralel olur ve alt kol 5 kΩ’a düşer.",
+          "predict": {
+            "label": "Alt kol (R2 ∥ yük)",
+            "value": 5,
+            "unit": "kΩ"
+          }
+        },
+        {
+          "text": "Vout = 24 × 5 / (68 + 5) = 1,64 V. Gerilim neredeyse yarıya indi. Kural: bölücü yük beslemez. Yalnızca ADC gibi çok yüksek dirençli girişlere bağla.",
+          "predict": {
+            "label": "Yüklü Vout",
+            "value": 1.64,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Tuzak 2, giriş yükselirse: 24 V’luk pano beslemesi 30 V’a çıkabilir. O zaman Vout = 30 × 10 / 78 = 3,85 V. 3,3 V’luk pinin sınırı aşıldı.",
+          "predict": {
+            "label": "30 V’ta Vout",
+            "value": 3.85,
+            "unit": "V"
+          }
+        },
+        {
+          "text": "Çözüm: bölücüyü en yüksek girişe göre hesapla ya da çıkışa Zener ekle (Ders 3)."
+        }
+      ],
+      "takeaway": {
+        "title": "İkinci tuzağa göre yeniden hesap",
+        "body": "R1 = 100 kΩ, R2 = 10 kΩ ile 30 V’ta çıkış 2,73 V, 24 V’ta 2,18 V olur."
+      },
+      "note": "İkinci tuzağa göre yeniden hesap: R1 = 100 kΩ, R2 = 10 kΩ ile 30 V’ta çıkış 2,73 V, 24 V’ta 2,18 V olur.",
+      "source": "Slayt 17"
+    },
+    {
+      "type": "playground",
+      "title": "Deneme: bölücüyü sen ayarla",
+      "intro": "R1 ve R2’yi değiştir, Vout’u izle. “10 kΩ yük bağla” ile Tuzak 1’i (yükleme), girişi 30 V’a çıkararak Tuzak 2’yi gör. Başlangıç: 24 V, 68 kΩ / 10 kΩ → 3,08 V. Vout 3,3 V’u geçerse ADC pini tehlikede.",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 4,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 6,
+            "y": 0,
+            "rot": 90,
+            "params": {
+              "R": 68000
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "R2",
+            "kind": "resistor",
+            "x": 6,
+            "y": 8,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "R2",
+            "pkg": "0805"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 3,
+            "y": 14,
+            "rot": 0,
+            "params": {}
+          },
+          {
+            "id": "S1",
+            "kind": "switch",
+            "x": 9,
+            "y": 6,
+            "rot": 0,
+            "params": {
+              "closed": 0
+            },
+            "label": "S1"
+          },
+          {
+            "id": "RL",
+            "kind": "resistor",
+            "x": 16,
+            "y": 8,
+            "rot": 90,
+            "params": {
+              "R": 10000
+            },
+            "label": "Yük 10 kΩ",
+            "pkg": "0805"
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 4
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 6,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 6,
+                "y": 4
+              },
+              {
+                "x": 6,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 0,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 12
+              }
+            ]
+          },
+          {
+            "id": "w4",
+            "points": [
+              {
+                "x": 6,
+                "y": 6
+              },
+              {
+                "x": 9,
+                "y": 6
+              }
+            ]
+          },
+          {
+            "id": "w5",
+            "points": [
+              {
+                "x": 13,
+                "y": 6
+              },
+              {
+                "x": 16,
+                "y": 6
+              },
+              {
+                "x": 16,
+                "y": 8
+              }
+            ]
+          },
+          {
+            "id": "w6",
+            "points": [
+              {
+                "x": 16,
+                "y": 12
+              },
+              {
+                "x": 16,
+                "y": 14
+              },
+              {
+                "x": 6,
+                "y": 14
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a1",
+            "x": 7.5,
+            "y": 5.5,
+            "text": "Vout",
+            "probe": {
+              "component": "R2",
+              "pin": 0
+            }
+          },
+          {
+            "id": "a2",
+            "x": -1.5,
+            "y": 6,
+            "text": "Vin = 24 V"
+          },
+          {
+            "id": "a3",
+            "x": 3,
+            "y": 15.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "sliders": [
+        {
+          "component": "R1",
+          "param": "R",
+          "label": "R1 (üst direnç)",
+          "min": 10,
+          "max": 220,
+          "log": true,
+          "unit": "kΩ",
+          "snap": [
+            10,
+            12,
+            15,
+            18,
+            22,
+            27,
+            33,
+            39,
+            47,
+            56,
+            68,
+            82,
+            100,
+            120,
+            150,
+            180,
+            220
+          ]
+        },
+        {
+          "component": "R2",
+          "param": "R",
+          "label": "R2 (alt direnç)",
+          "min": 1,
+          "max": 47,
+          "log": true,
+          "unit": "kΩ",
+          "snap": [
+            1,
+            1.2,
+            1.5,
+            1.8,
+            2.2,
+            2.7,
+            3.3,
+            3.9,
+            4.7,
+            5.6,
+            6.8,
+            8.2,
+            10,
+            12,
+            15,
+            18,
+            22,
+            27,
+            33,
+            39,
+            47
+          ]
+        },
+        {
+          "component": "V1",
+          "param": "V",
+          "label": "Giriş gerilimi Vin",
+          "min": 24,
+          "max": 30,
+          "step": 0.5,
+          "unit": "V"
+        }
+      ],
+      "toggles": [
+        {
+          "label": "10 kΩ yük bağla",
+          "component": "S1",
+          "param": "closed",
+          "on": 1,
+          "off": 0
+        }
+      ],
+      "readouts": [
+        {
+          "label": "Vout",
+          "source": {
+            "type": "node",
+            "component": "R2",
+            "pin": 0
+          },
+          "unit": "V",
+          "warnAbove": 3.3,
+          "warnText": "Vout 3,3 V’u aştı: 3,3 V’luk ADC pininin sınırı aşıldı. Bölücüyü en yüksek girişe göre hesapla."
+        },
+        {
+          "label": "Bölücü akımı (R1)",
+          "source": {
+            "type": "element",
+            "component": "R1",
+            "field": "i"
+          },
+          "unit": "mA"
+        },
+        {
+          "label": "Yük akımı",
+          "source": {
+            "type": "element",
+            "component": "RL",
+            "field": "i"
+          },
+          "unit": "mA"
+        }
+      ],
+      "ariaLabel": "Ayarlanabilir gerilim bölücü: giriş kaynağı, R1, R2 ve bir anahtar üzerinden çıkışa bağlanabilen 10 kiloohmluk yük. Vout, R1 ile R2’nin birleştiği noktadır."
+    },
+    {
+      "type": "playground",
+      "title": "Deneme: 24 V’ta LED direnci",
+      "intro": "Direnci değiştir; LED akımını, direncin gerilimini ve gücünü izle. Direnç 0805 kılıfta (125 mW). Hesapladığın güç kılıf sınırının yarısını geçmemeli. Slayt 14’teki 4,7 kΩ’u ve 10 kΩ’u dene.",
+      "circuit": {
+        "version": 1,
+        "components": [
+          {
+            "id": "V1",
+            "kind": "vsource",
+            "x": 0,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "V": 24
+            },
+            "label": "V1"
+          },
+          {
+            "id": "R1",
+            "kind": "resistor",
+            "x": 3,
+            "y": 0,
+            "rot": 0,
+            "params": {
+              "R": 4700
+            },
+            "label": "R1",
+            "pkg": "0805"
+          },
+          {
+            "id": "LED1",
+            "kind": "led",
+            "x": 10,
+            "y": 2,
+            "rot": 90,
+            "params": {
+              "Vf": 2,
+              "Imax": 0.02
+            },
+            "label": "LED1"
+          },
+          {
+            "id": "G1",
+            "kind": "ground",
+            "x": 5,
+            "y": 8,
+            "rot": 0,
+            "params": {}
+          }
+        ],
+        "wires": [
+          {
+            "id": "w1",
+            "points": [
+              {
+                "x": 0,
+                "y": 2
+              },
+              {
+                "x": 0,
+                "y": 0
+              },
+              {
+                "x": 3,
+                "y": 0
+              }
+            ]
+          },
+          {
+            "id": "w2",
+            "points": [
+              {
+                "x": 7,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 0
+              },
+              {
+                "x": 10,
+                "y": 2
+              }
+            ]
+          },
+          {
+            "id": "w3",
+            "points": [
+              {
+                "x": 0,
+                "y": 6
+              },
+              {
+                "x": 0,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 8
+              },
+              {
+                "x": 10,
+                "y": 6
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "id": "a3",
+            "x": 5,
+            "y": 9.5,
+            "text": "Dönüş yolu (GND)"
+          }
+        ]
+      },
+      "sliders": [
+        {
+          "component": "R1",
+          "param": "R",
+          "label": "R1 (LED direnci)",
+          "min": 1,
+          "max": 22,
+          "log": true,
+          "unit": "kΩ",
+          "snap": [
+            1,
+            1.2,
+            1.5,
+            1.8,
+            2.2,
+            2.7,
+            3.3,
+            3.9,
+            4.7,
+            5.6,
+            6.8,
+            8.2,
+            10,
+            12,
+            15,
+            18,
+            22
+          ]
+        }
+      ],
+      "readouts": [
+        {
+          "label": "LED akımı",
+          "source": {
+            "type": "element",
+            "component": "LED1",
+            "field": "i"
+          },
+          "unit": "mA",
+          "warnAbove": 20,
+          "warnText": "LED akımı en yüksek akımı (20 mA) aştı: LED yanar."
+        },
+        {
+          "label": "Direnç gerilimi",
+          "source": {
+            "type": "element",
+            "component": "R1",
+            "field": "v"
+          },
+          "unit": "V"
+        },
+        {
+          "label": "Direnç gücü",
+          "source": {
+            "type": "element",
+            "component": "R1",
+            "field": "p"
+          },
+          "unit": "mW",
+          "warnAbove": 62.5,
+          "warnText": "Direnç gücü 0805 kılıfın sınırının (125 mW) yarısını aştı: 1206 seç ya da direnci büyüt."
+        }
+      ],
+      "ariaLabel": "24 voltluk kaynak, ayarlanabilir seri direnç (0805 kılıf) ve LED, ardından GND."
+    },
+    {
+      "type": "questions",
+      "title": "Kendin çöz",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "a1-d1-s18-1",
+          "prompt": "12 V hatta 470 Ω direnç var. Akım ve güç nedir? 0,25 W’lık direnç yeter mi?",
+          "answers": [
+            {
+              "label": "Akım",
+              "value": 25.5,
+              "unit": "mA"
+            },
+            {
+              "label": "Güç",
+              "value": 306,
+              "unit": "mW"
+            }
+          ],
+          "followUp": {
+            "prompt": "0,25 W’lık direnç yeter mi?",
+            "options": [
+              "Yeter",
+              "Yetmez; en az 0,5 W gerekir"
+            ],
+            "correct": 1
+          },
+          "solution": "25,5 mA ve 306 mW. Yetmez; en az 0,5 W gerekir.",
+          "hints": [
+            {
+              "text": "Akım adımı: I = V / R. 470 Ω’u kΩ olarak (0,47) alırsan sonuç doğrudan mA çıkar."
+            },
+            {
+              "text": "Güç adımı: P = V × I ya da P = V² / R. Sonra kılıf kuralını uygula: hesaplanan güç, direncin gücünün en fazla yarısı olmalı."
+            },
+            {
+              "whenValue": 0.0255,
+              "text": "Bu değer amper cinsinden. Cevabı mA olarak gir (1 A = 1000 mA)."
+            },
+            {
+              "whenValue": 0.306,
+              "text": "Bu değer watt cinsinden. Cevabı mW olarak gir."
+            },
+            {
+              "text": "Yanlış çıktıysa Slayt 9’daki çözümlü örneğe dön ve adımları karşılaştır."
+            }
+          ],
+          "source": "Slayt 18"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d1-s18-2",
+          "prompt": "5 V ile 2 V, 10 mA’lik bir LED yakılacak. Standart direnç değeri ne olmalı?",
+          "answers": [
+            {
+              "label": "Direnç (standart değer)",
+              "value": 330,
+              "unit": "Ω",
+              "accept": [
+                300
+              ]
+            },
+            {
+              "label": "Standart değerle akım",
+              "value": 9.1,
+              "unit": "mA"
+            }
+          ],
+          "solution": "R = 3 V / 10 mA = 300 Ω, standart değer 330 Ω (akım 9,1 mA).",
+          "hints": [
+            {
+              "text": "İlk adım gerilim kanunu: LED’in gerilimi kaynaktan çıkarılır, direncin üzerinde kalan gerilimi bul."
+            },
+            {
+              "text": "Sonra R = V / I. Hesaplanan değer standart değil; bir üstteki standart değeri seç ve akımı o değerle yeniden hesapla."
+            },
+            {
+              "whenValue": 500,
+              "text": "Kaynağın tamamını dirence vermişsin. LED de gerilim “yer”: önce LED gerilimini çıkar."
+            },
+            {
+              "whenValue": 200,
+              "text": "LED’in gerilimini kullanmışsın. Dirence düşen gerilim, kaynak ile LED arasındaki farktır."
+            },
+            {
+              "whenValue": 0.33,
+              "text": "Bu değer kΩ cinsinden olabilir. Cevabı Ω olarak gir."
+            },
+            {
+              "whenValue": 10,
+              "text": "Akım hesaplanan dirençte 10 mA’dir; standart değer daha büyük olduğu için akım biraz düşer."
+            }
+          ],
+          "source": "Slayt 18"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d1-s18-3",
+          "prompt": "12 V’u 3 V’a bölen bir bölücüde R2 = 10 kΩ ise R1 kaç olmalı?",
+          "answers": [
+            {
+              "label": "R1",
+              "value": 30,
+              "unit": "kΩ"
+            }
+          ],
+          "solution": "R1 = 30 kΩ. Sağlama: 12 × 10 / 40 = 3 V.",
+          "hints": [
+            {
+              "text": "Vout = Vin × R2 / (R1 + R2). Önce toplam direnci (R1 + R2) bul, sonra R2’yi çıkar."
+            },
+            {
+              "text": "Kısa yol: R1 üzerinde kalan gerilim ile R2 üzerindeki gerilimin oranı, dirençlerin oranına eşittir."
+            },
+            {
+              "whenValue": 40,
+              "text": "Bu toplam direnç (R1 + R2). R1’i bulmak için R2’yi çıkar."
+            },
+            {
+              "whenValue": 30000,
+              "text": "Değer doğru olabilir ama birim kΩ. Cevabı kΩ olarak gir."
+            }
+          ],
+          "source": "Slayt 18"
+        }
+      ]
+    },
+    {
+      "type": "questions",
+      "title": "Ek sorular 1",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "a1-d1-s19-1",
+          "prompt": "24 V hatta üç adet 10 kΩ direnç paralel bağlı. Toplam akım nedir?",
+          "answers": [
+            {
+              "label": "Bir kolun akımı",
+              "value": 2.4,
+              "unit": "mA"
+            },
+            {
+              "label": "Toplam akım",
+              "value": 7.2,
+              "unit": "mA"
+            }
+          ],
+          "solution": "Her kol 2,4 mA; toplam 7,2 mA.",
+          "hints": [
+            {
+              "text": "Paralelde her kolun gerilimi aynıdır: her direncin uçlarında 24 V var. Önce bir kolun akımını bul."
+            },
+            {
+              "text": "Sonra akım kanunu: hattın taşıdığı akım, kol akımlarının toplamıdır."
+            },
+            {
+              "whenValue": 0.8,
+              "text": "Dirençleri seri bağlı gibi toplamışsın. Paralelde dirençler toplanmaz, akımlar toplanır."
+            },
+            {
+              "whenValue": 0.0072,
+              "text": "Bu değer amper cinsinden. Cevabı mA olarak gir."
+            }
+          ],
+          "source": "Slayt 19"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d1-s19-2",
+          "prompt": "Direnci 0,2 Ω olan bir yoldan 3 A geçiyor. Gerilim düşümü ve kayıp nedir?",
+          "answers": [
+            {
+              "label": "Gerilim düşümü",
+              "value": 0.6,
+              "unit": "V"
+            },
+            {
+              "label": "Kayıp",
+              "value": 1.8,
+              "unit": "W"
+            }
+          ],
+          "solution": "Düşüm 0,6 V, kayıp 3² × 0,2 = 1,8 W.",
+          "hints": [
+            {
+              "text": "Düşüm adımı: V = I × R. Yol da bir dirençtir (Slayt 11)."
+            },
+            {
+              "text": "Kayıp adımı: akım bilindiği için P = I² × R kullan; akımın karesini almayı unutma."
+            },
+            {
+              "whenValue": 15,
+              "text": "Akımı dirence bölmüşsün. Gerilim düşümü akım ile direncin çarpımıdır."
+            },
+            {
+              "whenValue": 0.12,
+              "text": "Direncin karesini almışsın. P = I² × R’de kare akımın üzerindedir."
+            }
+          ],
+          "source": "Slayt 19"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d1-s19-3",
+          "prompt": "Giriş 30 V’a çıksa bile çıkışı 3 V’u geçmeyen bir bölücü tasarla (R2 = 10 kΩ). 24 V’ta çıkış ne olur?",
+          "answers": [
+            {
+              "label": "R1 (standart değer)",
+              "value": 100,
+              "unit": "kΩ",
+              "accept": [
+                90
+              ]
+            },
+            {
+              "label": "24 V’ta çıkış (standart R1 ile)",
+              "value": 2.18,
+              "unit": "V"
+            }
+          ],
+          "solution": "R1 en az 90 kΩ; standart 100 kΩ. 24 V’ta çıkış 2,18 V.",
+          "hints": [
+            {
+              "text": "Hesabı normal değere değil, en kötü duruma göre yap: Vin = 30 V iken Vout = 3 V olacak R1’i bul."
+            },
+            {
+              "text": "Bulduğun en küçük R1’den büyük bir standart değer seç, sonra 24 V için Vout = Vin × R2 / (R1 + R2) ile çıkışı hesapla."
+            },
+            {
+              "whenValue": 70,
+              "text": "Bölücüyü 24 V’a göre hesaplamışsın. Giriş 30 V’a çıkınca bu değerle çıkış 3 V’u geçer."
+            },
+            {
+              "whenValue": 68,
+              "text": "68 kΩ Slayt 16’daki bölücü; Slayt 17’de 30 V’ta 3,85 V verdiğini gördük."
+            },
+            {
+              "whenValue": 3.08,
+              "text": "Bu, 68 kΩ’luk bölücünün çıkışı. Yeni seçtiğin R1 ile hesapla."
+            }
+          ],
+          "source": "Slayt 19"
+        }
+      ]
+    },
+    {
+      "type": "questions",
+      "title": "Ek sorular 2",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "a1-d1-s20-1",
+          "prompt": "12 V ile 3 V, 10 mA’lik mavi bir LED yakılacak. Direnç ve gücü nedir?",
+          "answers": [
+            {
+              "label": "Direnç (standart değer)",
+              "value": 910,
+              "unit": "Ω",
+              "accept": [
+                900
+              ]
+            },
+            {
+              "label": "Direnç gücü",
+              "value": 89,
+              "unit": "mW"
+            }
+          ],
+          "followUp": {
+            "prompt": "Hangi kılıfı seçersin?",
+            "options": [
+              "0603 (100 mW)",
+              "0805 (125 mW)",
+              "1206 (250 mW)"
+            ],
+            "correct": 2
+          },
+          "solution": "R = 9 V / 10 mA = 900 Ω, standart 910 Ω. Güç yaklaşık 89 mW; 1206 seç.",
+          "hints": [
+            {
+              "text": "Önce direncin üzerinde kalan gerilimi bul (kaynak − LED), sonra R = V / I."
+            },
+            {
+              "text": "Güç adımı: dirençteki gerilim × akım. Kılıf için güç, sınırın en fazla yarısı olmalı (Slayt 8)."
+            },
+            {
+              "whenValue": 1200,
+              "text": "LED’in 3 V’unu çıkarmayı unuttun. Dirence kalan gerilimle hesapla."
+            },
+            {
+              "whenValue": 300,
+              "text": "LED’in gerilimini kullanmışsın. Dirence düşen gerilim, kaynak ile LED arasındaki farktır."
+            },
+            {
+              "whenValue": 120,
+              "text": "Gücü kaynağın tamamıyla hesaplamışsın. Direncin gücü, yalnızca direncin üzerindeki gerilimle hesaplanır."
+            },
+            {
+              "whenValue": 0.089,
+              "text": "Bu değer watt cinsinden. Cevabı mW olarak gir."
+            }
+          ],
+          "source": "Slayt 20"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d1-s20-2",
+          "prompt": "0603 kılıflı (100 mW) 4,7 kΩ direnç en fazla kaç volta bağlanabilir?",
+          "answers": [
+            {
+              "label": "En yüksek gerilim",
+              "value": 21.7,
+              "unit": "V"
+            }
+          ],
+          "followUp": {
+            "prompt": "Bu direnç 24 V’ta kullanılabilir mi?",
+            "options": [
+              "Evet",
+              "Hayır"
+            ],
+            "correct": 1
+          },
+          "solution": "V = √(P × R) = √(0,1 × 4700) ≈ 21,7 V. 24 V’ta kullanılamaz.",
+          "hints": [
+            {
+              "text": "P = V² / R formülünü tersten kullan: V² = P × R."
+            },
+            {
+              "text": "Birimleri SI’ya çevir: güç W (100 mW = 0,1 W), direnç Ω (4,7 kΩ = 4700 Ω). Sonra karekök al."
+            },
+            {
+              "whenValue": 470,
+              "text": "P × R’yi buldun ama karekökünü almadın. Bu V²’dir."
+            },
+            {
+              "whenValue": 685.6,
+              "text": "Gücü mW olarak bırakmışsın. 100 mW’ı 0,1 W’a çevir."
+            }
+          ],
+          "source": "Slayt 20"
+        },
+        {
+          "type": "numeric",
+          "id": "a1-d1-s20-3",
+          "prompt": "3,3 V hattında ESP32 120 mA, sensör 15 mA ve üç LED 2’şer mA çekiyor. Regülatör kaç mA vermeli?",
+          "answers": [
+            {
+              "label": "Toplam akım",
+              "value": 141,
+              "unit": "mA"
+            }
+          ],
+          "followUp": {
+            "prompt": "Hangi regülatörü seçersin?",
+            "options": [
+              "Toplam akım kadar olan yeter",
+              "Pay bırakarak en az 300 mA’lik"
+            ],
+            "correct": 1
+          },
+          "solution": "Toplam 141 mA. Pay bırakarak en az 300 mA’lik regülatör seç.",
+          "hints": [
+            {
+              "text": "Akım kanunu (Slayt 12): regülatörün vermesi gereken akım, bütün kolların akımlarının toplamıdır."
+            },
+            {
+              "text": "LED sayısını kontrol et: her LED ayrı bir koldur."
+            },
+            {
+              "whenValue": 137,
+              "text": "Üç LED’i tek LED gibi saymışsın. Her LED kendi akımını çeker."
+            },
+            {
+              "whenValue": 0.141,
+              "text": "Bu değer amper cinsinden. Cevabı mA olarak gir."
+            }
+          ],
+          "source": "Slayt 20"
+        }
+      ]
+    },
+    {
+      "type": "circuit-task",
+      "title": "Devre görevleri",
+      "taskIds": [
+        "a1-d1-kur-cevre",
+        "a1-d1-kur-bolucu",
+        "a1-d1-tasarla-bolucu-30v",
+        "a1-d1-tasarla-gpio-led",
+        "a1-d1-hata-led-direnci"
+      ]
+    },
+    {
+      "type": "realworld",
+      "title": "Masada dene: iki devreyi kur ve ölç",
+      "experimentIds": [
+        "a1-d1-deney"
+      ]
+    }
+  ]
+}

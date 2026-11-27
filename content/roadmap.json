@@ -1,0 +1,473 @@
+{
+  "stages": [
+    {
+      "id": "asama-0",
+      "order": 0,
+      "title": "Hazırlık",
+      "period": "1–2 hafta",
+      "goal": "Çalışma ortamı hazır; ilk deneyi yapabilecek durumdasın.",
+      "available": false,
+      "groups": [
+        {
+          "title": "Ekipman",
+          "goals": [
+            {
+              "id": "a0-h1",
+              "text": "Sıcaklık ayarlı havya, lehim teli, flux, cımbız, lehim pompası/fitili"
+            },
+            {
+              "id": "a0-h2",
+              "text": "Multimetre"
+            },
+            {
+              "id": "a0-h3",
+              "text": "Akım sınırlı ayarlı güç kaynağı (0–30 V)"
+            },
+            {
+              "id": "a0-h4",
+              "text": "Breadboard, jumper kablo, temel direnç/kondansatör/LED seti"
+            },
+            {
+              "id": "a0-h5",
+              "text": "Lojik analizör (8 kanal, USB) ve ST-Link programlayıcı"
+            }
+          ]
+        },
+        {
+          "title": "Yazılım",
+          "goals": [
+            {
+              "id": "a0-h6",
+              "text": "KiCad kuruldu, örnek bir proje açılıp incelendi"
+            },
+            {
+              "id": "a0-h7",
+              "text": "ESP32 için geliştirme ortamı kuruldu, karta 'LED yak-söndür' yüklendi"
+            },
+            {
+              "id": "a0-h8",
+              "text": "STM32CubeIDE kuruldu, Nucleo karta 'LED yak-söndür' yüklendi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asama-1",
+      "order": 1,
+      "title": "Temeller ve ilk kart",
+      "period": "1.–2. ay",
+      "goal": "Kendi çizip lehimlediğin ilk kart çalışıyor.",
+      "available": true,
+      "groups": [
+        {
+          "title": "Teori (hesabı elle yap)",
+          "goals": [
+            {
+              "id": "a1-h1",
+              "text": "Ohm ve Kirchhoff ile LED direnci ve gerilim bölücü hesabı"
+            },
+            {
+              "id": "a1-h2",
+              "text": "RC filtre: zaman sabitini hesapla, sonra ölçerek doğrula"
+            },
+            {
+              "id": "a1-h3",
+              "text": "Diyot, Zener ve TVS'nin farkını ve nerede kullanıldığını açıklayabiliyorum"
+            },
+            {
+              "id": "a1-h4",
+              "text": "MOSFET'i anahtar olarak kullanma: Vgs(th), Rds(on), gate direnci"
+            },
+            {
+              "id": "a1-h5",
+              "text": "Bir regülatör datasheet'ini baştan sona okudum, örnek devresini anladım"
+            }
+          ]
+        },
+        {
+          "title": "Pratik",
+          "goals": [
+            {
+              "id": "a1-h6",
+              "text": "Breadboard'da MOSFET ile 24 V'luk bir yükü sürdüm"
+            },
+            {
+              "id": "a1-h7",
+              "text": "Multimetreyle gerilim, akım ve süreklilik ölçümü yaptım"
+            },
+            {
+              "id": "a1-h8",
+              "text": "Delikli plakete basit bir devre lehimledim"
+            },
+            {
+              "id": "a1-h9",
+              "text": "SMD lehim pratiği: 0805 direnç ve SOIC entegre"
+            }
+          ]
+        },
+        {
+          "title": "KiCad",
+          "goals": [
+            {
+              "id": "a1-h10",
+              "text": "Şematik çizimi ve elektriksel kural kontrolü (ERC)"
+            },
+            {
+              "id": "a1-h11",
+              "text": "Footprint atama ve 2 katmanlı PCB çizimi"
+            },
+            {
+              "id": "a1-h12",
+              "text": "Tasarım kural kontrolü (DRC) hatasız"
+            },
+            {
+              "id": "a1-h13",
+              "text": "Gerber ve delik dosyalarını çıkarıp üreticiye yükledim"
+            }
+          ]
+        },
+        {
+          "title": "Kart 1: 24 V giriş + 3,3 V regülatör + ESP32 modülü + LED + 1 MOSFET çıkışı",
+          "goals": [
+            {
+              "id": "a1-h14",
+              "text": "Şematik tamamlandı ve gözden geçirildi"
+            },
+            {
+              "id": "a1-h15",
+              "text": "PCB çizildi ve sipariş verildi"
+            },
+            {
+              "id": "a1-h16",
+              "text": "Kart lehimlendi, besleme gerilimleri ölçüldü"
+            },
+            {
+              "id": "a1-h17",
+              "text": "Yazılım yüklendi, MOSFET çıkışı yük sürüyor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asama-2",
+      "order": 2,
+      "title": "Gömülü yazılım",
+      "period": "3.–4. ay",
+      "goal": "Bir sensörü okuyup bir çıkışı süren kodu kendin yazabiliyorsun.",
+      "available": false,
+      "groups": [
+        {
+          "title": "Çevre birimleri (ESP32 ve STM32'de)",
+          "goals": [
+            {
+              "id": "a2-h1",
+              "text": "GPIO giriş/çıkış ve harici kesme"
+            },
+            {
+              "id": "a2-h2",
+              "text": "UART ile bilgisayara hata ayıklama mesajı gönderme"
+            },
+            {
+              "id": "a2-h3",
+              "text": "Zamanlayıcı ve PWM çıkışı"
+            },
+            {
+              "id": "a2-h4",
+              "text": "ADC ile gerilim okuma ve gerçek değere çevirme"
+            },
+            {
+              "id": "a2-h5",
+              "text": "I²C ile bir sensör veya EEPROM okuma/yazma"
+            },
+            {
+              "id": "a2-h6",
+              "text": "SPI ile bir cihazla haberleşme"
+            }
+          ]
+        },
+        {
+          "title": "Hata ayıklama",
+          "goals": [
+            {
+              "id": "a2-h7",
+              "text": "Lojik analizörle SPI/I²C hattını izleyip veriyi çözdüm"
+            },
+            {
+              "id": "a2-h8",
+              "text": "STM32'de SWD ile breakpoint koyup değişken izledim"
+            },
+            {
+              "id": "a2-h9",
+              "text": "Basit bir durum makinesi (state machine) yazdım"
+            },
+            {
+              "id": "a2-h10",
+              "text": "Watchdog zamanlayıcısını kurdum ve test ettim"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asama-3",
+      "order": 3,
+      "title": "Güç ve koruma",
+      "period": "5.–6. ay",
+      "goal": "Güç tarafı kanıtlanmış, korumalı bir çıkış kartın var.",
+      "available": false,
+      "groups": [
+        {
+          "title": "Teori (hesabı elle yap)",
+          "goals": [
+            {
+              "id": "a3-h1",
+              "text": "MOSFET iletim kaybı ve sıcaklık artışı hesabı"
+            },
+            {
+              "id": "a3-h2",
+              "text": "Buck regülatör tasarımı: bobin ve kondansatör seçimi"
+            },
+            {
+              "id": "a3-h3",
+              "text": "Ters polarite koruması, TVS ve sigorta seçimi"
+            },
+            {
+              "id": "a3-h4",
+              "text": "Akıma göre PCB yol genişliği hesabı"
+            },
+            {
+              "id": "a3-h5",
+              "text": "Termal via ve bakır alanla soğutma mantığı"
+            }
+          ]
+        },
+        {
+          "title": "Pratik",
+          "goals": [
+            {
+              "id": "a3-h6",
+              "text": "Osiloskop kullanımı: tetikleme, prob ayarı, ölçüm"
+            },
+            {
+              "id": "a3-h7",
+              "text": "Endüktif yükte kapanma darbesini osiloskopla gördüm (diyotlu ve diyotsuz)"
+            }
+          ]
+        },
+        {
+          "title": "Kart 2: 4 kanal korumalı high-side çıkış kartı (haberleşmesiz)",
+          "goals": [
+            {
+              "id": "a3-h8",
+              "text": "Şematik ve PCB tamamlandı, sipariş verildi"
+            },
+            {
+              "id": "a3-h9",
+              "text": "Kart çalıştırıldı, dört kanal da yük sürüyor"
+            },
+            {
+              "id": "a3-h10",
+              "text": "Tam yükte 1 saatlik ısıl test yapıldı, sıcaklıklar kaydedildi"
+            },
+            {
+              "id": "a3-h11",
+              "text": "Kısa devre ve aşırı yük testi yapıldı, kart zarar görmedi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asama-4",
+      "order": 4,
+      "title": "Haberleşme",
+      "period": "7.–9. ay",
+      "goal": "Ethernet ve EtherCAT'i geliştirme kitlerinde çalıştırdın.",
+      "available": false,
+      "groups": [
+        {
+          "title": "Seri ve Ethernet",
+          "goals": [
+            {
+              "id": "a4-h1",
+              "text": "RS485 üzerinden Modbus RTU ile bir cihaz okudum"
+            },
+            {
+              "id": "a4-h2",
+              "text": "W5500 ile Ethernet bağlantısı kurup TCP veri alışverişi yaptım"
+            },
+            {
+              "id": "a4-h3",
+              "text": "Cihazdan sunucuya veri gönderdim (MQTT veya HTTP)"
+            }
+          ]
+        },
+        {
+          "title": "EtherCAT",
+          "goals": [
+            {
+              "id": "a4-h4",
+              "text": "LAN9252 kitinde SPI ile test register'ını okudum"
+            },
+            {
+              "id": "a4-h5",
+              "text": "SOES yığınını derleyip çalıştırdım"
+            },
+            {
+              "id": "a4-h6",
+              "text": "ESI dosyasını Lenze PLC'ye yükledim, slave OP durumuna geçti"
+            },
+            {
+              "id": "a4-h7",
+              "text": "PLC'den PDO ile bir çıkışı sürdüm, arıza bilgisini geri okudum"
+            },
+            {
+              "id": "a4-h8",
+              "text": "Haberleşme kopunca çıkışların kapandığını doğruladım"
+            }
+          ]
+        },
+        {
+          "title": "PCB",
+          "goals": [
+            {
+              "id": "a4-h9",
+              "text": "4 katmanlı kart katman yapısını (stackup) planladım"
+            },
+            {
+              "id": "a4-h10",
+              "text": "100 Ω diferansiyel çift yönlendirmesini öğrendim ve uyguladım"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asama-5",
+      "order": 5,
+      "title": "Projeler",
+      "period": "9.–12. ay",
+      "goal": "HubBox ve EtherCAT mosfet kartı prototip olarak çalışıyor.",
+      "available": false,
+      "groups": [
+        {
+          "title": "HubBox",
+          "goals": [
+            {
+              "id": "a5-h1",
+              "text": "Rev A PCB tasarlandı ve sipariş verildi"
+            },
+            {
+              "id": "a5-h2",
+              "text": "Rev A çalıştırıldı, hatalar listelendi"
+            },
+            {
+              "id": "a5-h3",
+              "text": "Rev B üretildi, PLC'ye uzaktan erişim çalışıyor"
+            },
+            {
+              "id": "a5-h4",
+              "text": "Arkon makinesinde saha denemesi başladı"
+            }
+          ]
+        },
+        {
+          "title": "EtherCAT mosfet kartı",
+          "goals": [
+            {
+              "id": "a5-h5",
+              "text": "Rev A PCB tasarlandı ve sipariş verildi"
+            },
+            {
+              "id": "a5-h6",
+              "text": "Rev A çalıştırıldı, hatalar listelendi"
+            },
+            {
+              "id": "a5-h7",
+              "text": "Lenze PLC ile 24 saat kesintisiz test geçti"
+            },
+            {
+              "id": "a5-h8",
+              "text": "Rev B üretildi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asama-6",
+      "order": 6,
+      "title": "Bağımsızlık",
+      "period": "12.–24. ay",
+      "goal": "Yeni bir cihazı boş sayfadan kendin tasarlayabiliyorsun.",
+      "available": false,
+      "groups": [
+        {
+          "title": "Üçüncü kart (konusunu sen seç)",
+          "goals": [
+            {
+              "id": "a6-h1",
+              "text": "Gereksinimleri ve blok diyagramı kendim yazdım"
+            },
+            {
+              "id": "a6-h2",
+              "text": "Bütün parçaları datasheet'lerden kendim seçtim"
+            },
+            {
+              "id": "a6-h3",
+              "text": "Şematik ve PCB'yi yardımsız tamamladım"
+            },
+            {
+              "id": "a6-h4",
+              "text": "Kart ilk revizyonda büyük ölçüde çalıştı"
+            }
+          ]
+        },
+        {
+          "title": "Olgunlaşma",
+          "goals": [
+            {
+              "id": "a6-h5",
+              "text": "Kendi tasarım kontrol listemi oluşturdum ve her kartta kullanıyorum"
+            },
+            {
+              "id": "a6-h6",
+              "text": "EMC temelleri: filtreleme, topraklama, ön uyumluluk ölçümü"
+            },
+            {
+              "id": "a6-h7",
+              "text": "Bir kart için tam dokümantasyon hazırladım (şema, BOM, test raporu)"
+            },
+            {
+              "id": "a6-h8",
+              "text": "Dördüncü kartı tasarladım"
+            }
+          ]
+        },
+        {
+          "title": "Seviyeye geldiğinin göstergeleri",
+          "goals": [
+            {
+              "id": "a6-h9",
+              "text": "Yeni bir entegrenin datasheet'inden çevre devresini kendim çıkarabiliyorum"
+            },
+            {
+              "id": "a6-h10",
+              "text": "Bir parçanın ne kadar ısınacağını üretmeden önce hesaplayabiliyorum"
+            },
+            {
+              "id": "a6-h11",
+              "text": "Çalışmayan kartta yarım günde sorunun donanımda mı yazılımda mı olduğunu ayırabiliyorum"
+            },
+            {
+              "id": "a6-h12",
+              "text": "Önerilen bir devredeki hatayı gerekçesiyle gösterebiliyorum"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

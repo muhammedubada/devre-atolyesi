@@ -1,0 +1,20 @@
+.view { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.canvas { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2); overflow: hidden; min-width: 0; }
+.scroll { overflow: auto; }
+.svg { display: block; width: 100%; height: 100%; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.svgAuto { height: auto; max-height: 75vh; }
+
+.strip { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-2) var(--space-3); border-radius: var(--radius-2); font-size: var(--fs-sm); line-height: 1.4; border: 1px solid; }
+.stripError { background: var(--danger-soft); border-color: var(--danger); color: var(--ink); }
+.stripWarn { background: var(--warn-soft); border-color: var(--warn); color: var(--ink); }
+.stripIcon { font-family: var(--font-mono); font-weight: 700; flex: none; }
+.stripError .stripIcon { color: var(--danger); }
+.stripWarn .stripIcon { color: var(--warn); }
+
+.statusList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.statusItem { display: flex; gap: var(--space-2); align-items: baseline; font-size: var(--fs-sm); line-height: 1.4; }
+.statusTag { flex: none; font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 1px 6px; border-radius: 3px; color: var(--surface); }
+.tagBurnt { background: var(--danger); }
+.tagWarn { background: var(--warn); }
+.statusName { font-weight: 600; flex: none; }
+.statusMsg { color: var(--ink-2); }

@@ -1,0 +1,45 @@
+/* Şema çizimi: yalnızca tema değişkenleri. */
+.sym { fill: none; stroke: var(--wire); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sym .thin { stroke-width: 1.5; }
+.sym .plate { stroke-width: 3; stroke-linecap: butt; }
+.sym .bodyFill { fill: var(--surface); }
+.sym .solidFill { fill: var(--wire); }
+.sym .noStroke { stroke: none; }
+.sym .live { stroke: var(--wire-live); }
+.burnt .sym, .burnt.sym { stroke: var(--danger); }
+.burnt .sym .solidFill { fill: var(--danger); }
+
+.wire { fill: none; stroke: var(--wire); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wireSelected { stroke: var(--focus); stroke-width: 3; }
+.junction { fill: var(--wire); }
+.dots { fill: none; stroke: var(--wire-live); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 20; pointer-events: none; }
+.arrow { fill: var(--wire-live); pointer-events: none; }
+
+.grid { stroke: var(--grid); stroke-width: 1; }
+.canvasBg { fill: var(--surface); }
+
+.text { font-family: var(--font-sans); font-size: 12px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.label { font-weight: 600; }
+.value { font-family: var(--font-mono); font-size: 11px; fill: var(--ink-2); }
+.current { font-family: var(--font-mono); font-size: 11px; fill: var(--wire-live); font-weight: 500; }
+.volt { font-family: var(--font-mono); font-size: 11px; fill: var(--volt); font-weight: 500; }
+.meterLetter { font-family: var(--font-sans); font-size: 15px; font-weight: 600; fill: var(--ink); stroke: none; }
+.annotation { font-size: 12px; fill: var(--ink-2); }
+
+.tagBurnt { fill: var(--danger); }
+.tagWarn { fill: var(--warn); }
+.tagText { font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: .06em; fill: var(--surface); stroke: none; }
+
+.frameWarn { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.frameBurnt { fill: var(--danger-soft); stroke: var(--danger); stroke-width: 2; }
+.frameHighlight { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.frameSelected { fill: none; stroke: var(--focus); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+.pin { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; }
+.pinHot { fill: var(--focus); stroke: var(--focus); }
+
+.part { outline: none; }
+.part:focus-visible .focusRing { stroke: var(--focus); stroke-width: 2.5; fill: none; }
+.focusRing { fill: none; stroke: none; }
+.clickable { cursor: pointer; }
+.hit { fill: transparent; stroke: none; }

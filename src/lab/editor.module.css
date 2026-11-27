@@ -90,3 +90,11 @@
   .tbText { display: none; }
   .tbKeep .tbText { display: inline; }
 }
+
+/* Potansiyometre kaydırıcısı */
+.sliderRow { display: flex; align-items: center; gap: var(--space-2); }
+.range { flex: 1; min-width: 0; min-height: 32px; accent-color: var(--accent); }
+.range:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.stepBtn { flex: none; width: 40px; height: 40px; border-radius: var(--radius-2); border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-lg); cursor: pointer; }
+.stepBtn:disabled { opacity: .5; cursor: default; }
+.stepBtn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }

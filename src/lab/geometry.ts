@@ -13,6 +13,14 @@
  *   Örnek: led rot 90 → anot üstte, katot altta (akım yukarıdan aşağı).
  * - ground: tek pin (0,0); sembol rot 0'da pinin altına çizilir.
  * - nmos: pin 0 gate (0,0), pin 1 drain (2,−2), pin 2 source (2,2). rot 0'da gate solda, drain yukarıda, source aşağıda.
+ *
+ * Eklenen elemanlar (Ajan 11; mevcut satırlar değişmedi):
+ * - npn: baz (0,0), kollektör (2,−2), emiter (2,2) — nmos ile aynı yerleşim.
+ * - pnp: baz (0,0), kollektör (2,2), emiter (2,−2) — emiter yukarıda (yüksek taraf anahtarı çizimi).
+ * - pmos: gate (0,0), drain (2,2), source (2,−2) — source yukarıda.
+ * - potentiometer: 1. uç (0,0), sürgü (2,−2), 3. uç (4,0).
+ * - relay: bobin+ (0,0), bobin− (0,4), COM (4,0), NO (4,4).
+ * - isource, pulse, fuse, ecap, buzzer, motor: iki uçlu (0,0)–(4,0). isource pin 0 ok ucu (akımın çıktığı uç).
  */
 import type { ElementKind } from '@/engine/types';
 import type { PlacedComponent, GridPoint } from './types';
@@ -35,6 +43,17 @@ export const PIN_OFFSETS: Record<ElementKind, GridPoint[]> = {
   inductor: TWO,
   voltmeter: TWO,
   ammeter: TWO,
+  npn: [{ x: 0, y: 0 }, { x: 2, y: -2 }, { x: 2, y: 2 }],
+  pnp: [{ x: 0, y: 0 }, { x: 2, y: 2 }, { x: 2, y: -2 }],
+  pmos: [{ x: 0, y: 0 }, { x: 2, y: 2 }, { x: 2, y: -2 }],
+  potentiometer: [{ x: 0, y: 0 }, { x: 2, y: -2 }, { x: 4, y: 0 }],
+  isource: TWO,
+  pulse: TWO,
+  fuse: TWO,
+  relay: [{ x: 0, y: 0 }, { x: 0, y: 4 }, { x: 4, y: 0 }, { x: 4, y: 4 }],
+  ecap: TWO,
+  buzzer: TWO,
+  motor: TWO,
 };
 
 export const PIN_NAMES: Record<ElementKind, string[]> = {
@@ -53,6 +72,17 @@ export const PIN_NAMES: Record<ElementKind, string[]> = {
   inductor: ['1', '2'],
   voltmeter: ['+', '−'],
   ammeter: ['giriş', 'çıkış'],
+  npn: ['B', 'C', 'E'],
+  pnp: ['B', 'C', 'E'],
+  pmos: ['G', 'D', 'S'],
+  potentiometer: ['1', 'sürgü', '3'],
+  isource: ['çıkış', 'giriş'],
+  pulse: ['+', '−'],
+  fuse: ['1', '2'],
+  relay: ['bobin+', 'bobin−', 'COM', 'NO'],
+  ecap: ['+', '−'],
+  buzzer: ['+', '−'],
+  motor: ['1', '2'],
 };
 
 export function transform(p: GridPoint, rot: number, flip?: boolean): GridPoint {

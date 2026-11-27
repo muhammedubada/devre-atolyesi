@@ -3,7 +3,7 @@
  */
 import type { ElementResult, ElementStatus, NodeId } from './types';
 import { type Compiled, type SimState, elementIV, nodeV } from './circuit';
-import { DEFAULTS, param, optParam, nmosParams, OFF } from './models';
+import { DEFAULTS, param, optParam, nmosParams, pmosParams, bjtParams, potParams, fuseParams, OFF, ON } from './models';
 import { msg } from './messages';
 
 const RANK: Record<ElementStatus, number> = { ok: 0, warning: 1, burnt: 2 };
@@ -18,7 +18,7 @@ export function rank(s: ElementStatus): number {
 
 export function elementResult(c: Compiled, st: SimState, x: Float64Array, k: number): ElementResult {
   const e = c.elements[k];
-  const { i, v } = elementIV(c, st, x, k);
+  const { i, v, aux } = elementIV(c, st, x, k);
   let p = e.kind === 'vsource' ? param(e, 'V', 0) * i : v * i;
   let status: ElementStatus = 'ok';
   const messages: string[] = [];
@@ -74,6 +74,72 @@ export function elementResult(c: Compiled, st: SimState, x: Float64Array, k: num
       extra = { vgs, on: on ? 1 : 0, tj };
       if (tj > np.tjmax) burn(msg.nmosHot(tj, np.tjmax));
       if (np.vdsMax !== undefined && Math.abs(v) > np.vdsMax) burn(msg.nmosVds(Math.abs(v), np.vdsMax));
+      break;
+    }
+    case 'pmos': {
+      const np = pmosParams(e);
+      const pins = c.pins[k];
+      const vsg = nodeV(x, pins[2]) - nodeV(x, pins[0]);
+      const on = st.pwl[k] !== OFF;
+      if (on) p = i * i * np.rdson;
+      const tj = np.tamb + p * np.rthja;
+      extra = { vsg, on: on ? 1 : 0, tj };
+      if (tj > np.tjmax) burn(msg.pmosHot(tj, np.tjmax));
+      if (np.vdsMax !== undefined && Math.abs(v) > np.vdsMax) burn(msg.pmosVds(Math.abs(v), np.vdsMax));
+      break;
+    }
+    case 'npn': case 'pnp': {
+      const bp = bjtParams(e);
+      const ib = aux?.ib ?? 0, vbe = aux?.vbe ?? 0;
+      p = v * i + vbe * ib;
+      extra = { ib, vbe, region: st.pwl[k] };
+      if (bp.pmax !== undefined && bp.pmax > 0) {
+        if (p > bp.pmax) {
+          burn(msg.bjtBurnt(p, bp.pmax));
+          if (ib > 0.1) messages.push(msg.bjtBaseHint(ib));
+        } else if (p > bp.pmax / 2) { status = 'warning'; messages.push(msg.bjtWarning(p, bp.pmax)); }
+      }
+      break;
+    }
+    case 'potentiometer': {
+      const pp = potParams(e);
+      p = aux?.p ?? 0;
+      extra = { iw: aux?.iw ?? 0, vw: aux?.vw ?? 0 };
+      if (pp.pmax !== undefined && pp.pmax > 0 && p > pp.pmax) burn(msg.potBurnt(p, pp.pmax));
+      break;
+    }
+    case 'isource': {
+      if (Math.abs(v) > 1e4) { status = 'warning'; messages.push(msg.isourceOpen(v)); }
+      break;
+    }
+    case 'pulse': break;
+    case 'fuse': {
+      const blown = st.blown[k] === 1;
+      extra = { blown: blown ? 1 : 0 };
+      if (blown) burn(msg.fuseBlown(st.blowI[k], fuseParams(e).irated));
+      break;
+    }
+    case 'relay': {
+      extra = { closed: st.pwl[k] === ON ? 1 : 0, ic: aux?.ic ?? 0 };
+      break;
+    }
+    case 'ecap': {
+      if (v < -DEFAULTS.ECAP_REVERSE_WARN) { status = 'warning'; messages.push(msg.ecapReverse(v)); }
+      const vmax = optParam(e, 'Vmax');
+      if (vmax !== undefined && vmax > 0 && v > vmax) burn(msg.ecapOverVoltage(v, vmax));
+      break;
+    }
+    case 'buzzer': case 'motor': {
+      const pnom = param(e, 'Pnom', DEFAULTS.LOAD_PNOM);
+      const level = pnom > 0 ? Math.max(0, p) / pnom : 0;
+      if (e.kind === 'buzzer') {
+        extra = { level: v > 0 ? level : 0 };
+        if (v < -0.1) messages.push(msg.buzzerReverse());
+      } else extra = { speed: level, dir: i > 0 ? 1 : i < 0 ? -1 : 0 };
+      if (pnom > 0 && p > DEFAULTS.LOAD_OVER_RATIO * pnom) {
+        status = 'warning';
+        messages.push(msg.overPower(e.kind === 'buzzer' ? 'buzzer' : 'motor', p, pnom));
+      }
       break;
     }
   }

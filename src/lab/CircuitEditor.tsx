@@ -7,7 +7,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type Keyboard
 import type { ElementKind } from '@/engine/types';
 import type { CircuitEditorProps, GridPoint, LabCircuit } from './types';
 import { pinPositions } from './geometry';
-import { ALL_KINDS, PARTS, U } from './parts/catalog';
+import { ALL_KINDS, PARTS, U, centerLetter } from './parts/catalog';
 import { PartSymbol, partTransform } from './parts/Symbol';
 import { Schematic, useDotAnimation } from './Schematic';
 import { useCircuitSim, useReducedMotion } from './hooks';
@@ -60,7 +60,7 @@ function PaletteIcon({ kind }: { kind: ElementKind }) {
   return (
     <svg viewBox={`${b.x0 - pad} ${b.y0 - pad} ${b.x1 - b.x0 + 2 * pad} ${b.y1 - b.y0 + 2 * pad}`} preserveAspectRatio="xMidYMid meet" aria-hidden>
       <g className={sc.sym}><PartSymbol kind={kind} params={PARTS[kind].defaults} /></g>
-      {(kind === 'voltmeter' || kind === 'ammeter') && <text x={40} y={5} textAnchor="middle" className={sc.meterLetter}>{kind === 'voltmeter' ? 'V' : 'A'}</text>}
+      {centerLetter(kind) && <text x={40} y={5} textAnchor="middle" className={sc.meterLetter}>{centerLetter(kind)}</text>}
     </svg>
   );
 }
@@ -407,6 +407,14 @@ export function CircuitEditor({ value, onChange, palette, readOnly = false, live
     if (k === 'Enter' && draftRef.current) { e.preventDefault(); onDoubleClick(); return; }
     if (k === '+' || k === '=') { zoomAt(1.2, size.w / 2, size.h / 2); return; }
     if (k === '-') { zoomAt(1 / 1.2, size.w / 2, size.h / 2); return; }
+    if (k === ' ' && selPart && selPart.kind === 'potentiometer' && !readOnly) {
+      // Boşluk: sürgüyü %10 ilerlet (sonda başa döner); Shift+Boşluk geri
+      e.preventDefault();
+      const cur = Math.round((selPart.params.pos ?? 0.5) * 10) / 10;
+      const next = e.shiftKey ? (cur <= 0 ? 1 : cur - 0.1) : (cur >= 1 ? 0 : cur + 0.1);
+      commit(setParams(valueRef.current, selPart.id, { params: { pos: Math.round(next * 10) / 10 } }));
+      return;
+    }
     if (k === ' ' && selPart && (selPart.kind === 'switch' || selPart.kind === 'button') && !readOnly) {
       e.preventDefault();
       const p = selPart.kind === 'switch' ? 'closed' : 'pressed';

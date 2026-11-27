@@ -6,7 +6,7 @@ import { useEffect, type KeyboardEvent, type RefObject } from 'react';
 import type { LabCircuit, PlacedComponent, NetlistMapping, GridPoint } from './types';
 import { pinPositions } from './geometry';
 import { PartSymbol, partTransform } from './parts/Symbol';
-import { U, valueText, kindName } from './parts/catalog';
+import { U, valueText, kindName, centerLetter } from './parts/catalog';
 import { componentBox } from './editOps';
 import { junctions, voltageAnchors, type EdgeCurrent, type WireGraph } from './wireGraph';
 import { CURRENT_EPS, dotSpeed, type SimFrame, type ElementFrame } from './sim';
@@ -42,7 +42,11 @@ function currentText(c: PlacedComponent, r: ElementFrame | undefined): string | 
   const pins = pinPositions(c);
   let from: GridPoint, to: GridPoint;
   if (c.kind === 'nmos') { from = pins[1]; to = pins[2]; }
-  else if (c.kind === 'vsource') { from = pins[1]; to = pins[0]; } // kaynağın içinde − → +
+  else if (c.kind === 'pmos') { from = pins[2]; to = pins[1]; }
+  else if (c.kind === 'npn') { from = pins[1]; to = pins[2]; }
+  else if (c.kind === 'pnp') { from = pins[2]; to = pins[1]; }
+  else if (c.kind === 'potentiometer') { from = pins[0]; to = pins[2]; }
+  else if (c.kind === 'vsource' || c.kind === 'pulse' || c.kind === 'isource') { from = pins[1]; to = pins[0]; } // kaynağın içinde − → +
   else { from = pins[0]; to = pins[1]; }
   if (r.i < 0) [from, to] = [to, from];
   const dx = to.x - from.x, dy = to.y - from.y;
@@ -50,7 +54,12 @@ function currentText(c: PlacedComponent, r: ElementFrame | undefined): string | 
   return `${glyph} ${fmtSI(Math.abs(r.i), 'A')}`;
 }
 
-const STATUS_WORD = { warning: 'SINIRDA', burnt: 'YANDI' } as const;
+const STATUS_WORD = { warning: 'SINIRDA', burnt: 'YANDI', blown: 'ATTI' } as const;
+
+/** Durum etiketi sözcüğü: sigorta "yanmaz", atar */
+export function statusWord(kind: PlacedComponent['kind'], status: 'warning' | 'burnt'): string {
+  return kind === 'fuse' && status === 'burnt' ? STATUS_WORD.blown : STATUS_WORD[status];
+}
 
 export function describePart(c: PlacedComponent, r?: ElementFrame): string {
   const parts = [`${c.label ?? c.id}: ${kindName(c.kind)}`];
@@ -60,13 +69,12 @@ export function describePart(c: PlacedComponent, r?: ElementFrame): string {
   else if (c.kind === 'ammeter' && r) parts.push(`okuma ${fmtSI(r.i, 'A')}`);
   else if (r && Math.abs(r.i) >= CURRENT_EPS && c.kind !== 'ground') parts.push(`akım ${fmtSI(Math.abs(r.i), 'A')}`);
   if (r?.status === 'warning') parts.push(`Sınırda: ${r.messages.join(' ')}`);
-  if (r?.status === 'burnt') parts.push(`YANDI: ${r.messages.join(' ')}`);
+  if (r?.status === 'burnt') parts.push(`${statusWord(c.kind, 'burnt')}: ${r.messages.join(' ')}`);
   if (c.locked) parts.push('kilitli');
   return parts.join(', ');
 }
 
-function Tag({ x, y, kind, anchor }: { x: number; y: number; kind: 'warning' | 'burnt'; anchor: 'start' | 'middle' }) {
-  const word = STATUS_WORD[kind];
+function Tag({ x, y, kind, anchor, word = STATUS_WORD[kind] }: { x: number; y: number; kind: 'warning' | 'burnt'; anchor: 'start' | 'middle'; word?: string }) {
   const w = word.length * 7 + 10;
   const x0 = anchor === 'middle' ? x - w / 2 : x;
   return (
@@ -104,8 +112,8 @@ function PartTexts({ c, r, showCurrent, sim, obstacles }: { c: PlacedComponent; 
   const cur = sim && showCurrent && c.kind !== 'ammeter' ? currentText(c, r) : null;
   const status = sim && r && r.status !== 'ok' ? r.status : null;
   const mid = { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 };
-  const letter = c.kind === 'voltmeter' ? 'V' : c.kind === 'ammeter' ? 'A' : null;
-  const center = c.kind === 'voltmeter' || c.kind === 'ammeter' ? (() => { const p = pinPositions(c); return { x: ((p[0].x + p[1].x) / 2) * U, y: ((p[0].y + p[1].y) / 2) * U }; })() : mid;
+  const letter = centerLetter(c.kind);
+  const center = letter ? (() => { const p = pinPositions(c); return { x: ((p[0].x + p[1].x) / 2) * U, y: ((p[0].y + p[1].y) / 2) * U }; })() : mid;
 
   const out: JSX.Element[] = [];
   if (letter) out.push(<text key="l" x={center.x} y={center.y + 5} textAnchor="middle" className={s.meterLetter} aria-hidden>{letter}</text>);
@@ -126,12 +134,12 @@ function PartTexts({ c, r, showCurrent, sim, obstacles }: { c: PlacedComponent; 
     const anchor = onLeft ? 'end' : 'start';
     let y = mid.y - ((total - 1) * 14) / 2 + 4;
     lines.forEach((ln, i) => { out.push(<text key={`v${i}`} x={x} y={y} textAnchor={anchor} className={ln.cls} aria-hidden>{ln.t}</text>); y += 14; });
-    if (status) out.push(<Tag key="tag" x={onLeft ? x - 59 : x} y={y} kind={status} anchor="start" />);
+    if (status) out.push(<Tag key="tag" x={onLeft ? x - 59 : x} y={y} kind={status} anchor="start" word={statusWord(c.kind, status)} />);
   } else {
     let y = b.y0 - 10;
     if (value) { out.push(<text key="val" x={mid.x} y={y} textAnchor="middle" className={cx(s.text, s.value)} aria-hidden>{value}</text>); y -= 13; }
     if (label) { out.push(<text key="lab" x={mid.x} y={y} textAnchor="middle" className={cx(s.text, s.label)} aria-hidden>{label}</text>); y -= 15; }
-    if (status) out.push(<Tag key="tag" x={mid.x} y={y + 2} kind={status} anchor="middle" />);
+    if (status) out.push(<Tag key="tag" x={mid.x} y={y + 2} kind={status} anchor="middle" word={statusWord(c.kind, status)} />);
     if (cur) out.push(<text key="cur" x={mid.x} y={b.y1 + 19} textAnchor="middle" className={cx(s.text, s.current)} aria-hidden>{cur}</text>);
   }
   return <>{out}</>;
@@ -192,7 +200,13 @@ export function Schematic(p: SchematicProps) {
           const hl = p.highlight?.has(c.id);
           const interactive = !!p.onActivate || p.focusable;
           const bright = r?.extra?.brightness;
-          const on = c.kind === 'nmos' && !!r?.extra?.on;
+          const on = (c.kind === 'nmos' || c.kind === 'pmos') ? !!r?.extra?.on : (c.kind === 'npn' || c.kind === 'pnp') ? !!r?.extra?.region : false;
+          const symState = {
+            brightness: c.kind === 'led' || c.kind === 'load' ? bright : undefined, on,
+            closed: c.kind === 'relay' ? !!r?.extra?.closed : undefined,
+            blown: c.kind === 'fuse' ? !!r?.extra?.blown : undefined,
+            level: c.kind === 'buzzer' ? r?.extra?.level : c.kind === 'motor' ? r?.extra?.speed : undefined,
+          };
           return (
             <g key={c.id} className={cx(s.part, status === 'burnt' && s.burnt, p.onActivate && s.clickable)}
               data-part={c.id}
@@ -209,7 +223,7 @@ export function Schematic(p: SchematicProps) {
               {p.selectedId === c.id && <rect x={b.x0 - 7} y={b.y0 - 7} width={b.x1 - b.x0 + 14} height={b.y1 - b.y0 + 14} rx={5} className={s.frameSelected} />}
               <rect x={b.x0 - 3} y={b.y0 - 3} width={b.x1 - b.x0 + 6} height={b.y1 - b.y0 + 6} rx={4} className={interactive ? s.focusRing : s.hit} />
               <g className={s.sym} transform={partTransform(c)}>
-                <PartSymbol kind={c.kind} params={c.params} state={{ brightness: c.kind === 'led' || c.kind === 'load' ? bright : undefined, on }} />
+                <PartSymbol kind={c.kind} params={c.params} state={symState} />
               </g>
             </g>
           );

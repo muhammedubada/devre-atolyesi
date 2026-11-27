@@ -18,3 +18,4 @@
 .itemText { display: flex; flex-direction: column; min-width: 0; }
 .itemName { overflow-wrap: anywhere; }
 .itemActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.scopeSec { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2); min-width: 0; }

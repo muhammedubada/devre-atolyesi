@@ -45,7 +45,7 @@ export function useCircuitSim(circuit: LabCircuit, opts: { enabled: boolean; res
       const id = pk.slice(0, sep), pin = Number(pk.slice(sep + 1));
       const r = frame.el[id];
       const kind = kindOf.get(id);
-      return r && kind ? pinInflow(kind, pin, r.i) : 0;
+      return r && kind ? pinInflow(kind, pin, r.i, r.extra) : 0;
     });
   }, [frame, graph, circuit]);
   return { mapping, graph, frame, currents };

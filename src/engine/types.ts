@@ -21,7 +21,19 @@ export type ElementKind =
   | 'load'      // lamba / genel yük. nodes: [a, b]. params: R, Pnom? (anma gücü; parlaklık P/Pnom)
   | 'inductor'  // nodes: [a, b]. params: L, I0?
   | 'voltmeter' // nodes: [artı, eksi]. İdeal (sonsuz direnç). Okuma: v
-  | 'ammeter';  // nodes: [giriş, çıkış]. 0 V kaynak. Okuma: i (giriş→çıkış)
+  | 'ammeter'   // nodes: [giriş, çıkış]. 0 V kaynak. Okuma: i (giriş→çıkış)
+  // ---- Eklenen elemanlar (Ajan 11). Mevcut türlerin pin sırası ve parametreleri değişmedi.
+  | 'npn'       // nodes: [baz, kollektör, emiter]. params: beta (100), Vbe (0,7), VceSat (0,2), Pmax?. i = Ic (kollektöre giren), v = Vce
+  | 'pnp'       // nodes: [baz, kollektör, emiter]. params: beta, Vbe (|VEB|, 0,7), VceSat (|VEC(sat)|, 0,2), Pmax?. i = Ic (kollektörden çıkan), v = Vec
+  | 'pmos'      // nodes: [gate, drain, source]. params: Vth (büyüklük; |VSG| ≥ |Vth| iletim), Rdson, RthJA, Tamb, TjMax?, Vds_max?. i = source→drain, v = Vsd
+  | 'potentiometer' // nodes: [1, sürgü (orta uç), 3]. params: R (toplam), pos (0..1; 1-sürgü direnci = R·pos), Pmax?. i = 1. uca giren, v = V1 − V3
+  | 'isource'   // DC akım kaynağı. nodes: [çıkış (ok ucu), giriş]. params: I. i = çıkış ucundan devreye verilen akım (= I), v = Vçıkış − Vgiriş
+  | 'pulse'     // kare dalga kaynağı. nodes: [artı, eksi]. params: Vlow, Vhigh, f (Hz), duty (0..1), delay? (s). t∈[0, duty·T) yüksek. DC: t = 0 değeri. i, p vsource gibi
+  | 'fuse'      // sigorta. nodes: [a, b]. params: Irated (anma akımı), R? (iç direnç). |i| > Irated olunca açılır (attı), kalıcı
+  | 'relay'     // röle. nodes: [bobin+, bobin−, ortak (COM), NO]. params: Rcoil, Ion (çekme akımı), Ioff? (bırakma akımı). i, v, p bobine ait
+  | 'ecap'      // kutuplu (elektrolitik) kondansatör. nodes: [artı, eksi]. params: C, V0?, Vmax? (anma gerilimi)
+  | 'buzzer'    // buzzer (yük). nodes: [artı, eksi]. params: R, Pnom
+  | 'motor';    // DC motor (yük, zıt EMK yok). nodes: [a, b]. params: R, Pnom
 
 export type NodeId = string;
 
@@ -50,7 +62,12 @@ export interface ElementResult {
   status: ElementStatus;
   /** Türkçe, kullanıcıya gösterilebilir açıklamalar (uyarı/yanma nedeni). Renk tek başına anlam taşımaz. */
   messages: string[];
-  /** Türe özgü ek bilgiler: nmos → { vgs, on (0|1), tj }, led → { brightness 0..1 }, diyotlar → { conducting 0|1 }, load → { brightness } */
+  /**
+   * Türe özgü ek bilgiler: nmos → { vgs, on (0|1), tj }, led → { brightness 0..1 }, diyotlar → { conducting 0|1 }, load → { brightness }
+   * Eklenenler: npn/pnp → { ib, vbe, region (0 kesim, 1 aktif, 2 doyum) }, pmos → { vsg, on, tj },
+   * potentiometer → { iw (sürgüye giren akım), vw (Vsürgü − V3) }, fuse → { blown 0|1 }, relay → { closed 0|1, ic (COM→NO) },
+   * ecap → {}, buzzer → { level 0..1+ }, motor → { speed 0..1+ (P/Pnom), dir (±1) }
+   */
   extra?: Record<string, number>;
 }
 

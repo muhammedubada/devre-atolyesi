@@ -97,3 +97,12 @@ Slayt 37'deki VF farkı (0,3 A'de 0,4 V, 9 A'de 0,5 V) akıma bağlı bir fark o
 - Görev kontrolüne yönsüz “iki düğüm arasında” bağlantı kontrolü ve tür listesi (`kind: ['diode', 'schottky']`).
 - Yedek içe aktarmada onay adımı; “JSON yükle”de kilitli parçaların korunması.
 - Aşama 2'nin içeriği hazır olunca aynı şemayla ders dosyaları eklemek (kod değişikliği gerekmez).
+
+## 8. Güncelleme (28 Kasım 2026): tasarım, özellikler, yeni elemanlar
+
+- **Tasarım:** açık temada "tezgâh kâğıdı", koyu temada "osiloskop ekranı" kimliği; yeni ana sayfa, kenar çubuğu, mobil alt çubuk. Karşıtlık testleri geçiyor.
+- **Yeni özellikler** (`src/features`): komut paleti (Ctrl+K), formül defteri (`/formuller`, yazdırılabilir), tekrar listesi (`/tekrar`), devre galerisi (`/galeri`, içerikteki 59 devre), odak zamanlayıcı (`/odak`, isteğe bağlı günlük notu). Tekrar ve odak ayarları JSON yedeğine girer.
+- **Yeni devre elemanları:** NPN ve PNP transistör, P-MOSFET, potansiyometre, akım kaynağı, kare dalga kaynağı, sigorta, röle, elektrolitik kondansatör, buzzer, DC motor. Laboratuvarda 4 kanallı osiloskop (zaman analizi) ve `#/lab?devre=<id>` ile devre açma.
+- **Yeni varsayımlar** (kaynakta yok): β = 100, VBE = 0,7 V, VCE(sat) = 0,2 V, BJT Pmax 0,5 W; PMOS |Vth| 2 V, RDS(on) 0,1 Ω; potansiyometre 10 kΩ; akım kaynağı 10 mA; kare dalga 0/5 V 1 kHz %50; sigorta 1 A; röle bobini 100 Ω, çekme 30 mA, bırakma 15 mA; elektrolitik 100 µF 25 V; buzzer 200 Ω 0,125 W; motor 10 Ω 2,5 W.
+- **Sınırlar:** BJT'de ters çalışma ve Early etkisi yok; röle bobininde endüktans ve NC kontak yok; sigortada I²t yok; motorda zıt EMK yok; op-amp yok.
+- **Testler:** 527 birim testi ve 55 uçtan uca testin hepsi geçiyor.

@@ -18,7 +18,7 @@ export const LabCircuitSchema = z.object({
   components: z.array(
     z.object({
       id: z.string(),
-      kind: z.enum(['vsource', 'ground', 'resistor', 'capacitor', 'switch', 'button', 'diode', 'schottky', 'zener', 'led', 'nmos', 'load', 'inductor', 'voltmeter', 'ammeter']),
+      kind: z.enum(['vsource', 'ground', 'resistor', 'capacitor', 'switch', 'button', 'diode', 'schottky', 'zener', 'led', 'nmos', 'load', 'inductor', 'voltmeter', 'ammeter', 'npn', 'pnp', 'pmos', 'potentiometer', 'isource', 'pulse', 'fuse', 'relay', 'ecap', 'buzzer', 'motor']),
       x: z.number(),
       y: z.number(),
       rot: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]),

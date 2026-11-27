@@ -1,6 +1,7 @@
 /** Simülasyon hata şeridi ve parça durum listesi (renk + metin) */
 import type { LabCircuit } from './types';
 import type { SimFrame } from './sim';
+import { statusWord } from './Schematic';
 import s from './view.module.css';
 
 export function SimNotes({ frame, circuit }: { frame: SimFrame | null; circuit: LabCircuit }) {
@@ -29,7 +30,7 @@ export function SimNotes({ frame, circuit }: { frame: SimFrame | null; circuit: 
         <ul className={s.statusList}>
           {bad.map(({ c, r }) => (
             <li key={c.id} className={s.statusItem}>
-              <span className={`${s.statusTag} ${r.status === 'burnt' ? s.tagBurnt : s.tagWarn}`}>{r.status === 'burnt' ? 'YANDI' : 'SINIRDA'}</span>
+              <span className={`${s.statusTag} ${r.status === 'burnt' ? s.tagBurnt : s.tagWarn}`}>{r.status === 'burnt' ? statusWord(c.kind, 'burnt') : 'SINIRDA'}</span>
               <span className={s.statusName}>{c.label ?? c.id}</span>
               <span className={s.statusMsg}>{r.messages.join(' ') || (r.status === 'burnt' ? 'Parça yandı.' : '')}</span>
             </li>

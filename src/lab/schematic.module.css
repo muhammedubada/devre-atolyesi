@@ -6,6 +6,7 @@
 .sym .solidFill { fill: var(--wire); }
 .sym .noStroke { stroke: none; }
 .sym .live { stroke: var(--wire-live); }
+.sym .liveFill { fill: var(--warn-soft); }
 .burnt .sym, .burnt.sym { stroke: var(--danger); }
 .burnt .sym .solidFill { fill: var(--danger); }
 

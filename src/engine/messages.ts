@@ -86,4 +86,28 @@ export const msg = {
     `MOSFET aşırı ısındı ve yandı: çip sıcaklığı ${fmtNum(tj)} °C, sınır ${fmtNum(tjmax)} °C (Tj = ortam + P × RθJA).`,
   nmosVds: (vds: number, vmax: number) =>
     `MOSFET delinir: drain–source gerilimi ${fmtSI(vds, 'V')}, sınır ${fmtSI(vmax, 'V')}.`,
+  // ---- Eklenen elemanlar
+  bjtBurnt: (p: number, pmax: number) =>
+    `Transistör aşırı ısındı ve yandı: harcanan güç ${fmtSI(p, 'W')}, sınır ${fmtSI(pmax, 'W')} (P = VCE × IC + VBE × IB).`,
+  bjtWarning: (p: number, pmax: number) =>
+    `Uyarı: transistörün gücü ${fmtSI(p, 'W')}, sınırın (${fmtSI(pmax, 'W')}) yarısını aşıyor. Transistörü doyuma sok ya da daha güçlü bir kılıf seç.`,
+  bjtBaseHint: (ib: number) =>
+    `Baz akımı çok büyük (${fmtSI(ib, 'A')}): baza seri bir direnç koy.`,
+  pmosHot: (tj: number, tjmax: number) =>
+    `P-kanal MOSFET aşırı ısındı ve yandı: çip sıcaklığı ${fmtNum(tj)} °C, sınır ${fmtNum(tjmax)} °C (Tj = ortam + P × RθJA).`,
+  pmosVds: (vds: number, vmax: number) =>
+    `P-kanal MOSFET delinir: source–drain gerilimi ${fmtSI(vds, 'V')}, sınır ${fmtSI(vmax, 'V')}.`,
+  potBurnt: (p: number, pmax: number) =>
+    `Potansiyometre yandı: harcanan güç ${fmtSI(p, 'W')}, sınır ${fmtSI(pmax, 'W')}. Sürgü uca çok yakınken akım küçük dirençten geçer.`,
+  isourceOpen: (v: number) =>
+    `Akım kaynağının uçlarında akımın geçeceği yol yok: uçlar arası gerilim ${fmtSI(v, 'V')} gibi gerçekçi olmayan bir değere çıktı. Kaynağı bir yükle kapat.`,
+  fuseBlown: (i: number, irated: number) =>
+    `Sigorta attı: akım ${fmtSI(Math.abs(i), 'A')}, anma akımı ${fmtSI(irated, 'A')}. Sigorta devreyi açarak kabloyu ve parçaları korudu; arızayı gider ve sigortayı değiştir.`,
+  ecapReverse: (v: number) =>
+    `Elektrolitik kondansatör ters bağlı: artı ucu eksi ucundan ${fmtSI(-v, 'V')} daha düşük. Ters gerilimde ısınır ve patlayabilir; + ucunu yüksek gerilime bağla.`,
+  ecapOverVoltage: (v: number, vmax: number) =>
+    `Elektrolitik kondansatör anma gerilimini aştı ve bozuldu: ${fmtSI(v, 'V')} > ${fmtSI(vmax, 'V')}. Daha yüksek gerilimli kondansatör seç.`,
+  buzzerReverse: () => 'Buzzer ters bağlı: kutuplu (aktif) buzzer ters gerilimde ses çıkarmaz; + ucunu yüksek gerilime bağla.',
+  overPower: (name: string, p: number, pnom: number) =>
+    `Uyarı: ${name} anma gücünün çok üstünde çalışıyor (${fmtSI(p, 'W')}, anma ${fmtSI(pnom, 'W')}). Isınır ve ömrü kısalır.`,
 };

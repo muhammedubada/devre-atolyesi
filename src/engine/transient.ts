@@ -4,11 +4,12 @@
  * t = 0 örneği çok küçük bir adımla (dt·1e-6) çözülür: kondansatör gerilimi ve bobin akımı korunur.
  * Anahtar/buton durumu t ≥ toggleAt olduğunda ters çevrilir.
  * Yanma durumu kalıcıdır: herhangi bir anda yanan eleman 'final' içinde de yanık görünür.
+ * Kare dalga kaynağı her adımda t anındaki değeri verir; atan sigorta sonraki adımlarda da açıktır; röle durumu adımdan adıma taşınır (histerezis).
  */
 import type { ElementResult, Netlist, NodeId, SimError, TransientOptions, TransientResult } from './types';
-import { compile, checkShorts, findFloating, newState, solvePWL } from './circuit';
+import { compile, checkShorts, findFloating, newState, solveFull } from './circuit';
 import { MnaSystem } from './mna';
-import { switchClosedAt, isSwitchLike, param } from './models';
+import { switchClosedAt, isSwitchLike, isCapLike, param } from './models';
 import { errors } from './messages';
 import { elementResult, nodeVoltages, rank } from './results';
 
@@ -27,7 +28,7 @@ export function solveTransient(netlist: Netlist, opts: TransientOptions): Transi
   const swIdx: number[] = [];
   c.elements.forEach((e, k) => {
     if (isSwitchLike(e.kind)) swIdx.push(k);
-    if (e.kind === 'capacitor') st.capV[k] = param(e, 'V0', 0);
+    if (isCapLike(e.kind)) st.capV[k] = param(e, 'V0', 0);
     if (e.kind === 'inductor') st.indI[k] = param(e, 'I0', 0);
   });
 
@@ -63,14 +64,15 @@ export function solveTransient(netlist: Netlist, opts: TransientOptions): Transi
       lastKey = key;
     }
     st.h = s === 0 ? dt * 1e-6 : time - (s - 1) * dt;
-    const r = solvePWL(c, st, sys);
+    st.time = time;
+    const r = solveFull(c, st, sys);
     if ('error' in r) return { ok: false, error: r.error };
     const x = r.x;
     const res = c.elements.map((_, k) => elementResult(c, st, x, k));
     // Durumu ilerlet
     if (s > 0) {
       c.elements.forEach((e, k) => {
-        if (e.kind === 'capacitor') st.capV[k] = res[k].v;
+        if (isCapLike(e.kind)) st.capV[k] = res[k].v;
         else if (e.kind === 'inductor') st.indI[k] = res[k].i;
       });
     }

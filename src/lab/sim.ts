@@ -71,6 +71,12 @@ export function frameFromTransient(tr: Extract<TransientResult, { ok: true }>, t
     const extra = fin?.extra ? { ...fin.extra } : undefined;
     const c = byId.get(id);
     if (c && extra && 'brightness' in extra) extra.brightness = brightnessOf(c, i, p);
+    if (c && extra && (c.kind === 'buzzer' || c.kind === 'motor')) {
+      const pn = c.params.Pnom ?? D.LOAD_PNOM;
+      const lv = pn > 0 ? Math.max(0, p) / pn : 0;
+      if (c.kind === 'buzzer') extra.level = v > 0 ? lv : 0;
+      else { extra.speed = lv; extra.dir = i > 0 ? 1 : i < 0 ? -1 : 0; }
+    }
     el[id] = { i, v, p, status: fin?.status ?? 'ok', messages: fin?.messages ?? [], extra };
   }
   return { ok: true, warnings: base.warnings, nodeV, el };
@@ -90,14 +96,20 @@ function brightnessOf(c: PlacedComponent, i: number, p: number): number {
 
 /**
  * Pinden parçanın içine giren akım (motorun işaret kuralından):
- * iki uçlular i: nodes[0] → nodes[1] (pin 0'dan girer); vsource i: artı uçtan devreye verilen (pin 0'dan çıkar);
- * nmos i: drain → source; ampermetre giriş → çıkış; voltmetre ve GND 0.
+ * iki uçlular i: nodes[0] → nodes[1] (pin 0'dan girer); vsource/pulse/isource i: artı (çıkış) uçtan devreye verilen (pin 0'dan çıkar);
+ * nmos i: drain → source; pmos i: source → drain; ampermetre giriş → çıkış; voltmetre ve GND 0.
+ * Çok uçlular ek akımları `extra`dan okur: npn/pnp ib, potansiyometre iw, röle ic.
  */
-export function pinInflow(kind: ElementKind, pin: number, i: number): number {
+export function pinInflow(kind: ElementKind, pin: number, i: number, extra?: Record<string, number>): number {
   switch (kind) {
     case 'ground': case 'voltmeter': return 0;
-    case 'vsource': return pin === 0 ? -i : i;
+    case 'vsource': case 'pulse': case 'isource': return pin === 0 ? -i : i;
     case 'nmos': return pin === 1 ? i : pin === 2 ? -i : 0;
+    case 'pmos': return pin === 2 ? i : pin === 1 ? -i : 0;
+    case 'npn': { const ib = extra?.ib ?? 0; return pin === 0 ? ib : pin === 1 ? i : -(i + ib); }
+    case 'pnp': { const ib = extra?.ib ?? 0; return pin === 0 ? -ib : pin === 1 ? -i : i + ib; }
+    case 'potentiometer': { const iw = extra?.iw ?? 0; return pin === 0 ? i : pin === 1 ? iw : -(i + iw); }
+    case 'relay': { const ic = extra?.ic ?? 0; return pin === 0 ? i : pin === 1 ? -i : pin === 2 ? ic : -ic; }
     default: return pin === 0 ? i : -i;
   }
 }

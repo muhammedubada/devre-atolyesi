@@ -1,8 +1,13 @@
-/** Serbest laboratuvar (/lab): editör, kaydet/aç/sil, JSON (editör araç çubuğunda), temizle. */
-import { useId, useState } from 'react';
+/**
+ * Serbest laboratuvar (/lab): editör, kaydet/aç/sil, JSON (editör araç çubuğunda), temizle, osiloskop (zaman analizi).
+ * Adres çubuğundan devre açma: `#/lab?devre=<kayıtlı devre id>` (saveLabCircuit'in döndürdüğü id).
+ */
+import { useEffect, useId, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Button, Eyebrow } from '@/ui';
 import { useProgress } from '@/store/progress';
 import { CircuitEditor } from './CircuitEditor';
+import { Oscilloscope } from './Oscilloscope';
 import type { LabCircuit } from './types';
 import s from './lab.module.css';
 
@@ -36,6 +41,27 @@ export function LabScreen() {
   const saveLabCircuit = useProgress((st) => st.saveLabCircuit);
   const deleteLabCircuit = useProgress((st) => st.deleteLabCircuit);
   const nameId = useId();
+  const scopeId = useId();
+  const [scopeOpen, setScopeOpen] = useState(false);
+  const [editorKey, setEditorKey] = useState(0);
+  const hydrated = useProgress((st) => st.hydrated);
+  const [params] = useSearchParams();
+  const wanted = params.get('devre');
+  const loadedFor = useRef<string | null>(null);
+  // Adresteki kayıtlı devreyi aç (her id için bir kez; depo yüklendikten sonra)
+  useEffect(() => {
+    if (!wanted || loadedFor.current === wanted) return;
+    const item = saved[wanted];
+    if (item) {
+      loadedFor.current = wanted;
+      setCircuit(item.circuit);
+      setEditorKey((k) => k + 1); // editör yeniden kurulsun ve devreyi görünüme sığdırsın
+      setNote(`“${item.name}” açıldı.`);
+    } else if (hydrated) {
+      loadedFor.current = wanted;
+      setNote('Adresteki kayıtlı devre bulunamadı (silinmiş ya da başka bir tarayıcıda kaydedilmiş olabilir). Örnek devre gösteriliyor.');
+    }
+  }, [wanted, saved, hydrated]);
   const list = Object.entries(saved).sort((a, b) => b[1].savedAt.localeCompare(a[1].savedAt));
 
   const doSave = () => {
@@ -58,6 +84,7 @@ export function LabScreen() {
         <div className={s.actions}>
           <Button variant="primary" onClick={() => { setSaving((x) => !x); setNote(null); }} aria-expanded={saving}>Kaydet</Button>
           <Button onClick={() => { setCircuit(SAMPLE_CIRCUIT); setNote('Örnek devre yüklendi (24 V, 10 kΩ).'); }}>Örnek devre</Button>
+          <Button onClick={() => setScopeOpen((x) => !x)} aria-expanded={scopeOpen} aria-controls={scopeId}>{scopeOpen ? 'Osiloskobu kapat' : 'Osiloskop'}</Button>
           <Button variant="danger" onClick={() => { setCircuit(EMPTY); setNote('Tuval temizlendi. Geri almak için Ctrl+Z.'); }} disabled={!circuit.components.length && !circuit.wires.length}>Temizle</Button>
         </div>
       </div>
@@ -73,7 +100,14 @@ export function LabScreen() {
       )}
       {note && <p className={s.note} role="status">{note}</p>}
 
-      <CircuitEditor value={circuit} onChange={setCircuit} live height="max(520px, calc(100vh - 230px))" />
+      <CircuitEditor key={editorKey} value={circuit} onChange={setCircuit} live height="max(520px, calc(100vh - 230px))" />
+
+      {scopeOpen && (
+        <section id={scopeId} aria-labelledby={`${scopeId}-h`} className={s.scopeSec}>
+          <h2 id={`${scopeId}-h`} className={s.h2}>Zaman analizi / osiloskop</h2>
+          <Oscilloscope circuit={circuit} />
+        </section>
+      )}
 
       <section aria-labelledby="saved-h" className={s.saved}>
         <h2 id="saved-h" className={s.h2}>Kayıtlı devreler <span className={s.count}>{list.length}</span></h2>

@@ -29,6 +29,24 @@ export class MnaSystem {
     if (a >= 0 && b >= 0) { A[a * n + b] -= G; A[b * n + a] -= G; }
   }
 
+  /**
+   * Gerilim kontrollü akım kaynağı: elemanın içinden op'den on'a akan akım i = gm·(v_cp − v_cn) + I0.
+   * (BJT'nin aktif bölgedeki Ic = β·Ib bağıntısı bu biçimde damgalanır.)
+   */
+  stampVCCS(op: number, on: number, cp: number, cn: number, gm: number, I0 = 0): void {
+    const n = this.size, A = this.A;
+    if (op >= 0) {
+      if (cp >= 0) A[op * n + cp] += gm;
+      if (cn >= 0) A[op * n + cn] -= gm;
+      this.b[op] -= I0;
+    }
+    if (on >= 0) {
+      if (cp >= 0) A[on * n + cp] -= gm;
+      if (cn >= 0) A[on * n + cn] += gm;
+      this.b[on] += I0;
+    }
+  }
+
   /** Düğümden GND'ye iletkenlik. */
   stampShunt(a: number, G: number): void {
     if (a >= 0) this.A[a * this.size + a] += G;

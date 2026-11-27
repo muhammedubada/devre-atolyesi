@@ -645,7 +645,8 @@
     "brief": "İşlemcinin 3,3 V’luk çıkış pininden kırmızı bir LED’i yaklaşık 2 mA ile yak.",
     "requirements": [
       "LED akımı yaklaşık 2 mA (1,84–2,06 mA)",
-      "Direnç 0603 kılıf; gücü 0603 sınırının yarısını (50 mW) geçmesin",
+      "Direncin kılıfı seçili olsun (0603, 0805 ya da 1206)",
+      "Direnç gücü kılıf sınırının en fazla yarısı olsun",
       "Yanan parça olmasın"
     ],
     "hints": [
@@ -753,14 +754,26 @@
             "message": "LED akımı yaklaşık 2 mA (1,84–2,06 mA) olmalı."
           },
           {
-            "type": "element",
+            "type": "pkg",
             "target": {
               "kind": "resistor"
             },
-            "field": "p",
-            "abs": true,
-            "max": 0.05,
-            "message": "Direnç gücü 0603 sınırının yarısını (50 mW) geçmemeli."
+            "oneOf": [
+              "0603",
+              "0805",
+              "1206"
+            ],
+            "message": "Direnç için bir SMD kılıf seç (0603, 0805 ya da 1206)."
+          },
+          {
+            "type": "status",
+            "target": {
+              "kind": "resistor"
+            },
+            "allowed": [
+              "ok"
+            ],
+            "message": "Direnç gücü kılıf sınırının yarısını aşıyor (Slayt 8)."
           },
           {
             "type": "no-burnt",
@@ -785,7 +798,7 @@
     "hints": [
       "Dirençteki güç: 22 V × 4,7 mA = 103 mW. 0603’ün sınırı 100 mW.",
       "İki yol var: daha büyük kılıf (1206, 250 mW) ya da daha büyük direnç (akımı 2 mA’e düşür).",
-      "“Güç payı” senaryosu dirençteki gücü iki katına çıkarır; o durumda da yanmıyorsa güç, sınırın yarısının altındadır."
+      "Kural (Slayt 8): hesaplanan güç, kılıf sınırının en fazla yarısı olmalı."
     ],
     "source": "Slayt 14",
     "start": {
@@ -921,6 +934,16 @@
             "message": "Direnç hâlâ yanıyor: kılıf sınırı hesaplanan güçten küçük."
           },
           {
+            "type": "status",
+            "target": {
+              "kind": "resistor"
+            },
+            "allowed": [
+              "ok"
+            ],
+            "message": "Direnç gücü kılıf sınırının yarısını aşıyor: daha büyük kılıf seç ya da direnci büyüt (Slayt 8)."
+          },
+          {
             "type": "element",
             "target": {
               "id": "LED1"
@@ -931,26 +954,8 @@
             "message": "LED akımı 2–5 mA arasında olmalı."
           }
         ]
-      },
-      {
-        "name": "Güç payı: dirençteki güç iki katı",
-        "overrides": [
-          {
-            "target": {
-              "id": "V1"
-            },
-            "param": "V",
-            "value": 33.1
-          }
-        ],
-        "checks": [
-          {
-            "type": "no-burnt",
-            "message": "Güç payı yetersiz: direnç gücü kılıf sınırının yarısını aşıyor. Daha büyük kılıf seç ya da direnci büyüt."
-          }
-        ]
       }
     ],
-    "explanation": "4,7 kΩ ile dirençteki güç 103 mW; 0603 (100 mW) yetmez, 0805 (125 mW) sınırda. İki doğru çözüm: 4,7 kΩ’u 1206 kılıfa (250 mW) almak ya da direnci 10 kΩ yapıp akımı 2 mA’e düşürmek (48 mW, 0603’ün yarısının altında). “Güç payı” senaryosu kaynağı 33,1 V’a çıkararak dirençteki gerilimi √2 katına, gücü iki katına çıkarır; direnç orada da yanmıyorsa normal güç sınırın yarısının altındadır."
+    "explanation": "4,7 kΩ ile dirençteki güç 103 mW; 0603 (100 mW) yetmez, 0805 (125 mW) sınırda. İki doğru çözüm: 4,7 kΩ’u 1206 kılıfa (250 mW) almak ya da direnci 10 kΩ yapıp akımı 2 mA’e düşürmek (48 mW, 0603’ün yarısının altında). 0805’te 4,7 kΩ yanmaz ama güç sınırın yarısını aştığı için kabul edilmez."
   }
 ]

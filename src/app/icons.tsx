@@ -20,7 +20,10 @@ export const IconLock = P('M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3');
 export const IconCheck = P('M5 12l5 5 9-10');
 export const Logo = () => (
   <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden>
-    <rect width="64" height="64" rx="14" fill="var(--ink)" />
-    <path d="M8 32h12l4-8 8 16 8-16 4 8h12" fill="none" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    <rect x="1" y="1" width="62" height="62" rx="16" style={{ fill: 'var(--logo-bg)', stroke: 'var(--logo-edge)' }} strokeWidth="2" />
+    <path d="M12 16h40M12 48h40M16 12v40M48 12v40" style={{ stroke: 'var(--volt)', opacity: 0.16 }} strokeWidth="1.5" fill="none" />
+    <path d="M9 34h10l4-10 7 20 7-24 6 14h12" fill="none" style={{ stroke: 'var(--accent)' }} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="9" cy="34" r="3.5" style={{ fill: 'var(--logo-bg)', stroke: 'var(--volt)' }} strokeWidth="2.5" />
+    <circle cx="55" cy="34" r="3.5" style={{ fill: 'var(--logo-bg)', stroke: 'var(--volt)' }} strokeWidth="2.5" />
   </svg>
 );

@@ -2,27 +2,40 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--ink);
+  margin: 0; background-color: var(--bg); color: var(--ink);
   font-family: var(--font-sans); font-size: var(--fs-md); line-height: var(--lh);
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1;
 }
-h1, h2, h3, h4 { margin: 0 0 var(--space-3); line-height: 1.25; font-weight: 600; }
-h1 { font-size: var(--fs-2xl); } h2 { font-size: var(--fs-xl); } h3 { font-size: var(--fs-lg); }
-p { margin: 0 0 var(--space-3); }
-a { color: var(--accent); }
+h1, h2, h3, h4 { margin: 0 0 var(--space-3); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: var(--fs-display); line-height: 1.1; letter-spacing: -0.03em; }
+h2 { font-size: var(--fs-xl); } h3 { font-size: var(--fs-lg); }
+p { margin: 0 0 var(--space-3); text-wrap: pretty; }
+a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; transition: color var(--dur-fast) var(--ease); }
+a:hover { text-decoration-thickness: 2px; }
 code, .mono, kbd { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+:not(pre) > code { font-size: .92em; padding: .05em .35em; border-radius: var(--radius-1); background: var(--surface-2); border: 1px solid var(--border); }
+kbd { font-size: .85em; padding: .1em .45em; border-radius: var(--radius-1); background: var(--surface); border: 1px solid var(--border-strong); box-shadow: inset 0 -1px 0 var(--border-strong); }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+::selection { background: var(--accent-soft); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.skip-link { position: absolute; inset-inline-start: var(--space-3); inset-block-start: -60px; z-index: 100; padding: var(--space-2) var(--space-4); background: var(--surface); color: var(--ink); border: 2px solid var(--focus); border-radius: var(--radius-2); font-weight: 600; text-decoration: none; }
+input[type='checkbox'], input[type='radio'], input[type='range'], progress { accent-color: var(--accent); }
+
+/* İnce kaydırma çubukları */
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+
+.skip-link { position: absolute; inset-inline-start: var(--space-3); inset-block-start: -60px; z-index: 100; padding: var(--space-2) var(--space-4); background: var(--surface); color: var(--ink); border: 2px solid var(--focus); border-radius: var(--radius-2); font-weight: 600; text-decoration: none; box-shadow: var(--shadow-lg); }
 .skip-link:focus { inset-block-start: var(--space-3); }
 main:focus { outline: none; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Hareketi azalt: hem sistem ayarı hem uygulama ayarı */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 :root[data-reduced-motion='true'] *, :root[data-reduced-motion='true'] *::before, :root[data-reduced-motion='true'] *::after {
-  animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+  animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important;
 }

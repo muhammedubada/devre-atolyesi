@@ -13,21 +13,23 @@ export function SettingsScreen() {
 
   return (
     <div className={s.page}>
-      <div><Eyebrow>Ayarlar</Eyebrow><h1>Ayarlar ve yedek</h1></div>
+      <div className={s.head}><div><Eyebrow>Ayarlar</Eyebrow><h1>Ayarlar ve yedek</h1></div></div>
       <Card title="Görünüm">
-        <fieldset style={{ border: 0, padding: 0, margin: '0 0 16px' }}>
-          <legend className={s.muted}>{t('settings.theme')}</legend>
-          <div className={s.row}>
+        <fieldset className={s.fieldset}>
+          <legend className={s.legend}>{t('settings.theme')}</legend>
+          <div className={s.segmented}>
             {(['system', 'light', 'dark'] as ThemePref[]).map((th) => (
-              <label key={th} className={s.row} style={{ gap: 6 }}>
-                <input type="radio" name="theme" checked={settings.theme === th} onChange={() => setSettings({ theme: th })} /> {t(`settings.theme.${th}`)}
+              <label key={th} className={s.choice}>
+                <input type="radio" name="theme" checked={settings.theme === th} onChange={() => setSettings({ theme: th })} />
+                <span className={s.swatch} data-theme-swatch={th} aria-hidden="true" />
+                {t(`settings.theme.${th}`)}
               </label>
             ))}
           </div>
         </fieldset>
-        <label className={s.row} style={{ gap: 8 }}>
+        <label className={s.check}>
           <input type="checkbox" checked={settings.reducedMotion} onChange={(e) => setSettings({ reducedMotion: e.target.checked })} />
-          {t('settings.motion')} <span className={s.muted}>(akım noktaları durur, değerler metin olarak kalır)</span>
+          <span>{t('settings.motion')} <span className={s.muted}>(akım noktaları durur, değerler metin olarak kalır)</span></span>
         </label>
       </Card>
       <Card title="Veriler">

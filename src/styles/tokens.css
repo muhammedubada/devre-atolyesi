@@ -1,70 +1,110 @@
-/* Tasarım belirteçleri. Bileşenler yalnızca bu değişkenleri kullanır. */
+/* Tasarım belirteçleri. Bileşenler yalnızca bu değişkenleri kullanır.
+ * Kimlik: laboratuvar tezgâhı (açık) ve osiloskop ekranı (koyu). Vurgu bakır iz, gerilim fosfor yeşili-mavi. */
 :root {
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
-  --space-5: 24px; --space-6: 32px; --space-7: 48px;
-  --radius-1: 4px; --radius-2: 8px; --radius-3: 12px;
-  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 18px; --fs-xl: 22px; --fs-2xl: 28px;
-  --lh: 1.5;
-  --dur-fast: 120ms; --dur: 220ms; --ease: cubic-bezier(.2,.7,.2,1);
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-1: 6px; --radius-2: 10px; --radius-3: 14px; --radius-4: 20px; --radius-pill: 999px;
+  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 18px; --fs-xl: 22px; --fs-2xl: 30px;
+  --fs-display: clamp(30px, 2.2vw + 18px, 42px);
+  --lh: 1.55;
+  --tracking-tight: -0.02em; --tracking-wide: .1em;
+  --dur-fast: 140ms; --dur: 240ms; --dur-slow: 480ms;
+  --ease: cubic-bezier(.2,.7,.2,1); --ease-out: cubic-bezier(.16,1,.3,1);
 
-  /* Açık tema (varsayılan) */
-  --bg: #eef0ec;
-  --surface: #fbfbf9;
-  --surface-2: #f2f3ef;
-  --border: #d5d8d0;
-  --border-strong: #868981;
-  --ink: #1b1f22;
-  --ink-2: #4a5157;
-  --ink-3: #666d73;
-  --accent: #a55000;        /* akım, vurgu (slaytlardaki turuncu) */
+  /* Açık tema (varsayılan): tezgâh kâğıdı */
+  --bg: #ecefeb;
+  --surface: #fbfcfa;
+  --surface-2: #f1f4f0;
+  --surface-3: #e5e9e3;
+  --border: #d4dad3;
+  --border-strong: #7a857e;
+  --ink: #131b18;
+  --ink-2: #414c47;
+  --ink-3: #5a6560;
+  --accent: #a14d00;        /* akım, vurgu (bakır) */
+  --accent-2: #d97a1c;      /* yalnızca süs geçişlerinde */
   --accent-ink: #ffffff;
-  --accent-soft: #fbe7d3;
-  --volt: #00748a;          /* gerilim etiketleri */
+  --accent-soft: #fbe6d2;
+  --volt: #00707f;          /* gerilim etiketleri */
+  --volt-soft: #d6eef0;
   --ok: #1e763b;  --ok-soft: #dcefe2;
   --warn: #925f00; --warn-soft: #f7ecd0;
   --danger: #b3261e; --danger-soft: #f6dcda;
-  --grid: #e3e5df;
-  --wire: #2b3135;
-  --wire-live: #a55000;
+  --grid: #e1e5df;
+  --wire: #26302c;
+  --wire-live: #a14d00;
   --focus: #0b63ce;
-  --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 2px 8px rgb(0 0 0 / .05);
+  --shadow-sm: 0 1px 2px rgb(20 30 25 / .06);
+  --shadow: 0 1px 2px rgb(20 30 25 / .05), 0 4px 14px -4px rgb(20 30 25 / .08);
+  --shadow-lg: 0 2px 4px rgb(20 30 25 / .04), 0 18px 40px -12px rgb(20 30 25 / .18);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / .7);
+  --scrim: rgb(10 16 14 / .42);
+  --logo-bg: #17211e;       /* logo yongası iki temada da koyu */
+  --logo-edge: #17211e;
+  --swatch-light: #fbfcfa; --swatch-dark: #11181c; /* tema seçicideki örnekler, iki temada aynı */
   color-scheme: light;
+
+  /* Türetilmiş belirteçler (iki temada da yukarıdaki değerlerden hesaplanır) */
+  --texture: color-mix(in srgb, var(--ink) 5%, transparent);
+  --texture-strong: color-mix(in srgb, var(--ink) 9%, transparent);
+  --hairline: color-mix(in srgb, var(--ink) 9%, transparent);
+  --glow: color-mix(in srgb, var(--accent) 22%, transparent);
+  --glow-volt: color-mix(in srgb, var(--volt) 18%, transparent);
+  --surface-glass: color-mix(in srgb, var(--surface) 80%, transparent);
+  --accent-grad: linear-gradient(135deg, var(--accent-2), var(--accent) 55%);
+  --accent-tint: color-mix(in srgb, var(--accent) 8%, var(--surface));
 }
 
 :root[data-theme='dark'] {
-  --bg: #121417;
-  --surface: #1a1d21;
-  --surface-2: #22262b;
-  --border: #30353b;
-  --border-strong: #6b737b;
-  --ink: #e7e9ea;
-  --ink-2: #b3b9be;
-  --ink-3: #8a9197;
-  --accent: #f08a24;
+  --bg: #0a0f12;
+  --surface: #11181c;
+  --surface-2: #172025;
+  --surface-3: #1e292f;
+  --border: #253139;
+  --border-strong: #63727b;
+  --ink: #e6ecee;
+  --ink-2: #adb9be;
+  --ink-3: #8b989e;
+  --accent: #f39539;
+  --accent-2: #ffbf73;
   --accent-ink: #1a1206;
-  --accent-soft: #3a2712;
-  --volt: #7fd1c7;
-  --ok: #6fcf8e;  --ok-soft: #173322;
-  --warn: #e7b54a; --warn-soft: #3a2f12;
-  --danger: #f2837a; --danger-soft: #3d1a18;
-  --grid: #1f2327;
-  --wire: #c9ced2;
-  --wire-live: #f08a24;
+  --accent-soft: #392410;
+  --volt: #6fd8ca;
+  --volt-soft: #0f2c2b;
+  --ok: #6fcf8e;  --ok-soft: #13301e;
+  --warn: #e7b54a; --warn-soft: #352b10;
+  --danger: #f2837a; --danger-soft: #3b1a19;
+  --grid: #172126;
+  --wire: #c9d3d7;
+  --wire-live: #f39539;
   --focus: #6aa8ff;
-  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 4px 14px rgb(0 0 0 / .3);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+  --shadow: 0 1px 2px rgb(0 0 0 / .45), 0 6px 18px -6px rgb(0 0 0 / .5);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / .4), 0 24px 48px -16px rgb(0 0 0 / .7);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / .045);
+  --scrim: rgb(0 0 0 / .58);
+  --logo-bg: #0d1518;
+  --logo-edge: #3a4850;
+  --swatch-light: #fbfcfa; --swatch-dark: #11181c;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']):not([data-theme='dark']) {
-    --bg: #121417; --surface: #1a1d21; --surface-2: #22262b; --border: #30353b; --border-strong: #6b737b;
-    --ink: #e7e9ea; --ink-2: #b3b9be; --ink-3: #8a9197; --accent: #f08a24; --accent-ink: #1a1206; --accent-soft: #3a2712;
-    --volt: #7fd1c7; --ok: #6fcf8e; --ok-soft: #173322; --warn: #e7b54a; --warn-soft: #3a2f12; --danger: #f2837a; --danger-soft: #3d1a18;
-    --grid: #1f2327; --wire: #c9ced2; --wire-live: #f08a24; --focus: #6aa8ff;
-    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 4px 14px rgb(0 0 0 / .3);
+    --bg: #0a0f12; --surface: #11181c; --surface-2: #172025; --surface-3: #1e292f; --border: #253139; --border-strong: #63727b;
+    --ink: #e6ecee; --ink-2: #adb9be; --ink-3: #8b989e; --accent: #f39539; --accent-2: #ffbf73; --accent-ink: #1a1206; --accent-soft: #392410;
+    --volt: #6fd8ca; --volt-soft: #0f2c2b; --ok: #6fcf8e; --ok-soft: #13301e; --warn: #e7b54a; --warn-soft: #352b10; --danger: #f2837a; --danger-soft: #3b1a19;
+    --grid: #172126; --wire: #c9d3d7; --wire-live: #f39539; --focus: #6aa8ff;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+    --shadow: 0 1px 2px rgb(0 0 0 / .45), 0 6px 18px -6px rgb(0 0 0 / .5);
+    --shadow-lg: 0 2px 4px rgb(0 0 0 / .4), 0 24px 48px -16px rgb(0 0 0 / .7);
+    --highlight: inset 0 1px 0 rgb(255 255 255 / .045);
+    --scrim: rgb(0 0 0 / .58);
+    --logo-bg: #0d1518; --logo-edge: #3a4850;
+    --swatch-light: #fbfcfa; --swatch-dark: #11181c;
     color-scheme: dark;
   }
 }

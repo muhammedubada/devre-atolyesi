@@ -1,8 +1,10 @@
-.page { display: flex; flex-direction: column; gap: var(--space-5); }
-.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
-.lead { color: var(--ink-2); max-width: 70ch; margin: 0; }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-4); }
-.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+/* Dersler ve ayarlar ekranları. Yalnızca tokens.css değişkenleri; mantıksal CSS özellikleri. */
+.page { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); padding-block-end: var(--space-2); }
+.head h1 { font-size: var(--fs-display); line-height: 1.1; letter-spacing: -0.03em; margin: var(--space-2) 0 var(--space-3); }
+.lead { color: var(--ink-2); font-size: var(--fs-lg); line-height: 1.5; max-width: 66ch; margin: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-4); }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-4); }
 .stat { font-family: var(--font-mono); font-size: var(--fs-2xl); font-weight: 500; line-height: 1; }
 .muted { color: var(--ink-3); font-size: var(--fs-sm); }
 .row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
@@ -15,6 +17,44 @@
 .goal:last-child { border-bottom: 0; }
 .goal input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex: none; }
 .goalDone { color: var(--ink-3); text-decoration: line-through; }
-.lessonRow { display: grid; grid-template-columns: 44px 1fr auto; gap: var(--space-4); align-items: center; padding: var(--space-4); text-decoration: none; color: inherit; border-bottom: 1px solid var(--border); }
-.lessonRow:hover { background: var(--surface-2); }
-.lessonNo { font-family: var(--font-mono); font-size: var(--fs-xl); color: var(--accent); text-align: center; }
+
+/* ---------- Ders listesi ---------- */
+.cardLocked { background: var(--surface-2); box-shadow: none; }
+.lessonList { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-1); }
+.lessonRow { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: var(--space-4); align-items: center; padding: var(--space-3) var(--space-4);
+  text-decoration: none; color: inherit; border: 1px solid var(--border); border-radius: var(--radius-2); background: var(--surface);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease), border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+.lessonRow:hover { transform: translateX(3px); border-color: var(--accent); box-shadow: var(--shadow); background: var(--accent-tint); }
+.lessonRow:hover .lessonTitle { color: var(--accent); }
+.lessonNo { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-2); font-family: var(--font-mono); font-size: var(--fs-lg); font-weight: 500;
+  color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent); }
+.lessonDone .lessonNo { color: var(--ok); background: var(--ok-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 25%, transparent); }
+.lessonActive { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.lessonActive::before { content: ''; position: absolute; inset-block: var(--space-3); inset-inline-start: -1px; width: 3px; border-radius: 3px; background: var(--accent-grad); }
+.lessonTitle { font-weight: 600; transition: color var(--dur-fast) var(--ease); }
+.lessonBar { max-width: 280px; margin-top: 6px; }
+
+/* ---------- Ayarlar ---------- */
+.fieldset { border: 0; padding: 0; margin: 0 0 var(--space-4); min-width: 0; }
+.legend { padding: 0; margin-bottom: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--ink-3); }
+.segmented { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.choice { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4) 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+  background: var(--surface); cursor: pointer; font-weight: 500; transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease); }
+.choice:hover { background: var(--surface-2); }
+.choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+.choice input { margin: 0; width: 16px; height: 16px; }
+.swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border-strong); flex: none; }
+.swatch[data-theme-swatch='light'] { background: var(--swatch-light); }
+.swatch[data-theme-swatch='dark'] { background: var(--swatch-dark); }
+.swatch[data-theme-swatch='system'] { background: linear-gradient(135deg, var(--swatch-light) 50%, var(--swatch-dark) 50%); }
+.check { display: flex; align-items: flex-start; gap: var(--space-3); min-height: 32px; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
+
+@media (max-width: 560px) {
+  .head h1 { margin-block-end: var(--space-2); }
+  .lead { font-size: var(--fs-md); }
+  .lessonRow { grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-1) var(--space-3); padding: var(--space-3); }
+  .lessonRow > :last-child { grid-column: 2; justify-self: start; }
+  .lessonNo { width: 40px; height: 40px; font-size: var(--fs-md); }
+  .lessonRow:hover { transform: none; }
+}

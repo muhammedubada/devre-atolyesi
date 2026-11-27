@@ -22,7 +22,7 @@ Telefondan denemek için: `npm run dev -- --host`, ardından telefonda bilgisaya
 | `npm test` | Birim testleri (motor, doğrulayıcılar, içerik şeması) |
 | `npm run build` | Üretim derlemesi (`dist/`, çevrimdışı çalışan PWA) |
 | `npm run preview` | Derlenmiş sürümü yerelde aç |
-| `npm run e2e` | Uçtan uca testler (Playwright) |
+| `npm run e2e` | Uçtan uca testler (Playwright). İlk seferde bir kez: `npx playwright install chromium` |
 
 ## Klasörler
 
@@ -30,3 +30,7 @@ Telefondan denemek için: `npm run dev -- --host`, ardından telefonda bilgisaya
 - `src/engine/`: simülasyon motoru (MNA, saf TypeScript, testli).
 - `src/lab/`: devre editörü ve çizimi. `src/lesson/`: ders oynatıcı. `src/tasks/`, `src/realworld/`: görevler ve masadaki deneyler.
 - `docs/`: görev tanımı, plan, mimari kuralları.
+
+## Durum
+
+Aşama 1 tamamen hazır (6 ders + Pratik, KiCad, Kart 1). Diğer aşamalar yol haritasında işaretlenebilir, dersleri “yakında”. Ayrıntılı durum, test sonuçları, varsayımlar ve kaynak tutarsızlıkları: `docs/RAPOR.md`. Denetim bulguları: `docs/DENETIM.md`.

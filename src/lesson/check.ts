@@ -15,7 +15,19 @@ export interface AnswerSpec {
 
 export interface HintSpec {
   whenValue?: number;
+  /** Seçmeli soruda bu seçenek (0 tabanlı) işaretlenince */
+  whenOption?: number;
   text: string;
+}
+
+/** Genel ipucu: belirli bir değere ya da seçeneğe bağlı olmayan */
+const isGeneral = (h: HintSpec) => h.whenValue === undefined && h.whenOption === undefined;
+
+function nextGeneral(hints: HintSpec[], generalIndex: number): PickedHint | null {
+  const general = hints.filter(isGeneral);
+  if (!general.length) return null;
+  const idx = Math.min(Math.max(0, generalIndex), general.length - 1);
+  return { text: general[idx].text, kind: 'general' };
 }
 
 export type PartVerdict = 'empty' | 'invalid' | 'correct' | 'wrong';
@@ -56,8 +68,8 @@ export function checkAnswers(answers: AnswerSpec[], raws: string[]): CheckResult
 
 export interface PickedHint {
   text: string;
-  /** 'value': girilen yanlış değere özel ipucu; 'general': sıradaki genel ipucu */
-  kind: 'value' | 'general';
+  /** 'value': girilen yanlış değere özel; 'option': seçilen seçeneğe özel; 'general': sıradaki genel ipucu */
+  kind: 'value' | 'option' | 'general';
 }
 
 /**
@@ -71,10 +83,17 @@ export function pickHint(hints: HintSpec[], wrongValues: number[], generalIndex:
     const w = h.whenValue;
     if (wrongValues.some((v) => near(v, w, DEFAULT_TOLERANCE))) return { text: h.text, kind: 'value' };
   }
-  const general = hints.filter((h) => h.whenValue === undefined);
-  if (!general.length) return null;
-  const idx = Math.min(Math.max(0, generalIndex), general.length - 1);
-  return { text: general[idx].text, kind: 'general' };
+  return nextGeneral(hints, generalIndex);
+}
+
+/**
+ * Seçmeli soruda (ya da followUp'ta) yanlış seçimden sonra gösterilecek ipucu:
+ * önce whenOption seçilen seçenekle eşleşen ipucu, yoksa sıradaki genel ipucu.
+ */
+export function pickOptionHint(hints: HintSpec[], option: number, generalIndex: number): PickedHint | null {
+  const h = hints.find((x) => x.whenOption === option);
+  if (h) return { text: h.text, kind: 'option' };
+  return nextGeneral(hints, generalIndex);
 }
 
 /** Bu kadar yanlıştan sonra "Çözümü göster" düğmesi açılır. */

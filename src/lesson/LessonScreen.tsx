@@ -133,7 +133,7 @@ function LessonPlayer({ lesson, isFixture }: { lesson: Lesson; isFixture: boolea
           {lesson.needs && <div><dt>Gerekenler</dt><dd>{lesson.needs}</dd></div>}
         </dl>
         <div className={s.headProgress}>
-          <ProgressBar value={Math.round(status.ratio * 100)} max={100} showValue={false} label="Ders ilerlemesi" />
+          <ProgressBar value={Math.round(status.ratio * 100)} max={100} showValue={false} hideLabel label="Ders ilerlemesi" />
           <span className={s.muted}>
             <span className="num">{opened + 1}/{lesson.sections.length}</span> bölüm açık · <span className="num">{status.questionsCorrect}/{status.questionsTotal}</span> soru
             {status.tasksTotal > 0 && <> · <span className="num">{status.tasksDone}/{status.tasksTotal}</span> görev</>}

@@ -1,5 +1,5 @@
 /** Çözümlü örnek: adımlar tek tek açılır; tahmin istenen adımda önce kullanıcı sonucu girer. */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Button, NumberInput, RichText } from '@/ui';
 import { CircuitView } from '@/lab';
 import { fmtNum } from '@/i18n';
@@ -22,6 +22,7 @@ export function WorkedExampleSection({ section, lessonId, index }: SectionProps<
   const [draft, setDraft] = useState('');
   const [invalid, setInvalid] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
+  const invalidId = useId();
   const focusStep = useRef<number | null>(null);
 
   // Kullanıcı bir adım açtığında odağı o adıma taşı (klavye ve ekran okuyucu için).
@@ -81,11 +82,11 @@ export function WorkedExampleSection({ section, lessonId, index }: SectionProps<
             </div>
             <div className={s.answerRow}>
               <NumberInput label={`${next.predict.label ?? 'Tahmin'} (${next.predict.unit})`} unit={next.predict.unit} value={draft}
-                onChange={(v) => { setDraft(v); setInvalid(false); }} onEnter={submit} state={invalid ? 'bad' : undefined} />
+                onChange={(v) => { setDraft(v); setInvalid(false); }} onEnter={submit} state={invalid ? 'bad' : undefined} describedBy={invalid ? invalidId : undefined} />
               <Button variant="primary" onClick={submit}>Kontrol et</Button>
               <Button variant="ghost" onClick={() => reveal({ skipped: true })}>Atla, adımı aç</Button>
             </div>
-            {invalid && <p className={s.fbBad} role="status">Bir sayı gir (ondalık için virgül: 2,4).</p>}
+            {invalid && <p id={invalidId} className={s.fbBad} role="status">Bir sayı gir (ondalık için virgül: 2,4).</p>}
           </div>
         ) : (
           <div className={s.answerRow}>

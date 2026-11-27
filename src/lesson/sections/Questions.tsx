@@ -1,9 +1,9 @@
 /** Sorular: sayısal (çok parçalı, isteğe bağlı ek seçenek sorusu) ve seçmeli. */
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Badge, Button, Callout, NumberInput, RichText } from '@/ui';
 import type { Question } from '@/schema/content';
 import { useProgress, type QuestionState } from '@/store/progress';
-import { checkAnswers, pickHint, REVEAL_AFTER, type PartVerdict } from '../check';
+import { checkAnswers, pickHint, pickOptionHint, REVEAL_AFTER, type PartVerdict } from '../check';
 import s from '../lesson.module.css';
 import type { SectionProps } from '../types';
 
@@ -42,6 +42,8 @@ function QHead({ n, prompt, st, source }: { n: number; prompt: string; st?: Ques
 }
 
 const FU = 'followUp:';
+/** İçerikte uygun ipucu yoksa gösterilen nötr metin */
+const FALLBACK_OPTION_HINT = 'Soruyu yeniden oku ve seçenekleri hesabınla karşılaştır.';
 
 function NumericQ({ q, n, lessonId }: { q: NumericQuestion; n: number; lessonId: string }) {
   const [st, record] = useQuestion(lessonId, q.id);
@@ -53,6 +55,11 @@ function NumericQ({ q, n, lessonId }: { q: NumericQuestion; n: number; lessonId:
   const [incomplete, setIncomplete] = useState(false);
   const savedFu = saved.find((x) => x.startsWith(FU));
   const [fuPick, setFuPick] = useState<number | null>(savedFu ? Number(savedFu.slice(FU.length)) : null);
+  const [fuHint, setFuHint] = useState<string | null>(null);
+  const [fuGeneralShown, setFuGeneralShown] = useState(0);
+  const uid = useId();
+  const partFbId = (i: number) => `${uid}-fb-${i}`;
+  const hintId = `${uid}-hint`;
 
   const attempts = st?.attempts ?? 0;
   const wrongCount = st?.correct ? 0 : attempts;
@@ -85,6 +92,12 @@ function NumericQ({ q, n, lessonId }: { q: NumericQuestion; n: number; lessonId:
     if (!q.followUp) return;
     setFuPick(i);
     const ok = i === q.followUp.correct;
+    if (ok) setFuHint(null);
+    else {
+      const h = pickOptionHint(q.followUp.hints ?? [], i, fuGeneralShown);
+      if (h?.kind === 'general') setFuGeneralShown((g) => g + 1);
+      setFuHint(h?.text ?? FALLBACK_OPTION_HINT);
+    }
     record({ attempts: ok ? attempts : attempts + 1, correct: ok || !!st?.correct, lastAnswer: [...raws, FU + i] });
   };
 
@@ -99,21 +112,27 @@ function NumericQ({ q, n, lessonId }: { q: NumericQuestion; n: number; lessonId:
               <span className={s.partLabel}>{a.label ?? 'Cevap'}</span>
               <NumberInput label={`${a.label ?? 'Cevap'} (${a.unit})`} unit={a.unit} value={raws[i]} onEnter={check}
                 state={v === 'correct' ? 'ok' : v === 'wrong' || v === 'invalid' ? 'bad' : undefined}
+                describedBy={[v && v !== 'empty' ? partFbId(i) : '', hint && !numericSolved ? hintId : '', incomplete ? `${uid}-incomplete` : ''].filter(Boolean).join(' ') || undefined}
                 onChange={(val) => { setRaws((rs) => rs.map((x, j) => (j === i ? val : x))); setVerdicts(null); }} />
-              {v && v !== 'empty' && <span className={v === 'correct' ? s.fbOk : s.fbBad}>{v === 'correct' ? '✓ doğru' : v === 'invalid' ? 'sayı değil' : '✗ yanlış'}</span>}
+              {v && v !== 'empty' && <span id={partFbId(i)} className={v === 'correct' ? s.fbOk : s.fbBad}>{v === 'correct' ? '✓ doğru' : v === 'invalid' ? 'sayı değil' : '✗ yanlış'}</span>}
             </div>
           );
         })}
         <Button variant="primary" onClick={check}>Kontrol et</Button>
       </div>
       <div aria-live="polite">
-        {incomplete && <p className={s.fbBad}>Her kutuya bir sayı gir (ondalık için virgül: 2,4).</p>}
-        {hint && !numericSolved && <Callout tone="warn" title="İpucu">{hint}</Callout>}
+        {incomplete && <p id={`${uid}-incomplete`} className={s.fbBad}>Her kutuya bir sayı gir (ondalık için virgül: 2,4).</p>}
+        {hint && !numericSolved && <div id={hintId}><Callout tone="warn" title="İpucu">{hint}</Callout></div>}
         {numericSolved && q.followUp && (
           <div className={s.followUp}>
             <div className={s.qPrompt}><RichText text={q.followUp.prompt} /></div>
             <Options options={q.followUp.options} picked={fuPick} correct={q.followUp.correct} onPick={pickFollowUp} name={`${q.id}-fu`} />
-            {fuPick !== null && !fuCorrect && <p className={s.fbBad}>Bu seçenek uygun değil. Hesapladığın gücü sınırın yarısıyla karşılaştır.</p>}
+            {fuPick !== null && !fuCorrect && (
+              <>
+                <p className={s.fbBad}>Bu seçenek doğru değil. Yeniden dene.</p>
+                {fuHint && <Callout tone="warn" title="İpucu">{fuHint}</Callout>}
+              </>
+            )}
           </div>
         )}
         {solved && fuCorrect && <Callout tone="ok" title="Doğru. Çözüm"><RichText text={q.solution} /></Callout>}
@@ -158,9 +177,9 @@ function ChoiceQ({ q, n, lessonId }: { q: ChoiceQuestion; n: number; lessonId: s
     setPicked(i);
     const ok = i === q.correct;
     if (ok) { setHint(null); record({ attempts: attempts + 1, correct: true, lastAnswer: [String(i)] }); return; }
-    const h = pickHint(q.hints, [], generalShown);
+    const h = pickOptionHint(q.hints, i, generalShown);
     if (h?.kind === 'general') setGeneralShown((g) => g + 1);
-    setHint(h?.text ?? 'Yeniden düşün.');
+    setHint(h?.text ?? FALLBACK_OPTION_HINT);
     record({ attempts: attempts + 1, lastAnswer: [String(i)] });
   };
 

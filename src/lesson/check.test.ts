@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { checkPart, checkAnswers, pickHint, near } from './check';
+import { checkPart, checkAnswers, pickHint, pickOptionHint, near } from './check';
 
 describe('near / tolerans', () => {
   it('varsayılan ±%3 içinde kabul eder', () => {
@@ -90,5 +90,35 @@ describe('pickHint', () => {
   });
   it('genel ipucu yoksa null', () => {
     expect(pickHint([{ whenValue: 1, text: 'x' }], [50], 0)).toBeNull();
+  });
+});
+
+describe('pickHint: whenOption ipuçları sayısal soruda genel sayılmaz', () => {
+  it('yalnızca gerçekten genel olanı seçer', () => {
+    const hints = [{ whenOption: 1, text: 'Seçenek B' }, { text: 'Genel' }];
+    expect(pickHint(hints, [5], 0)).toEqual({ text: 'Genel', kind: 'general' });
+  });
+});
+
+describe('pickOptionHint', () => {
+  const hints = [
+    { whenOption: 1, text: 'B’yi seçtin: gerilim aynı, akım farklı.' },
+    { text: 'Genel 1' },
+    { whenOption: 2, text: 'C: güçler eşit değil.' },
+    { text: 'Genel 2' },
+    { whenValue: 5, text: 'Değer ipucu' },
+  ];
+  it('whenOption eşleşirse önce o gelir', () => {
+    expect(pickOptionHint(hints, 1, 0)).toEqual({ text: 'B’yi seçtin: gerilim aynı, akım farklı.', kind: 'option' });
+    expect(pickOptionHint(hints, 2, 5)?.kind).toBe('option');
+  });
+  it('eşleşme yoksa sıradaki genel ipucu (whenValue olanlar genel değil)', () => {
+    expect(pickOptionHint(hints, 0, 0)).toEqual({ text: 'Genel 1', kind: 'general' });
+    expect(pickOptionHint(hints, 0, 1)?.text).toBe('Genel 2');
+    expect(pickOptionHint(hints, 0, 9)?.text).toBe('Genel 2');
+  });
+  it('ipucu listesi boşsa null', () => {
+    expect(pickOptionHint([], 0, 0)).toBeNull();
+    expect(pickOptionHint([{ whenOption: 1, text: 'x' }], 0, 0)).toBeNull();
   });
 });

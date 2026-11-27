@@ -150,7 +150,7 @@
             { "text": "Önce direncin üzerindeki gerilimi bul: kaynak eksi LED gerilimi." },
             { "text": "Güç için P = V × I: direncin gerilimi ile akımı çarp." }
           ],
-          "followUp": { "prompt": "Hangi kılıf yeterli?", "options": ["0603 (100 mW)", "0805 (125 mW)", "1206 (250 mW)"], "correct": 2 },
+          "followUp": { "prompt": "Hangi kılıf yeterli?", "options": ["0603 (100 mW)", "0805 (125 mW)", "1206 (250 mW)"], "correct": 2, "hints": [{ "whenOption": 0, "text": "0603 sınırı 100 mW; hesapladığın güç bu sınırın yarısını aşıyor." }] },
           "source": "Slayt 20"
         },
         {
@@ -160,7 +160,7 @@
           "options": ["1 kΩ", "2,2 kΩ", "İkisi eşit"],
           "correct": 0,
           "solution": "Paralelde gerilim aynıdır; küçük direnç daha çok akım çeker: P1 = 576 mW, P2 = 262 mW.",
-          "hints": [{ "text": "Paralelde iki direncin üzerindeki gerilim aynıdır. P = V² / R ile karşılaştır." }],
+          "hints": [{ "whenOption": 1, "text": "Büyük direnç daha az akım çeker; gerilim iki kolda aynı." }, { "text": "Paralelde iki direncin üzerindeki gerilim aynıdır. P = V² / R ile karşılaştır." }],
           "source": "Slayt 10"
         }
       ]

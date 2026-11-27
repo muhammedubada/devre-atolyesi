@@ -40,7 +40,7 @@ export function LessonSummary({ lesson, status, nextLesson }: { lesson: Lesson; 
               <div className={s.muted}>{r.hint}</div>
             </div>
             <div className={s.summaryMeter}>
-              <ProgressBar value={r.done} max={r.total} showValue={false} label={r.label} />
+              <ProgressBar value={r.done} max={r.total} showValue={false} hideLabel label={r.label} />
             </div>
             <div className={s.summaryValue}>
               <span className="num">{r.done}/{r.total}</span>

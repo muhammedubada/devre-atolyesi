@@ -1,0 +1,257 @@
+/* Hesap araçları. Yalnızca tokens.css değişkenleri; mantıksal CSS özellikleri. */
+
+.page { display: grid; gap: var(--space-5); min-width: 0; }
+.header h1 { margin-block-end: var(--space-2); }
+.lead { color: var(--ink-2); max-width: 72ch; margin: 0; }
+.lead code { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-1); padding: 0 4px; font-size: var(--fs-sm); }
+
+.layout { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1000px) {
+  .layout { grid-template-columns: 264px minmax(0, 1fr); }
+  .nav { position: sticky; inset-block-start: var(--space-4); }
+}
+
+/* ── Araç listesi ── */
+.nav { min-width: 0; }
+.navList {
+  list-style: none; margin: 0; padding: 2px 2px var(--space-2);
+  display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.navList li { flex: 0 0 auto; scroll-snap-align: start; }
+@media (min-width: 1000px) {
+  .navList { flex-direction: column; overflow: visible; padding: 0; }
+  .navList li { flex: none; }
+}
+.navLink {
+  display: flex; align-items: center; gap: var(--space-3);
+  min-width: 188px; min-height: 52px; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border); border-radius: var(--radius-2); background: var(--surface);
+  color: var(--ink); text-decoration: none;
+  transition: border-color var(--dur-fast), background var(--dur-fast), transform var(--dur-fast) var(--ease);
+}
+.navLink:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.navLink[aria-current='page'] {
+  border-color: var(--accent); background: var(--accent-soft);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+@media (min-width: 1000px) {
+  .navLink { min-width: 0; }
+  .navLink[aria-current='page'] { box-shadow: none; border-inline-start-width: 4px; padding-inline-start: calc(var(--space-3) - 3px); }
+}
+.glyph {
+  flex: 0 0 auto; width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: var(--radius-2); background: var(--surface-2); border: 1px solid var(--border);
+  font-family: var(--font-mono); font-weight: 600; font-size: var(--fs-md); color: var(--accent);
+}
+.navLink[aria-current='page'] .glyph { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.navText { display: grid; min-width: 0; line-height: 1.25; }
+.navName { font-weight: 600; font-size: var(--fs-sm); }
+.navFormula { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Araç paneli ── */
+.panel { display: grid; gap: var(--space-4); min-width: 0; }
+.toolHead {
+  display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: flex-end; justify-content: space-between;
+  padding-block-end: var(--space-4); border-block-end: 1px solid var(--border);
+}
+.toolMeta { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-block-end: var(--space-2); }
+.refTag {
+  display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: var(--fs-xs);
+  border: 1px solid var(--border-strong); border-radius: 99px; padding: 1px 8px; color: var(--ink-2); background: var(--surface);
+}
+.toolTitle { margin: 0 0 var(--space-1); font-size: var(--fs-2xl); }
+.toolDesc { margin: 0; color: var(--ink-2); max-width: 60ch; }
+.toolFormula {
+  font-family: var(--font-mono); font-size: var(--fs-lg); color: var(--ink);
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-2);
+  background: var(--surface); border: 1px dashed var(--border-strong);
+  overflow-wrap: anywhere;
+}
+
+/* ── Örnek düğmeleri ── */
+.presets { display: grid; gap: var(--space-2); min-width: 0; }
+.presetsLabel { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.presetRow { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.preset {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 36px;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  border: 1px solid var(--border-strong); border-radius: 99px; background: var(--surface); color: var(--ink);
+  font: inherit; font-size: var(--fs-sm); cursor: pointer; text-align: start;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+.preset:hover { border-color: var(--accent); background: var(--accent-soft); }
+.presetRef {
+  font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 600; white-space: nowrap;
+  background: var(--surface-2); color: var(--accent); border-radius: 99px; padding: 2px 8px;
+}
+
+/* ── Gövde ── */
+.body { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 760px) { .body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.inputsCard { min-width: 0; }
+.inputs { display: grid; gap: var(--space-4); }
+.resultCol { display: grid; gap: var(--space-3); min-width: 0; }
+
+/* ── Giriş alanı ── */
+.field { display: grid; gap: var(--space-1); min-width: 0; }
+.fieldLabel { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); font-size: var(--fs-sm); color: var(--ink-2); }
+.sym { font-family: var(--font-mono); font-weight: 600; color: var(--ink); white-space: nowrap; }
+.optional { color: var(--ink-3); }
+.control {
+  display: flex; align-items: stretch; min-width: 0;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-2); background: var(--surface); overflow: hidden;
+  transition: border-color var(--dur-fast);
+}
+.control:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+.control input {
+  flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--ink);
+  font-family: var(--font-mono); font-size: var(--fs-lg); padding: var(--space-2) var(--space-3); min-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+.control input::placeholder { color: var(--ink-3); font-size: var(--fs-sm); }
+.control input:focus { outline: none; }
+.control select, .unitStatic {
+  flex: 0 0 auto; border: 0; border-inline-start: 1px solid var(--border); background: var(--surface-2); color: var(--ink-2);
+  font-family: var(--font-mono); font-size: var(--fs-sm); padding: 0 var(--space-3); min-height: 44px; min-width: 64px;
+}
+.control select { cursor: pointer; }
+.control select:focus { outline: none; color: var(--ink); }
+.unitStatic { display: flex; align-items: center; justify-content: center; }
+.bad { border-color: var(--danger); background: var(--danger-soft); }
+.errText { color: var(--danger); font-size: var(--fs-xs); font-weight: 600; }
+.hint { color: var(--ink-3); font-size: var(--fs-xs); }
+
+/* ── Seçim düğmeleri ── */
+.segWrap { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--space-1); }
+.segLegend { font-size: var(--fs-sm); color: var(--ink-2); padding: 0; margin-block-end: var(--space-1); }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border: 1px solid var(--border); border-radius: var(--radius-2); background: var(--surface-2); }
+.seg label { position: relative; flex: 1 1 auto; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg span {
+  display: flex; align-items: center; justify-content: center; text-align: center; min-height: 34px; padding: 4px var(--space-3);
+  border-radius: calc(var(--radius-2) - 2px); font-size: var(--fs-sm); color: var(--ink-2); cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.seg label:hover span { color: var(--ink); }
+.seg input:checked + span { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--shadow); outline: 1px solid var(--accent); }
+.seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+.solveRow, .chipRow { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+/* ── Sonuç paneli ── */
+.hero {
+  position: relative; display: grid; gap: var(--space-2); min-width: 0;
+  padding: var(--space-5); border-radius: var(--radius-3);
+  border: 1px solid var(--border); border-block-start: 4px solid var(--accent);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  box-shadow: var(--shadow);
+}
+.hero_ok { border-block-start-color: var(--ok); }
+.hero_warn { border-block-start-color: var(--warn); }
+.hero_danger { border-block-start-color: var(--danger); }
+.heroLabel { font-size: var(--fs-sm); font-weight: 600; letter-spacing: .02em; color: var(--ink-2); }
+.heroValue {
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600;
+  font-size: clamp(34px, 9vw, 52px); line-height: 1.05; color: var(--accent); overflow-wrap: anywhere;
+}
+.hero_ok .heroValue { color: var(--ok); }
+.hero_warn .heroValue { color: var(--warn); }
+.hero_danger .heroValue { color: var(--danger); }
+.heroStd { font-size: var(--fs-sm); color: var(--ink-2); }
+.heroEmpty { border-block-start-color: var(--border-strong); }
+.emptyText { color: var(--ink-2); padding-block: var(--space-4); }
+
+.stdChip {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-2);
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-2);
+  background: var(--surface); border: 1px solid var(--accent);
+}
+.stdChip strong { font-family: var(--font-mono); font-size: var(--fs-xl); color: var(--ink); }
+.stdSeries { font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 600; }
+.stdNote { font-size: var(--fs-xs); color: var(--ink-3); }
+.seriesLine { display: inline-flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-family: var(--font-mono); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-2); margin: var(--space-2) 0 0; }
+.stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-2); padding: var(--space-2) var(--space-3); min-width: 0; }
+.stat dt { font-size: var(--fs-xs); color: var(--ink-3); }
+.stat dd { margin: 0; font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stat .statHint { font-family: var(--font-sans); font-weight: 400; font-size: var(--fs-xs); color: var(--ink-2); }
+
+/* ── Oran çubuğu ── */
+.split { margin: var(--space-2) 0 0; display: grid; gap: var(--space-1); }
+.splitBar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); }
+.splitBar span { display: block; height: 100%; transition: width var(--dur) var(--ease); }
+.splitLegend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: var(--fs-xs); color: var(--ink-2); }
+.splitLegend > span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.seg_accent { background: var(--accent); }
+.seg_volt { background: var(--volt); }
+.seg_warn { background: var(--warn); }
+.seg_muted { background: var(--ink-3); }
+
+/* ── Uyarılar ve küçük bloklar ── */
+.notes { display: grid; gap: var(--space-2); }
+.notes p { margin: 0; }
+.small { font-size: var(--fs-xs); color: var(--ink-3); margin: 0; }
+.pkg { display: grid; gap: var(--space-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-3); padding: var(--space-4); min-width: 0; }
+.pkgHead { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.blockTitle { font-weight: 600; }
+
+/* ── Adım adım ── */
+.stepsCard { min-width: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.stepNum {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
+  font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 700;
+}
+.stepBody { display: grid; gap: 2px; min-width: 0; padding-block-end: var(--space-3); border-block-end: 1px dashed var(--border); }
+.step:last-child .stepBody { border-block-end: 0; padding-block-end: 0; }
+.stepTitle { font-size: var(--fs-sm); color: var(--ink-2); }
+.formula { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--volt); overflow-wrap: anywhere; }
+.subst { font-family: var(--font-mono); font-size: var(--fs-md); color: var(--ink); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.hl { color: var(--accent); font-weight: 700; }
+
+/* ── RC eğrisi ── */
+.chart { margin: var(--space-2) 0 0; display: grid; gap: var(--space-1); }
+.chart svg { width: 100%; height: auto; max-height: 220px; display: block; }
+.chartFrame { fill: var(--surface); stroke: var(--border); }
+.chartGrid { stroke: var(--border); stroke-dasharray: 3 3; }
+.chartRef { stroke: var(--volt); stroke-dasharray: 5 4; }
+.chartCurve { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.chartDot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.chartT { stroke: var(--ink-2); stroke-width: 1.5; }
+.chartTDot { fill: var(--volt); stroke: var(--surface); stroke-width: 2; }
+.chartTextEnd, .chartTextMid, .chartTextStart { fill: var(--ink-3); font-family: var(--font-mono); font-size: 10px; }
+.chartTextEnd { text-anchor: end; }
+.chartTextMid { text-anchor: middle; }
+.chartTextStart { text-anchor: start; }
+
+/* ── Sıcaklık göstergesi ── */
+.gauge { margin: var(--space-2) 0 0; display: grid; gap: var(--space-1); }
+.gaugeTrack { position: relative; height: 14px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); }
+.gaugeFill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 99px; background: var(--accent); transition: width var(--dur) var(--ease); }
+.hero_ok .gaugeFill { background: var(--ok); }
+.hero_warn .gaugeFill { background: var(--warn); }
+.hero_danger .gaugeFill { background: var(--danger); }
+.gaugeMark, .gaugeMarkMax { position: absolute; inset-block: -4px; width: 0; border-inline-start: 2px dashed var(--ink-2); }
+.gaugeMarkMax { border-inline-start: 3px solid var(--danger); }
+.gaugeLegend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-2); }
+
+/* ── PCB yolu ── */
+.trace { margin: var(--space-2) 0 0; }
+.trace svg { width: 100%; max-width: 360px; height: auto; display: block; }
+.traceCu { fill: var(--accent); }
+.traceScale { stroke: var(--ink-2); stroke-width: 1.5; }
+
+@media (max-width: 420px) {
+  .hero { padding: var(--space-4); }
+  .toolTitle { font-size: var(--fs-xl); }
+  .toolFormula { font-size: var(--fs-md); width: 100%; }
+}

@@ -26,5 +26,6 @@
   "settings.export": "Verileri dışa aktar (JSON)",
   "settings.import": "Verileri içe aktar",
   "settings.import.ok": "Veriler içe aktarıldı.",
-  "settings.import.fail": "Dosya okunamadı: geçerli bir Devre Atölyesi yedeği değil."
+  "settings.import.fail": "Dosya okunamadı: geçerli bir Devre Atölyesi yedeği değil.",
+  "nav.realworld.short": "Deneyler"
 }

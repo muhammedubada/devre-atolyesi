@@ -16,7 +16,7 @@ const NAV = [
   { to: '/araclar', key: 'nav.tools', Icon: IconCalc },
   { to: '/gunluk', key: 'nav.journal', Icon: IconJournal },
 ];
-const TABS = [NAV[0], NAV[2], NAV[3], NAV[4], NAV[5]];
+const TABS = [NAV[0], NAV[2], NAV[3], NAV[4], { ...NAV[5], key: 'nav.realworld.short' }];
 
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   return (

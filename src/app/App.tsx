@@ -10,9 +10,9 @@ import { LessonScreen } from '@/lesson/LessonScreen';
 import { LabScreen } from '@/lab/LabScreen';
 import { TasksScreen, TaskScreen } from '@/tasks/TasksScreen';
 import { RealworldScreen, ExperimentScreen } from '@/realworld/RealworldScreen';
-import { PartsScreen } from './screens/PartsScreen';
+import { PartsScreen } from '@/parts/PartsScreen';
 import { ToolsScreen } from '@/tools/ToolsScreen';
-import { JournalScreen } from './screens/JournalScreen';
+import { JournalScreen } from '@/journal/JournalScreen';
 import { useProgress } from '@/store/progress';
 
 function ThemeSync() {

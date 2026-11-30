@@ -2,6 +2,8 @@
 
 Elektronik tasarımı sıfırdan “kendi kartını tasarlayıp çalıştırabilen” seviyeye taşıyan, Türkçe, tek kullanıcılık etkileşimli eğitim uygulaması. Veriler yalnızca bu cihazda (tarayıcının IndexedDB deposunda) durur; sunucu yok.
 
+**Kurulumsuz kullanmak için:** https://muhammedubada.github.io/devre-atolyesi/ (her `main` güncellemesinde GitHub Pages'e otomatik yayınlanır; ilerlemen kendi tarayıcında kalır).
+
 ## Çalıştırma (Windows)
 
 1. Node.js 20 veya üstü kurulu olmalı: VS Code terminalinde `node -v`. Yoksa: `winget install OpenJS.NodeJS.LTS`, sonra VS Code'u kapatıp aç.
